@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d9488" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ôn Thi KTMT" />
+  <title>Ôn Thi Kiến Trúc Máy Tính (138 Câu) - ĐH Bạc Liêu</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-card: #111827;
+      --bg-elevated: #1e293b;
+      --border: #263349;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #0d9488;
+      --primary-light: #2dd4bf;
+      --primary-dark: #0f766e;
+      --accent: #0284c7;
+      --success: #10b981;
+      --danger: #f43f5e;
+      --warning: #f59e0b;
+      --opt-a: #e11d48;
+      --opt-b: #2563eb;
+      --opt-c: #d97706;
+      --opt-d: #059669;
+      --radius: 16px;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #0f292e 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-bottom: calc(30px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+    }
+    .zalo-banner {
+      display: none;
+      background: linear-gradient(90deg, #b45309, #d97706);
+      color: #fff;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      position: sticky;
+      top: 0;
+      z-index: 200;
+    }
+    .zalo-banner.show {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .zalo-banner strong {
+      display: block;
+      font-size: 13.5px;
+      margin-bottom: 2px;
+    }
+    .btn-copy-zalo {
+      background: #fff;
+      color: #92400e;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-weight: 800;
+      font-size: 13px;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .topbar {
+      background: rgba(17, 24, 39, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .topbar-inner {
+      max-width: 840px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.35);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--primary-light);
+      font-weight: 600;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pill-stat {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: #fbbf24;
+    }
+    .icon-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+    .icon-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary-light);
+      color: #fff;
+    }
+    .icon-btn.active-bgm {
+      background: rgba(13, 148, 136, 0.28);
+      border-color: var(--primary-light);
+      color: var(--primary-light);
+    }
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+    .screen {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+    .screen.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-card {
+      background: linear-gradient(135deg, rgba(13, 148, 136, 0.22), rgba(2, 132, 199, 0.16));
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .hero-card h1 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .hero-card p {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+    }
+    .progress-wrap {
+      background: rgba(15, 23, 42, 0.65);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #e2e8f0;
+    }
+    .progress-bar {
+      height: 9px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary-light), #38bdf8);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+      width: 0%;
+    }
+    /* Sound Quick Bar */
+    .sound-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sound-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sound-select {
+      background: var(--bg-elevated);
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .section-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--primary-light);
+      margin: 16px 0 10px;
+    }
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 540px) {
+      .mode-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .mode-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.16s ease;
+      position: relative;
+    }
+    .mode-card:hover {
+      border-color: var(--primary-light);
+      transform: translateY(-1px);
+    }
+    .mode-card:active {
+      transform: scale(0.98);
+    }
+    .mode-emoji {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .mode-info h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .mode-info p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .badge-count {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .badge-count.teal {
+      background: var(--primary-dark);
+      color: #ccfbf1;
+    }
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .chapter-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .chapter-btn:hover {
+      border-color: var(--primary-light);
+    }
+    .chapter-btn strong {
+      display: block;
+      font-size: 14.5px;
+    }
+    .chapter-btn span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    /* Quiz Screen */
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .timer-pill {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary-light);
+    }
+    .timer-pill.warn {
+      color: #fbbf24;
+      border-color: #f59e0b;
+    }
+    .timer-pill.danger {
+      color: #fb7185;
+      border-color: #f43f5e;
+      animation: pulse 0.8s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    .quiz-progress-track {
+      height: 6px;
+      background: var(--bg-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary-light), #38bdf8);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .question-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+    .q-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary-light);
+      background: rgba(13, 148, 136, 0.16);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .q-text {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.48;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .opt-btn {
+      width: 100%;
+      min-height: 56px;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: #fff;
+      font-size: 15.5px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .opt-btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+    .opt-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .opt-btn[data-idx="0"] .opt-letter { background: var(--opt-a); }
+    .opt-btn[data-idx="1"] .opt-letter { background: var(--opt-b); }
+    .opt-btn[data-idx="2"] .opt-letter { background: var(--opt-c); }
+    .opt-btn[data-idx="3"] .opt-letter { background: var(--opt-d); }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary-light);
+      background: var(--bg-elevated);
+    }
+    .opt-btn.correct {
+      background: rgba(16, 185, 129, 0.24) !important;
+      border-color: var(--success) !important;
+    }
+    .opt-btn.wrong {
+      background: rgba(244, 63, 94, 0.24) !important;
+      border-color: var(--danger) !important;
+    }
+    .opt-btn.dimmed {
+      opacity: 0.45;
+    }
+    .feedback-box {
+      display: none;
+      margin-top: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .feedback-box.show {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+    .auto-next-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: var(--primary-light);
+      width: 0%;
+    }
+    .fb-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .fb-title.ok { color: #34d399; }
+    .fb-title.err { color: #fb7185; }
+    .fb-exp {
+      font-size: 13.5px;
+      color: #e2e8f0;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    .fb-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-action {
+      flex: 1;
+      min-width: 115px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-action.next {
+      background: var(--primary);
+      border-color: var(--primary-light);
+    }
+    /* Flashcard 3D */
+    .fc-filter-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .fc-container {
+      perspective: 1000px;
+      margin: 12px 0;
+    }
+    .fc-card {
+      width: 100%;
+      min-height: 270px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .fc-card.flipped {
+      transform: rotateY(180deg);
+    }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .fc-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, #0f292e, #111827);
+      border-color: var(--primary-light);
+    }
+    .fc-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
+    /* Handbook & Search */
+    .search-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: #fff;
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+    .tip-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .tip-card h4 {
+      color: var(--primary-light);
+      font-size: 14.5px;
+      margin-bottom: 6px;
+    }
+    .tip-card ul {
+      padding-left: 18px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .tip-card li {
+      margin-bottom: 5px;
+    }
+    .search-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 8px;
+    }
+    .search-item .sq {
+      font-weight: 700;
+      font-size: 14.5px;
+      margin-bottom: 4px;
+    }
+    .search-item .sa {
+      color: #34d399;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+    .search-item .se {
+      color: var(--text-muted);
+      font-size: 12.5px;
+      margin-top: 4px;
+    }
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+      z-index: 500;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 440px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .modal-header h3 {
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      gap: 10px;
+    }
+    .setting-row:last-child {
+      border-bottom: none;
+    }
+    select.setting-select {
+      background: var(--bg-elevated);
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 14px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f766e;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 999;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Zalo / Messenger In-App Browser Warning -->
+  <div id="zalo-banner" class="zalo-banner">
+    <div>
+      <strong>⚠️ Đang mở trong Zalo / Messenger</strong>
+      <span>Bấm <b>Copy Link</b> rồi dán vào <b>Safari</b> (iPhone) hoặc <b>Chrome</b> (Android) để nghe đủ âm thanh, lưu điểm và cài App màn hình chính nhé!</span>
+    </div>
+    <button class="btn-copy-zalo" onclick="copyAppLink()">📋 Copy Link</button>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="goHome()">
+        <div class="brand-icon">KTMT</div>
+        <div>
+          <div class="brand-title">Kiến Trúc Máy Tính</div>
+          <div class="brand-sub">138 Câu Chuẩn Giáo Trình • ĐH Bạc Liêu</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div class="pill-stat" title="Điểm XP & Chuỗi thắng">
+          <span>⚡<span id="stat-xp">0</span></span>
+          <span>•</span>
+          <span>🔥<span id="stat-streak">0</span></span>
+        </div>
+        <button class="icon-btn" id="btn-bgm-top" onclick="toggleBgmQuick()" title="Bật/Tắt nhạc nền Lo-Fi">🎵 Lo-Fi</button>
+        <button class="icon-btn primary" onclick="openInstallModal()">📲 Cài App</button>
+        <button class="icon-btn" onclick="openSettingsModal()" title="Cài đặt">⚙️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME SCREEN -->
+    <section id="screen-home" class="screen active">
+      <div class="hero-card">
+        <h1>Chinh Phục 138 Câu KTMT</h1>
+        <p>Đáp án đối chiếu sát Bài giảng ThS. Hoàng Ngọc Hiển • Chạy Offline 100%</p>
+        <div class="progress-wrap">
+          <div class="progress-labels">
+            <span>Tiến độ đã thuộc: <span id="mastered-count">0</span>/138 câu</span>
+            <span id="mastered-pct">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="mastered-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sound Pack Switcher Bar -->
+      <div class="sound-bar">
+        <div class="sound-bar-left">
+          <span style="font-size:13px; font-weight:700; color:#cbd5e1;">🎧 Bộ âm:</span>
+          <select id="quick-sound-pack" class="sound-select" onchange="changeSoundPack(this.value)">
+            <option value="kalimba">🎐 Chuông Ngọc &amp; Kalimba</option>
+            <option value="piano">🎹 Grand Piano &amp; Harp</option>
+            <option value="gameshow">🎮 Game Show / Kahoot</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="icon-btn" onclick="testCurrentSound()">🔊 Thử âm</button>
+          <button class="icon-btn" onclick="copyAppLink()">🔗 Copy Link</button>
+        </div>
+      </div>
+
+      <div class="section-label">Chế độ luyện tập nhanh</div>
+      <div class="mode-grid">
+        <button class="mode-card" onclick="startQuiz('ALL', 'EXAM40')">
+          <div class="mode-emoji">⚡</div>
+          <div class="mode-info">
+            <h3>Thi Thử Ngẫu Nhiên</h3>
+            <p>Trộn 40 câu có đồng hồ 60s/câu</p>
+          </div>
+          <span class="badge-count teal">40 câu</span>
+        </button>
+
+        <button class="mode-card" onclick="startQuiz('ALL', 'SHUFFLE_ALL')">
+          <div class="mode-emoji">🔀</div>
+          <div class="mode-info">
+            <h3>Trộn Cả 138 Câu</h3>
+            <p>Xáo trộn toàn bộ đề chống học vẹt</p>
+          </div>
+          <span class="badge-count teal">138 câu</span>
+        </button>
+
+        <button class="mode-card" onclick="startWrongVault()">
+          <div class="mode-emoji">🔥</div>
+          <div class="mode-info">
+            <h3>Kho Ôn Lại Câu Sai</h3>
+            <p>Tự gom các câu bấm nhầm để cày lại</p>
+          </div>
+          <span class="badge-count" id="wrong-badge">0</span>
+        </button>
+
+        <button class="mode-card" onclick="startFlashcards()">
+          <div class="mode-emoji">🃏</div>
+          <div class="mode-info">
+            <h3>Lật Thẻ 3D (Flashcards)</h3>
+            <p>Chạm lật mặt trước/sau học thuộc nhanh</p>
+          </div>
+        </button>
+
+        <button class="mode-card" style="grid-column: 1 / -1;" onclick="openHandbook()">
+          <div class="mode-emoji">📖</div>
+          <div class="mode-info">
+            <h3>Sổ Tay 6 Nhóm Mẹo Phản Xạ 3s &amp; Tra Cứu 138 Câu</h3>
+            <p>Mẹo Ngắt 21h, .COM/.EXE, năm sinh CPU, RAM/Đĩa/Bus, đổi cơ số + Tìm kiếm tức thì</p>
+          </div>
+        </button>
+      </div>
+
+      <div class="section-label">Ôn theo từng chuyên đề (Đủ 138 câu)</div>
+      <div class="chapter-list" id="chapter-list"></div>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="screen-quiz" class="screen">
+      <div class="quiz-header">
+        <button class="icon-btn" onclick="goHome()">← Trang chủ</button>
+        <div class="quiz-meta">
+          <span id="quiz-progress-text">Câu 1/40</span>
+          <span class="timer-pill" id="timer-display">60s</span>
+        </div>
+      </div>
+
+      <div class="quiz-progress-track">
+        <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+      </div>
+
+      <div class="question-box">
+        <span class="q-tag" id="q-category-tag">Chương 1</span>
+        <div class="q-text" id="q-text">Nội dung câu hỏi...</div>
+      </div>
+
+      <div class="options-grid" id="options-grid"></div>
+
+      <div class="feedback-box" id="feedback-box">
+        <div class="auto-next-bar" id="auto-next-bar"></div>
+        <div class="fb-title" id="fb-title">Chính xác!</div>
+        <div class="fb-exp" id="fb-exp">Giải thích chi tiết...</div>
+        <div class="fb-actions">
+          <button class="btn-action" onclick="redoCurrentQuestion()">↩️ Làm lại câu vừa chọn</button>
+          <button class="btn-action" id="btn-pause-auto" onclick="pauseAutoNext()" style="display:none;">⏸️ Giữ lại đọc</button>
+          <button class="btn-action next" onclick="nextQuestion()">Câu tiếp theo →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="screen-result" class="screen">
+      <div class="hero-card" style="text-align:center; padding:26px 18px;">
+        <div style="font-size:50px; margin-bottom:8px;" id="res-emoji">🏆</div>
+        <h2 id="res-title" style="font-size:22px; margin-bottom:6px;">Hoàn thành bài ôn tập!</h2>
+        <p id="res-summary" style="font-size:15px; color:#e2e8f0; margin-bottom:18px;">Bạn trả lời đúng 35/40 câu</p>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn-action next" onclick="goHome()">🏠 Về màn hình chính</button>
+          <button class="btn-action" id="btn-retry-wrong-res" onclick="startWrongVault()">🔥 Cày lại câu sai</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLASHCARD SCREEN -->
+    <section id="screen-flashcard" class="screen">
+      <div class="quiz-header">
+        <button class="icon-btn" onclick="goHome()">← Trang chủ</button>
+        <div class="quiz-meta">
+          <span id="fc-counter">Thẻ 1/138</span>
+        </div>
+      </div>
+
+      <div class="fc-filter-row">
+        <select id="fc-chapter-select" class="sound-select" style="flex:1;" onchange="filterFlashcards(this.value)">
+          <option value="ALL">Tất cả 138 câu</option>
+          <option value="C1">Chương 1: Đại cương &amp; Đổi cơ số</option>
+          <option value="C2">Chương 2: CPU &amp; Kỹ thuật xử lý</option>
+          <option value="C3">Chương 3: Bộ nhớ, RAM, Cache &amp; Bộ nhớ ảo</option>
+          <option value="C4">Chương 4: Đĩa cứng, Đĩa quang, Bus &amp; RAID</option>
+          <option value="C56">Chương 5 &amp; 6: Hợp ngữ, .COM/.EXE &amp; Ngắt 21h</option>
+        </select>
+        <button class="icon-btn" onclick="shuffleFlashcards()">🔀 Trộn thẻ</button>
+      </div>
+
+      <div class="fc-container">
+        <div class="fc-card" id="fc-card" onclick="flipCard()">
+          <div class="fc-face fc-front">
+            <span class="q-tag" id="fc-tag">Câu 1</span>
+            <div class="q-text" id="fc-front-text">Câu hỏi</div>
+            <div class="fc-hint">👆 Chạm vào thẻ (hoặc bấm phím Space) để lật xem đáp án</div>
+          </div>
+          <div class="fc-face fc-back">
+            <span class="q-tag" style="background:rgba(16,185,129,0.2); color:#34d399;">Đáp án chuẩn</span>
+            <div class="q-text" id="fc-back-ans" style="color:#34d399; margin-bottom:10px;">Đáp án</div>
+            <div style="font-size:13px; color:#cbd5e1;" id="fc-back-exp">Giải thích</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fb-actions" style="margin-top:16px;">
+        <button class="btn-action" onclick="prevFlashcard()">← Thẻ trước</button>
+        <button class="btn-action" onclick="markFlashcardMastered()">✅ Đã thuộc</button>
+        <button class="btn-action next" onclick="nextFlashcard()">Thẻ tiếp →</button>
+      </div>
+    </section>
+
+    <!-- HANDBOOK & SEARCH SCREEN -->
+    <section id="screen-handbook" class="screen">
+      <div class="quiz-header">
+        <button class="icon-btn" onclick="goHome()">← Trang chủ</button>
+        <div class="quiz-meta">Sổ Tay Mẹo &amp; Tra Cứu</div>
+      </div>
+
+      <div class="tip-card">
+        <h4>1. Nhóm câu hỏi trùng lặp / hỏi ngược (Học 1 ăn 2–3 câu)</h4>
+        <ul>
+          <li><b>Ngắt quãng</b> (Câu 57, 85): CPU hoạt động ngưng theo sự sắp đặt trước.</li>
+          <li><b>Tập lệnh CPU</b>: Phức tạp (Câu 16) = <b>CISC</b> (Complex) | Đơn giản (Câu 117) = <b>RISC</b> (Reduced).</li>
+          <li><b>Phân cấp bộ nhớ</b> (Câu 58, 79, 128): <b>Thanh ghi → Cache → RAM → Đĩa cứng → Đĩa CD → Đĩa mềm</b>.</li>
+          <li><b>Ổ đĩa quang</b>: Nhiều chức năng nhất (Câu 13) = <b>DVDWR</b> | Ít nhất (Câu 59) = <b>CDROM</b>.</li>
+          <li><b>Bus giao tiếp</b>: Cao nhất (Câu 8) &amp; card màn hình (Câu 104) = <b>PCI Express</b> | Thấp nhất (Câu 93) = <b>ISA</b>.</li>
+        </ul>
+      </div>
+
+      <div class="tip-card">
+        <h4>2. Mẹo 8 hàm Ngắt 21h (INT 21h) theo quy trình tập tin</h4>
+        <ul>
+          <li><b>3Ch</b> (Câu 30): <b>Tạo</b> tập tin mới (C = Create) → <b>3Dh</b> (Câu 138): <b>Mở</b> tập tin cũ → <b>3Eh</b> (Câu 84): <b>Đóng</b> tập tin → <b>41h</b> (Câu 35): <b>Xóa</b> tập tin → <b>4Ch</b> (Câu 73): <b>Kết thúc</b> chương trình về HĐH.</li>
+          <li><b>02h</b> (Câu 136): Hiển thị <b>1 ký tự</b> → <b>06h</b> (Câu 29): Nhập/xuất thiết bị chuẩn → <b>0Ah</b> (Câu 103): Đọc <b>1 chuỗi ký tự</b> kết thúc bằng Enter.</li>
+        </ul>
+      </div>
+
+      <div class="tip-card">
+        <h4>3. Công thức bất bại cho 8 câu .COM và .EXE</h4>
+        <ul>
+          <li><b>.COM</b>: Tối đa <b>64K</b> (Câu 80), nằm <b>1 đoạn duy nhất</b> dùng <b>CS, DS, ES, SS</b> (Câu 36), độ dời bắt đầu <b>100h</b> (Câu 11), chạy <b>nhanh hơn .EXE</b> (Câu 56).</li>
+          <li><b>.EXE</b>: Lớn, nằm <b>nhiều đoạn khác nhau</b> (Câu 90), không cần <b>ORG 100h</b> (Câu 121), chạy <b>chậm hơn .COM</b> (Câu 45).</li>
+        </ul>
+      </div>
+
+      <div class="tip-card">
+        <h4>4. Trục năm sinh – Số chân – Số Transistor CPU</h4>
+        <ul>
+          <li><b>Thế hệ máy tính</b>: Thế hệ 1 = <b>Đèn điện tử</b> (135) → Thế hệ 2 = <b>Transistor</b> (24) → Thế hệ 3 = <b>IC</b> (131).</li>
+          <li><b>Năm ra đời CPU</b>: 8086 (<b>1978</b>) → 80486 (<b>1989</b>) → Pentium II (<b>1997</b>) → Pentium III (<b>1999</b>) → Pentium IV (<b>2000</b>) → CPU 2 nhân (<b>2005</b>). Đĩa CD (<b>1978</b> theo giáo trình trang 64), DVD (<b>1995</b>).</li>
+          <li><b>Số chân Intel</b>: Pentium III (<b>370</b>) → Pentium IV 2.4GHz (<b>478</b>) → Pentium IV 3.2GHz &amp; 2/4 nhân (<b>775</b>) → Core i3 (<b>1156, 1366</b>). AMD = <b>939</b>.</li>
+          <li><b>Transistor</b>: Pentium III (<b>24 triệu</b>) → Pentium IV (<b>42 triệu</b>) → CPU 2 nhân (<b>220 triệu</b>).</li>
+        </ul>
+      </div>
+
+      <div class="tip-card">
+        <h4>5. Mẹo nhìn con số khoanh RAM &amp; Ổ đĩa</h4>
+        <ul>
+          <li><b>RAM</b>: <b>168 chân</b> / 66..133MHz = <b>SDRAM</b> | <b>184 chân</b> / 200..400MHz = <b>DDRAM 1</b> | <b>240 chân</b> = <b>DDRAM 2</b> | Nhanh nhất = <b>RDRAM</b>.</li>
+          <li><b>Tốc độ (Chú ý B hoa vs b thường)</b>: CDROM = <b>150KB/s</b> | DVDROM = <b>1,3MB/s</b> | HDD IDE = <b>900Mb/s</b> | HDD SATA = <b>3Gb/s</b>.</li>
+          <li><b>Vòng quay HDD</b>: Máy để bàn = <b>7200</b> | Máy chủ = <b>10000..15000</b>.</li>
+        </ul>
+      </div>
+
+      <div class="tip-card">
+        <h4>6. Đáp án nhanh 8 câu Đổi cơ số</h4>
+        <ul>
+          <li><b>Câu 4</b>: 30₁₀ → <b>1E₁₆</b> (đã sửa chuẩn từ lỗi in 1C của đề gốc) | <b>Câu 15</b>: 79₁₀ → <b>1001111₂</b> (số lẻ tận cùng là 1).</li>
+          <li><b>Câu 23</b>: 10101111₂ → <b>AF₁₆</b> | <b>Câu 32</b>: 101₁₀ → <b>65₁₆</b> | <b>Câu 46</b>: 19₁₀ → <b>23₈</b>.</li>
+          <li><b>Câu 48</b>: 101100₂ → <b>54₈</b> | <b>Câu 64</b>: 10100₂ → <b>20₁₀</b> | <b>Câu 112</b>: 35₁₀ → <b>100011₂</b>.</li>
+        </ul>
+      </div>
+
+      <div class="section-label">Tra cứu nhanh toàn bộ 138 câu</div>
+      <input type="text" id="search-box" class="search-input" placeholder="Gõ số câu hoặc từ khóa (ví dụ: 3Ch, Pentium, 79, RAID, cache...)" oninput="filterSearch()" />
+      <div id="search-results"></div>
+    </section>
+  </main>
+
+  <!-- SETTINGS MODAL -->
+  <div id="modal-settings" class="modal-backdrop" onclick="handleBackdropClick(event, 'modal-settings')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>⚙️ Cài đặt trò chơi</h3>
+        <button class="icon-btn" onclick="closeModal('modal-settings')">✕</button>
+      </div>
+      <div class="setting-row">
+        <span>🔊 Hiệu ứng âm thanh</span>
+        <input type="checkbox" id="set-sound" checked onchange="saveSettings()" style="width:20px;height:20px;" />
+      </div>
+      <div class="setting-row">
+        <span>🎧 Bộ âm thanh</span>
+        <select id="set-sound-pack" class="setting-select" onchange="changeSoundPack(this.value)">
+          <option value="kalimba">🎐 Chuông Ngọc &amp; Kalimba</option>
+          <option value="piano">🎹 Grand Piano &amp; Harp</option>
+          <option value="gameshow">🎮 Game Show / Kahoot</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <span>🎵 Nhạc nền Lo-Fi Chill</span>
+        <input type="checkbox" id="set-bgm" onchange="toggleBgmFromModal()" style="width:20px;height:20px;" />
+      </div>
+      <div class="setting-row">
+        <span>⏱️ Đồng hồ đếm ngược</span>
+        <select id="set-timer" class="setting-select" onchange="saveSettings()">
+          <option value="0">Không giới hạn (0s)</option>
+          <option value="30">30 giây / câu</option>
+          <option value="60" selected>60 giây / câu</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <span>⏭️ Tự chuyển câu sau khi chọn</span>
+        <input type="checkbox" id="set-autonext" checked onchange="saveSettings()" style="width:20px;height:20px;" />
+      </div>
+      <div class="setting-row">
+        <span>🔀 Đảo vị trí đáp án A/B/C/D</span>
+        <input type="checkbox" id="set-shuffle" onchange="saveSettings()" style="width:20px;height:20px;" />
+      </div>
+      <div class="setting-row" style="padding-top:14px;">
+        <button class="btn-action" style="background:rgba(244,63,94,0.2); border-color:#f43f5e; color:#fda4af;" onclick="resetAllProgress()">🗑️ Xóa toàn bộ điểm &amp; tiến độ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSTALL PWA MODAL -->
+  <div id="modal-install" class="modal-backdrop" onclick="handleBackdropClick(event, 'modal-install')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>📲 Cài App Về Màn Hình Chính</h3>
+        <button class="icon-btn" onclick="closeModal('modal-install')">✕</button>
+      </div>
+      <div style="font-size:13.5px; color:#cbd5e1; line-height:1.6;">
+        <p style="margin-bottom:10px;">Cài thành App giúp bạn mở học <b>Offline 100% không cần mạng</b> và tách biệt hoàn toàn với các môn khác:</p>
+        <div style="background:var(--bg-elevated); padding:12px; border-radius:12px; margin-bottom:10px;">
+          <strong style="color:#38bdf8; display:block; margin-bottom:4px;">🍎 Trên iPhone / iPad (Safari):</strong>
+          1. Mở đường link web này bằng <b>Safari</b> (không dùng Zalo).<br/>
+          2. Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên chỉ lên ở thanh dưới).<br/>
+          3. Chọn <b>Thêm vào MH chính (Add to Home Screen)</b> → bấm <b>Thêm</b>.
+        </div>
+        <div style="background:var(--bg-elevated); padding:12px; border-radius:12px;">
+          <strong style="color:#34d399; display:block; margin-bottom:4px;">🤖 Trên Android (Google Chrome):</strong>
+          1. Mở đường link web này bằng <b>Chrome</b>.<br/>
+          2. Bấm dấu <b>⋮</b> góc trên bên phải → chọn <b>Cài đặt ứng dụng (Install app)</b> hoặc <b>Thêm vào màn hình chính</b>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Đã sao chép!</div>
+
+  <script>
+    const QUESTIONS = [{"id": 1, "ch": "C2", "q": "Các kiểu toán hạng thường dùng trong máy tính là?", "opts": ["Số, Chuỗi, Ngày, Logic", "Địa chỉ, Dạng số, Dạng chuỗi, Logic", "Thanh ghi, Địa chỉ, Logic", "Địa chỉ, Số liệu ngày, Số liệu số."], "ans": 1, "exp": "Lệnh máy tính thao tác trên 4 kiểu toán hạng chuẩn: Địa chỉ, Dạng số, Dạng chuỗi và Dữ liệu Logic (đối chiếu Câu 106). Ở cấp độ phần cứng không có kiểu 'Ngày'."}, {"id": 2, "ch": "C2", "q": "CPU Pentium IV 3.2GHz có số chân.", "opts": ["478 chân.", "775 chân.", "1156 chân.", "370 chân."], "ans": 1, "exp": "CPU Pentium IV bản 3.2GHz đời sau (Prescott) dùng Socket LGA 775 chân (khác bản 2.4GHz đời đầu ở Câu 98 dùng 478 chân)."}, {"id": 3, "ch": "C2", "q": "CPU 2 nhân ra đời năm nào?", "opts": ["2004", "2002", "2005", "2003"], "ans": 2, "exp": "Các dòng vi xử lý 2 nhân (Dual-core) thương mại ra đời vào năm 2005."}, {"id": 4, "ch": "C1", "q": "Số 30 trong hệ 10 khi đổi sang hệ 16 sẽ cho kết quả nào đúng?", "opts": ["1E", "1D", "4C", "2F"], "ans": 0, "exp": "30 : 16 = 1 dư 14 (14 trong hệ 16 là E) → kết quả đúng là 1E (đề PDF gốc in nhầm ký tự E thành C)."}, {"id": 5, "ch": "C3", "q": "Các khái niệm liên quan đến hệ thống bộ nhớ ảo gồm.", "opts": ["KB và B", "Hz.", "Bus.", "Trang và đoạn."], "ans": 3, "exp": "Bài giảng Mục 3.5.1 (trang 54): Hệ thống bộ nhớ ảo được chia theo 2 loại là phân trang (Trang) và phân đoạn (Đoạn)."}, {"id": 6, "ch": "C4", "q": "Tốc độ truyền tối đa của đĩa cứng chuẩn IDE là", "opts": ["3GB/s", "900Mb/s", "3Gb/s", "900MB/s"], "ans": 1, "exp": "Bài giảng Bảng 4.1 (trang 59): Tốc độ dữ liệu tối đa (Internal) của đĩa cứng đạt 900 Mb/s (Megabit/giây, chữ b thường)."}, {"id": 7, "ch": "C4", "q": "Trong các thiết bị ngoại vi sau, thiết bị nào truy xuất cao nhất.", "opts": ["Card âm thanh.", "Chuột.", "Card màn hình.", "Bàn phím."], "ans": 2, "exp": "Bài giảng Hình 4.13 (trang 70): Card màn hình (Graphics display) có tốc độ truyền dữ liệu cao nhất trong nhóm thiết bị trên."}, {"id": 8, "ch": "C4", "q": "Trong các loại BUS giao tiếp sau, BUS nào có tốc độ truy xuất cao nhất.", "opts": ["PCI.", "ISA.", "AGP.", "PCI Express."], "ans": 3, "exp": "Thứ tự tốc độ bus tăng dần: ISA < PCI < AGP < PCI Express (PCIe)."}, {"id": 9, "ch": "C2", "q": "CPU Pentium III ra đời năm nào?", "opts": ["1997", "1993", "1998", "1999"], "ans": 3, "exp": "Intel ra mắt dòng CPU Pentium III vào năm 1999 (Mẹo nhớ: Pentium 3 đi với đuôi 99)."}, {"id": 10, "ch": "C4", "q": "High speed bus là bus giao tiếp với.", "opts": ["SCSI, IDE, Lan, Sound", "SCSI, Video, Keyboard, Mouse.", "SCSI, Graphic, Video, Lan.", "SCSI, LAN, Sound, Printer."], "ans": 2, "exp": "Bài giảng Mục 4.5.1 & Hình 4.12 (trang 69–70): High-Speed Bus hỗ trợ kết nối các thiết bị tốc độ cao gồm SCSI, Graphic, Video, LAN."}, {"id": 11, "ch": "C56", "q": "Chương trình *.COM phải có địa chỉ độ dời bắt đầu là?", "opts": ["255h", "32h", "16h", "100h"], "ans": 3, "exp": "Bài giảng Mục 5.4.1 (trang 89): Vùng 0h–0FFh chứa PSP cho DOS nên địa chỉ bắt đầu của tập tin .COM phải có độ dời là 100h (ORG 100h)."}, {"id": 12, "ch": "C4", "q": "Bus giao tiếp nào được gọi là đa năng?", "opts": ["USB.", "PCI.", "AGP.", "ISA."], "ans": 0, "exp": "USB (Universal Serial Bus) là chuẩn bus nối tiếp đa năng kết nối hầu hết các thiết bị ngoại vi."}, {"id": 13, "ch": "C4", "q": "Trong các ổ đĩa quang sau, ổ nào có nhiều chức năng nhất.", "opts": ["DVDWR", "CDRW", "CDROM", "DVD combo"], "ans": 0, "exp": "Ổ DVDWR (DVD-RW) đọc và ghi/xóa được cả đĩa DVD lẫn đĩa CD nên có nhiều chức năng nhất."}, {"id": 14, "ch": "C4", "q": "Bus hệ thống bao gồm các bus mà mainboard giao tiếp với.", "opts": ["CPU, RAM, LAN, Máy in.", "RAM, Cache, CPU, VGA.", "CPU, RAM, Cache.", "CPU, RAM, VGA, SOUND."], "ans": 2, "exp": "Bài giảng Mục 1.5 (trang 13–15) & Hình 4.12 (trang 70): Bus hệ thống kết nối trực tiếp CPU, RAM và Cache."}, {"id": 15, "ch": "C1", "q": "Số 79 trong hệ 10 khi đổi sang hệ 2 sẽ cho kết quả nào đúng?", "opts": ["1001111", "1001010", "1011011", "1010010"], "ans": 0, "exp": "79 = 64 + 8 + 4 + 2 + 1 = 2⁶ + 2³ + 2² + 2¹ + 2⁰ = 1001111₂ (còn phương án C là 1011011₂ = 91)."}, {"id": 16, "ch": "C2", "q": "Kiến trúc CPU với tập lệnh phức tạp là.", "opts": ["Thanh ghi", "CISC", "Cache", "RISC"], "ans": 1, "exp": "Bài giảng Mục 2.4.2 (trang 24): CISC (Complex Instruction Set Computer) là kiến trúc CPU với tập lệnh phức tạp."}, {"id": 17, "ch": "C3", "q": "Tốc độ truy xuất của loại RAM nào nằm trong khoảng 200..400MHz", "opts": ["SDRAM.", "RDRAM", "EDU RAM", "DDRAM"], "ans": 3, "exp": "Bài giảng Mục 3.1.1.1 (trang 34): Tốc độ DDR SDRAM (DDRAM) đạt từ 200–400MHz."}, {"id": 18, "ch": "C2", "q": "Tiến trình thi hành lệnh dạng mã máy gồm.", "opts": ["Đọc lệnh, giải mã, thi hành, lưu trữ.", "Đọc lệnh, thi hành, giải mã, thâm nhập bộ nhớ hoặc nhảy, lưu kết quả.", "Tất cả các ý trên.", "Đọc lệnh, giải mã, thi hành, thâm nhập bộ nhớ trong hoặc nhảy và lưu trữ kết quả."], "ans": 3, "exp": "Bài giảng Mục 2.5 (trang 25): 5 giai đoạn gồm Đọc lệnh (IF), Giải mã lệnh (ID), Thi hành lệnh (EX), Thâm nhập bộ nhớ trong hoặc nhảy (MEM) và Lưu trữ kết quả (RS)."}, {"id": 19, "ch": "C4", "q": "Bus giao tiếp nào dùng cho các thiết bị LAN, Sound.", "opts": ["USB.", "Tất cả đúng.", "PCI.", "ISA."], "ans": 2, "exp": "Khe cắm PCI trên bo mạch chủ dùng để gắn các card mở rộng như card mạng LAN và card âm thanh Sound."}, {"id": 20, "ch": "C2", "q": "Phát biểu nào không là khó khăn của kỹ thuật ống dẫn.", "opts": ["Lệnh dùng kết quả của lệnh trước.", "Thiếu mạch chức năng.", "Lệnh nhảy.", "Lệnh tuần tự."], "ans": 3, "exp": "Các lệnh tuần tự độc lập giúp ống dẫn (Pipeline) hoạt động mượt mà, không gây xung đột."}, {"id": 21, "ch": "C4", "q": "Bus ngoại là bus giao tiếp với.", "opts": ["Modem, Fax, Seria.", "Sound, Vga, Lan.", "Sound, Lan, Fax", "Modem, Lan, Vga."], "ans": 0, "exp": "Bài giảng Mục 4.5.1 & Hình 4.12 (trang 69–70): Bus mở rộng / Bus ngoại (Expansion Bus) nối với các thiết bị tốc độ thấp như Modem, FAX, Serial."}, {"id": 22, "ch": "C2", "q": "Số Transitor tích hợp trong CPU Pentium III là?", "opts": ["42.000.000", "7.500.000", "2.100.000", "24.000.000"], "ans": 3, "exp": "Theo 4 mốc tăng dần của dòng Pentium (Pentium I: 2,1 triệu; Pentium II: 7,5 triệu; Pentium III: 24 triệu; Pentium IV: 42 triệu). Lưu ý: một số barem cũ có thể ghi 7.500.000, ưu tiên chốt theo đáp án thầy trên lớp."}, {"id": 23, "ch": "C1", "q": "Số 10101111 trong hệ 2 khi đổi sang hệ 16 sẽ cho kết quả nào đúng?", "opts": ["FF", "AF", "9F", "74"], "ans": 1, "exp": "Tách đôi mỗi nhóm 4 bit: 1010₂ = 10 (A) và 1111₂ = 15 (F) → AF₁₆."}, {"id": 24, "ch": "C1", "q": "Đặc trưng của máy tính điện tử thế hệ 2 là:", "opts": ["IC.", "Transitor.", "Mạch tích hợp.", "Đèn điện tử."], "ans": 1, "exp": "Bài giảng Mục 1.1.2 (trang 7): Thế hệ 2 (1958–1964) đặc trưng bởi sự thay thế đèn điện tử bằng các Transistor lưỡng cực."}, {"id": 25, "ch": "C2", "q": "Khi nói đến GHz tức là nói đến", "opts": ["CPU", "HDD", "Máy in", "RAM"], "ans": 0, "exp": "Bài giảng Mục 2.8.1 (trang 30): Tốc độ xử lý (xung nhịp) của CPU được đo bằng đơn vị GHz hoặc MHz."}, {"id": 26, "ch": "C4", "q": "Tốc độ truyền tối đa của đĩa cứng chuẩn SATA là", "opts": ["3Gb/s", "900MB/s", "900Mb/s", "3GB/s"], "ans": 0, "exp": "Bài giảng Mục 4.1.2 (trang 62): Chuẩn SATA II đạt tốc độ truyền tối đa 3Gb/s (3Gbps, chữ b thường)."}, {"id": 27, "ch": "C3", "q": "Trong các loại ROM sau, loại nào không thể xóa.", "opts": ["Tất cả sai", "PROM", "EEFROM", "EPROM"], "ans": 1, "exp": "Bài giảng Mục 3.1.1.2 & Bảng 3.1 (trang 37–38): PROM được chế tạo bằng các mối nối cầu chì, chỉ ghi 1 lần và không thể xóa."}, {"id": 28, "ch": "C4", "q": "Đĩa DVD ra đời năm nào?", "opts": ["1995", "1997", "1998", "1988"], "ans": 0, "exp": "Chuẩn đĩa quang DVD ra đời vào năm 1995."}, {"id": 29, "ch": "C56", "q": "Hàm 06h của ngắt 21 dùng để?", "opts": ["Nhập/ xuất từ thiết bị chuẩn..", "Đọc dữ liệu nối cổng COM1", "Đợi đọc 1 lệnh từ bàn phím", "Xuất ra cổng COM1"], "ans": 0, "exp": "Bài giảng Mục 6.3 (trang 105): Hàm 06h của INT 21h dùng để Nhập/Xuất từ thiết bị chuẩn (không đợi)."}, {"id": 30, "ch": "C56", "q": "Hàm 3Ch của ngắt 21 dùng để?", "opts": ["Đóng tập tin.", "Tạo tập tin mới..", "Mở tập tin cũ", "Đọc nội dung tập tin vào bộ nhớ."], "ans": 1, "exp": "Bài giảng Mục 6.3 (trang 105): Hàm 3Ch (Create) của INT 21h dùng để tạo tập tin mới."}, {"id": 31, "ch": "C1", "q": "Ý kiến nào là thành quả của qui luật moore.", "opts": ["Phần mềm ngày càng phong phú.", "Tiết kiệm năng lượng.", "Số lượng máy tính bán được nhiều.", "Chi phí cho máy tính tăng."], "ans": 1, "exp": "Bài giảng Mục 1.3 (trang 11): Kết quả của quy luật Moore gồm giảm chi phí, giảm kích thước linh kiện, tăng độ tin cậy và tiết kiệm năng lượng."}, {"id": 32, "ch": "C1", "q": "Số 101 trong hệ 10 khi đổi sang hệ 16 sẽ cho kết quả nào đúng?", "opts": ["59", "65", "101", "78"], "ans": 1, "exp": "101 : 16 = 6 dư 5 → 65₁₆."}, {"id": 33, "ch": "C4", "q": "Tốc độ đọc chuẩn của DVDROM là.", "opts": ["1,2MB/s.", "1,2Mb/s.", "1,3MB/s.", "1,3Mb/s."], "ans": 2, "exp": "Bài giảng Mục 4.2 (trang 65): Tốc độ đọc chuẩn (1X) của DVD là 1,3MB/s (chữ B hoa = Byte/giây)."}, {"id": 34, "ch": "C2", "q": "CPU 8086 ra đời năm nào?", "opts": ["1978", "1977", "1979", "1980"], "ans": 0, "exp": "Bài giảng Hình 1.4 (trang 11): CPU Intel 8086 ra đời vào năm 1978 (Mẹo nhớ: 86 lùi thành 78)."}, {"id": 35, "ch": "C56", "q": "Hàm 41h của ngắt 21 dùng để?", "opts": ["Tạo tập tin mới..", "Mở tập tin cũ", "Xóa tập tin.", "Đóng tập tin."], "ans": 2, "exp": "Bài giảng Mục 6.3 (trang 106): Hàm 41h của INT 21h dùng để xóa tập tin trên đĩa."}, {"id": 36, "ch": "C56", "q": "Tập tin *.COM chỉ dùng các thanh ghi nào?", "opts": ["CS, DS, ES, SS", "AL, BL, CL, DL", "AH, BH, CH, DH", "AX, BX, CX, DX"], "ans": 0, "exp": "Bài giảng Mục 5.4.1 (trang 89): Tập tin .COM chỉ dùng một đoạn duy nhất, cả 4 thanh ghi đoạn CS, DS, ES, SS đều có giá trị giống nhau."}, {"id": 37, "ch": "C2", "q": "Quá trình thực hiện trong CPU là.", "opts": ["Tìm nạp - giải mã - thực hiện.", "Giải mã - tìm nạp - thực hiện.", "Thực hiện - giải mã - tìm nạp.", "Tìm nạp - thực hiện - giải mã."], "ans": 0, "exp": "Chu trình thực hiện lệnh cơ bản trong CPU: Tìm nạp (Fetch) → Giải mã (Decode) → Thực hiện (Execute)."}, {"id": 38, "ch": "C3", "q": "Sự thất bại cache là.", "opts": ["Quá trình tìm có dữ liệu, không thể truy xuất.", "Quá trình tìm kiếm không có trong cache", "Tất cả các ý trên sai.", "Lỗi do cache hỏng."], "ans": 1, "exp": "Bài giảng Mục 3.3.2 (trang 43): Thất bại cache (Cache Miss) là khi bộ xử lý không tìm gặp phần tử cần dùng trong cache."}, {"id": 39, "ch": "C2", "q": "Mỗi giai đoạn lệnh dạng mã máy thực hiện trong.", "opts": ["1 chu kỳ lệnh.", "Cả 2 đều đúng.", "Cả 2 ý đều sai.", "Nhiều chu kỳ lệnh."], "ans": 1, "exp": "Bài giảng Mục 2.5 (trang 25) ghi nguyên văn: 'Mỗi giai đoạn được thi hành trong một hoặc nhiều chu kỳ xung nhịp' → Chọn B (Cả 2 đều đúng)."}, {"id": 40, "ch": "C2", "q": "Loại CPU với số chân nào của hãng Intel", "opts": ["1366.", "938.", "939.", "940."], "ans": 0, "exp": "Socket LGA 1366 là của hãng Intel; các chuẩn 938, 939, 940 đều là socket của AMD."}, {"id": 41, "ch": "C2", "q": "CPU 80486 ra đời năm nào?", "opts": ["1998", "1990", "1997", "1989"], "ans": 3, "exp": "Intel cho ra mắt bộ vi xử lý 80486 vào năm 1989."}, {"id": 42, "ch": "C2", "q": "CPU Pentium IV ra đời năm nào?", "opts": ["2002", "1999", "1997", "2000"], "ans": 3, "exp": "Intel ra mắt CPU Pentium IV vào năm 2000."}, {"id": 43, "ch": "C2", "q": "Kỹ thuật ống dẫn là kỹ thuật.", "opts": ["Làm cho các giai đoạn khác nhau của nhiều lệnh thực thi cùng lúc.", "Nhiều lệnh thực thi cùng lúc.", "Nhiều công việc của một lệnh thực thi cùng lúc.", "Tất cả sai."], "ans": 0, "exp": "Bài giảng Mục 2.6.1 (trang 26): Kỹ thuật ống dẫn (Pipeline) làm cho các giai đoạn khác nhau của nhiều lệnh được thi hành cùng một lúc."}, {"id": 44, "ch": "C4", "q": "Đĩa cứng hiện nay có các chuẩn giao tiếp phổ biến nào?", "opts": ["PCI, ATA, SATA, SCSI", "ATA, SATA, SCSI, PCI.", "ISA, SATA, SCSI", "ATA, SATA, SCSI"], "ans": 3, "exp": "Bài giảng Mục 4.1.1 (trang 59–60): Các chuẩn giao tiếp phổ biến của đĩa cứng là ATA, SATA và SCSI."}, {"id": 45, "ch": "C56", "q": "Chương trình *.EXE khi thi hành?", "opts": ["Tất cả sai.", "Do nằm trên nhiều đoạn nên lúc nhanh lúc chậm.", "Chậm hơn tập tin .COM", "Nhanh hơn tập tin .COM"], "ans": 2, "exp": "Bài giảng Mục 5.4.1 (trang 90): Tập tin dạng EXE có header và nằm ở nhiều đoạn nên thi hành chậm hơn tập tin dạng COM."}, {"id": 46, "ch": "C1", "q": "Số 19 trong hệ 10 khi đổi sang hệ 8 sẽ cho kết quả nào đúng?", "opts": ["22", "21", "23", "19"], "ans": 2, "exp": "19 : 8 = 2 dư 3 → 23₈."}, {"id": 47, "ch": "C56", "q": "Khi một ngắt xảy ra, bộ xử lý thi hành các bước nào.", "opts": ["Thực hiện xong lệnh đang làm, lưu trữ trạng thái hiện tại, nhảy đến chương trình phục vụ ngắt, khôi phục các trạng thái cũ.", "Nhảy đến chương trình phục vụ, thực hiện lệnh, khôi phục trạng thái cũ.", "Tạm ngưng chương trình đang chạy, thực hiện lệnh, lưu trữ trạng thái, khôi phục trạng thái cũ.", "Khôi phục trạng thái cũ, thực hiện lệnh, nhảy đến chương trình phục vụ."], "ans": 0, "exp": "Quy trình xử lý ngắt chuẩn: thực hiện xong lệnh hiện hành → lưu trạng thái hiện tại → nhảy đến trình phục vụ ngắt → khôi phục trạng thái cũ."}, {"id": 48, "ch": "C1", "q": "Số 101100 trong hệ 2 khi đổi sang hệ 8 sẽ cho kết quả nào đúng?", "opts": ["17", "54", "40", "60"], "ans": 1, "exp": "Tách thành từng nhóm 3 bit từ phải sang trái: 101₂ = 5 và 100₂ = 4 → 54₈."}, {"id": 49, "ch": "C3", "q": "Trong các loại RAM sau, loại nào có 168 chân?", "opts": ["SDRAM", "DDRAM 2", "DDRAM 1", "DDRAM 3"], "ans": 0, "exp": "Bài giảng Mục 3.1.1.1 (trang 35): SDR SDRAM có 168 chân và hai rãnh trên đầu nối."}, {"id": 50, "ch": "C2", "q": "Phát biểu nào không phải lợi ích của CPU RISC.", "opts": ["Thời gian cần thiết kế bộ điều khiển ít.", "Chương trình dịch gặp nhiều khó khăn.", "Tốc độ tính toán nhanh.", "Diện tích bộ xử lý giảm."], "ans": 1, "exp": "Chương trình dịch gặp nhiều khó khăn khi biên dịch tối ưu là nhược điểm của RISC, không phải lợi ích."}, {"id": 51, "ch": "C3", "q": "Xét tính hiệu quả của bộ nhớ trong dựa vào.", "opts": ["Thời gian thâm nhập và dung lượng.", "Tốc độ truy xuất và dung lượng.", "bus dữ liệu", "Thời gian thâm nhập, bề rộng dãy thông."], "ans": 3, "exp": "Bài giảng Mục 3.4 (trang 49): Việc đo hiệu quả của bộ nhớ trong dựa vào thời gian thâm nhập và bề rộng dải thông."}, {"id": 52, "ch": "C4", "q": "Cách thâm nhập dữ liệu trên băng từ.", "opts": ["Tuần tự.", "Thập phân.", "Nhị phân.", "Ngẫu nhiên."], "ans": 0, "exp": "Bài giảng Mục 4.4 (trang 67): Thâm nhập dữ liệu trên băng từ là tuần tự (khác với đĩa từ là ngẫu nhiên)."}, {"id": 53, "ch": "C3", "q": "Trừng phạt cache là.", "opts": ["Thời gian thâm nhập đĩa cứng và thời gian chuyển khối về cache.", "Thời gian thâm nhập RAM và thời gian thâm nhập đĩa cứng.", "Thời gian chuyển khối cần tìm về cache.", "Thời gian thâm nhập bộ nhớ trong và thời gian chuyển khối cần đọc về cache."], "ans": 3, "exp": "Bài giảng Mục 3.3.2 (trang 43): Trừng phạt cache gồm thời gian thâm nhập bộ nhớ trong và thời gian chuyển khối từ bộ nhớ trong về cache."}, {"id": 54, "ch": "C2", "q": "Ưu điểm nào không có trong tổ hợp toán hạng thanh ghi - thanh ghi.", "opts": ["Chiều dài mã máy cố định", "Thâm nhập bộ nhớ nhiều.", "Tạo các mã máy đơn giản", "Số chu kỳ xung nhịp cần thiết cho việc thực hiện lệnh là cố định."], "ans": 1, "exp": "Toán hạng nằm ngay trong thanh ghi của CPU nên không cần thâm nhập bộ nhớ (không có đặc điểm 'Thâm nhập bộ nhớ nhiều')."}, {"id": 55, "ch": "C56", "q": "Để biên dịch một chương trình cấp cao sang dạng mã máy người ta sử dụng.", "opts": ["Tất cả các ý trên sai.", "Trình biên dịch, bộ dịch hợp ngữ.", "Bộ dịch hợp ngữ, Assembler.", "Trình biên dịch, bộ đếm chương trình."], "ans": 1, "exp": "Để chuyển chương trình cấp cao sang mã máy, hệ thống dùng Trình biên dịch (Compiler) và Bộ dịch hợp ngữ (Assembler)."}, {"id": 56, "ch": "C56", "q": "Chương trình *.COM được nạp vào bộ nhớ trong và thực hiện?", "opts": ["Chậm hơn tập tin *.EXE", "Nhanh hơn tập tin *.EXE", "Tất cả sai.", "Hai loại tập tin này thực hiện như nhau"], "ans": 1, "exp": "Bài giảng Mục 5.4.1 (trang 89): Tập tin COM được nạp vào bộ nhớ trong và thực hiện nhanh hơn tập tin EXE."}, {"id": 57, "ch": "C56", "q": "Ngắt quãng là quá trình.", "opts": ["CPU tự ngưng hoạt động.", "Máy tính hoạt động bình thường.", "Máy tính tự tắt.", "CPU hoạt động ngưng theo sự sắp đặt trước."], "ans": 3, "exp": "Ngắt quãng (Interrupt) là quá trình CPU tạm ngưng hoạt động hiện tại theo sự sắp đặt trước để phục vụ yêu cầu ngắt."}, {"id": 58, "ch": "C3", "q": "Thứ tự nào đúng của dung lượng bộ nhớ được sắp xếp tăng dần.", "opts": ["Thanh ghi, cache, ram, đĩa cứng, đĩa cd, đĩa mềm.", "Thanh ghi, cache, đĩa cứng, đĩa cd, ram, đĩa mềm.", "Thanh ghi, ram, cache, đĩa cứng, đĩa cd, đĩa mềm.", "Thanh ghi, cache, đĩa cd, ram, đĩa mềm, đĩa cứng."], "ans": 0, "exp": "Bài giảng Mục 3.2 & Hình 3.9 (trang 41–42): Thứ tự phân cấp chuẩn trong đề ôn là Thanh ghi → Cache → RAM → Đĩa cứng → Đĩa CD → Đĩa mềm."}, {"id": 59, "ch": "C4", "q": "Trong các ổ đĩa quang sau, ổ nào có ít chức năng nhất.", "opts": ["DVD combo", "CDRW", "CDROM", "DVDWR"], "ans": 2, "exp": "Bài giảng Mục 4.2 (trang 65): Ổ CD-ROM chỉ có duy nhất chức năng đọc đĩa CD."}, {"id": 60, "ch": "C4", "q": "Kỹ thuật RAID nào sử dụng kỹ thuật ghi song song.", "opts": ["RAID 0.", "RAID 2.", "RAID 5.", "RAID 4."], "ans": 1, "exp": "Bài giảng Mục 4.6.3–4.6.4 (trang 73–74): RAID 2 dùng 'truy cập đĩa song song' (đọc/ghi đồng thời toàn bộ đĩa dữ liệu và đĩa sửa lỗi) và RAID 3 dùng 'ghi song song'. Vì 4 phương án không có RAID 3 (chỉ có RAID 0, 2, 4, 5) nên chọn B. RAID 2."}, {"id": 61, "ch": "C2", "q": "Bước nào không có trong các bước thi hành lệnh mã máy.", "opts": ["Thi hành.", "Tìm lệnh.", "Giải mã.", "Đọc lệnh."], "ans": 1, "exp": "Bài giảng Mục 2.5 (trang 25): 5 giai đoạn gồm Đọc lệnh (IF), Giải mã (ID), Thi hành (EX), Thâm nhập bộ nhớ/nhảy (MEM), Lưu trữ kết quả (RS) — không có bước 'Tìm lệnh'."}, {"id": 62, "ch": "C4", "q": "Đĩa cứng cho máy chủ thường có số vòng quay/ giây (phút) là.", "opts": ["4500.. 5400", "5400.. 7200", "10000.. 15000", "3600.. 4500"], "ans": 2, "exp": "Bài giảng Bảng 4.1 (trang 59): Đĩa cứng tốc độ cao dành cho máy chủ (Server) thường quay 10.000..15.000 vòng/phút."}, {"id": 63, "ch": "C2", "q": "Loại CPU với số chân nào không phải của hãng Intel", "opts": ["775.", "370.", "939.", "1156."], "ans": 2, "exp": "Socket 939 là của hãng AMD; còn 370, 775 và 1156 đều là chuẩn chân cắm của Intel."}, {"id": 64, "ch": "C1", "q": "Số 10100 trong hệ 2 khi đổi sang hệ 10 sẽ cho kết quả nào đúng?", "opts": ["10", "12", "14", "20"], "ans": 3, "exp": "10100₂ = 1×2⁴ + 0×2³ + 1×2² + 0×2¹ + 0×2⁰ = 16 + 4 = 20₁₀."}, {"id": 65, "ch": "C1", "q": "Hệ thống bus trong máy tính gồm.", "opts": ["bus giao tiếp, bus điều khiển, bus số liệu.", "bus dữ liệu, bus địa chỉ, bus điều khiển.", "bus địa chỉ, bus số liệu, bus giao tiếp.", "bus dữ liệu, bus điều khiển, bus giao tiếp."], "ans": 1, "exp": "Bài giảng Mục 1.5 (trang 13): Hệ thống bus bao gồm 3 loại: Bus dữ liệu, Bus địa chỉ và Bus điều khiển."}, {"id": 66, "ch": "C3", "q": "Trong các loại RAM sau, loại nào có 184 chân?", "opts": ["DDRAM 1", "DDRAM 3", "DDRAM 2", "SDRAM"], "ans": 0, "exp": "Bài giảng Mục 3.1.1.1 (trang 35): DDR SDRAM (DDRAM 1) có 184 chân và một rãnh trên đầu nối."}, {"id": 67, "ch": "C3", "q": "Thẻ nhớ thường có dung lượng.", "opts": ["> đĩa mềm, < đĩa cứng.", "Tất cả các ý trên sai.", "= đĩa mềm, = đĩa cứng.", "> đĩa cứng, < đĩa mềm."], "ans": 0, "exp": "Thẻ nhớ có dung lượng lớn hơn đĩa mềm (1,44MB) nhưng nhỏ hơn đĩa cứng."}, {"id": 68, "ch": "C1", "q": "Dự đoán 'Khả năng của máy tính sẽ tăng lên gấp đôi sau 18 tháng với giá thành là như nhau' do.", "opts": ["Michel Moore.", "Richate Moore.", "Gordon Moore.", "Linux Moore."], "ans": 2, "exp": "Bài giảng Mục 1.3 (trang 11): Dự đoán này do Gordon Moore (đồng sáng lập Intel) đưa ra năm 1965."}, {"id": 69, "ch": "C1", "q": "Loại máy tính nào được liệt kê vào để thiết kế máy tính.", "opts": ["Máy tính đa năng.", "Máy tính đa cấu hình.", "Máy tính đa nhân.", "Máy tính song song."], "ans": 3, "exp": "Bài giảng Mục 2.7 (trang 29) & Bảng 1.1 (trang 8): Kiến trúc thiết kế máy tính được liệt kê riêng thành một mục trong giáo trình là Máy tính song song (SISD, SIMD, MISD, MIMD); các khái niệm ở A, B, C không có trong bài giảng."}, {"id": 70, "ch": "C2", "q": "Tốc độ máy tính phụ thuộc vào.", "opts": ["RAM, CPU, Mainboard, Lan", "CPU, RAM, HDD, Mainboard, sound.", "Mainboard, RAM, CPU, FDD", "CPU, RAM, HDD, Mainboard."], "ans": 3, "exp": "Bài giảng Mục 2.8.1 (trang 30): Tốc độ xử lý của máy tính phụ thuộc chính vào 4 linh kiện cốt lõi: CPU, RAM, HDD và Mainboard."}, {"id": 71, "ch": "C3", "q": "Trong các cấp bộ nhớ, bộ nhớ nào có giá thành cao nhất.", "opts": ["RAM.", "Thanh ghi.", "Bộ nhớ cache.", "Đĩa cứng."], "ans": 1, "exp": "Bài giảng Hình 3.10 (trang 42): Thanh ghi nằm ở đỉnh tháp phân cấp nên có tốc độ nhanh nhất và giá thành/bit cao nhất."}, {"id": 72, "ch": "C3", "q": "Bộ nhớ quy ước có dung lượng.", "opts": ["640KB.", "256KB.", "64KB.", "128 KB."], "ans": 0, "exp": "Vùng bộ nhớ quy ước (Conventional Memory) trong kiến trúc IBM PC/DOS có dung lượng chuẩn là 640KB."}, {"id": 73, "ch": "C56", "q": "Hàm 4Ch của ngắt 21 dùng để?", "opts": ["Kết thúc chương trình, trở về hệ điều hành.", "Đóng tập tin.", "Tạo tập tin mới..", "Mở tập tin cũ"], "ans": 0, "exp": "Bài giảng Mục 6.3 (trang 107): Hàm 4Ch của INT 21h dùng để kết thúc chương trình và trở về hệ điều hành DOS."}, {"id": 74, "ch": "C1", "q": "Kiến trúc mềm của máy tính dựa vào.", "opts": ["Phần mềm bộ xử lý.", "Phần mềm hệ điều hành.", "Tất cả sai.", "Phần mềm hệ thống."], "ans": 3, "exp": "Kiến trúc mềm của máy tính gắn liền với lớp phần mềm hệ thống (hệ điều hành, trình biên dịch, hợp ngữ...)."}, {"id": 75, "ch": "C3", "q": "Bộ nhớ nào không là bộ nhớ trong của máy tính.", "opts": ["ROM.", "RAM.", "Đĩa cứng.", "Cache."], "ans": 2, "exp": "Bài giảng Mục 3.1.2 (trang 38): Đĩa cứng thuộc nhóm bộ nhớ ngoài, không phải bộ nhớ trong."}, {"id": 76, "ch": "C2", "q": "CPU Pentium III có số chân.", "opts": ["478 chân.", "1156 chân.", "775 chân.", "370 chân."], "ans": 3, "exp": "CPU Intel Pentium III dùng chuẩn Socket 370 chân."}, {"id": 77, "ch": "C1", "q": "Ý kiến nào không là thành quả của qui luật moore.", "opts": ["Phần mềm ngày càng phong phú.", "Kích thước linh kiện giảm.", "Tăng độ tin cậy.", "Chi phí cho máy tính giảm."], "ans": 0, "exp": "Bài giảng Mục 1.3 (trang 11): Quy luật Moore nói về phần cứng bán dẫn, không đề cập đến việc phần mềm ngày càng phong phú."}, {"id": 78, "ch": "C3", "q": "Trong các loại RAM sau, loại RAM nào có tốc độ truy xuất là nhanh nhất.", "opts": ["DDRAM", "SDRAM.", "EDU RAM", "RDRAM"], "ans": 3, "exp": "Bài giảng Mục 3.1.1.1 (trang 34) & Mục 3.4 (trang 52): RDRAM (Rambus RAM) tổ chức bộ nhớ đan chéo dải độc lập có tốc độ truy xuất nhanh nhất."}, {"id": 79, "ch": "C3", "q": "Kiểu phân cấp bộ nhớ nào sau đây có thứ tự đúng nhất.", "opts": ["Thanh ghi, ram, cache, đĩa cứng, đĩa cd, đĩa mềm.", "Thanh ghi, cache, đĩa cd, ram, đĩa mềm, đĩa cứng.", "Thanh ghi, cache, đĩa cứng, đĩa cd, ram, đĩa mềm.", "Thanh ghi, cache, ram, đĩa cứng, đĩa cd, đĩa mềm."], "ans": 3, "exp": "Bài giảng Hình 3.9 & 3.10 (trang 42): Phân cấp chuẩn từ trên xuống là Thanh ghi → Cache → RAM → Đĩa cứng → Đĩa CD → Đĩa mềm."}, {"id": 80, "ch": "C56", "q": "Kích thước chương trình *.COM tối đa là?", "opts": ["32K", "16K", "126K", "64K"], "ans": 3, "exp": "Bài giảng Mục 5.4.1 (trang 89): Kích thước chương trình dạng .COM tối đa là 64K."}, {"id": 81, "ch": "C2", "q": "Khó khăn nào có trong kỹ thuật ống dẫn.", "opts": ["Khó khăn do làm việc với thanh ghi.", "Khó khăn về số liệu.", "Khó khăn do việc thiết kế bộ đếm chương trình.", "Khó khăn về lưu trữ dữ liệu."], "ans": 1, "exp": "Kỹ thuật ống dẫn gặp 3 nhóm khó khăn: xung đột cấu trúc, khó khăn về số liệu (Data Hazard) và lệnh nhảy (điều khiển)."}, {"id": 82, "ch": "C2", "q": "CPU Pentium II ra đời năm nào?", "opts": ["1999", "1993", "1997", "1998"], "ans": 2, "exp": "CPU Intel Pentium II ra đời vào năm 1997."}, {"id": 83, "ch": "C4", "q": "Đĩa CD ra đời năm nào?", "opts": ["1980", "1988", "1978", "1982"], "ans": 2, "exp": "Bài giảng Mục 4.2 Đĩa quang (trang 64) ghi rõ: 'Ra đời vào năm 1978, đây là sản phẩm của sự hợp tác nghiên cứu giữa hai công ty Sony và Philips...' (Lưu ý: phát hành thương mại năm 1982)."}, {"id": 84, "ch": "C56", "q": "Hàm 3Eh của ngắt 21 dùng để?", "opts": ["Mở tập tin cũ", "Tạo tập tin mới..", "Đóng tập tin.", "Đọc nội dung tập tin vào bộ nhớ."], "ans": 2, "exp": "Bài giảng Mục 6.3 (trang 106): Hàm 3Eh của INT 21h dùng để đóng tập tin đang mở."}, {"id": 85, "ch": "C56", "q": "Ngắt quãng là quá trình.", "opts": ["Máy tính tự tắt.", "CPU hoạt động ngưng theo sự sắp đặt trước.", "CPU tự ngưng hoạt động.", "Máy tính hoạt động bình thường."], "ans": 1, "exp": "Ngắt quãng (Interrupt) làm CPU ngưng hoạt động hiện tại theo sự sắp đặt trước để phục vụ ngắt."}, {"id": 86, "ch": "C4", "q": "Kỹ thuật RAID nào không sử dụng kỹ thuật truy cập đĩa trong mảng.", "opts": ["RAID 5.", "RAID 6.", "RAID 4.", "RAID 3."], "ans": 3, "exp": "Bài giảng Mục 4.6.5 (trang 75): Từ RAID 4 đến RAID 6 dùng kỹ thuật truy cập các đĩa trong mảng độc lập, còn RAID 3 dùng kỹ thuật ghi song song."}, {"id": 87, "ch": "C1", "q": "Kiến trúc nào không nằm trong kiến trúc máy tính.", "opts": ["Tổ chức máy tính.", "Kiến trúc phần mềm.", "Kiến trúc phần cứng.", "Lắp đặt phần cứng."], "ans": 3, "exp": "Kiến trúc máy tính gồm Tổ chức máy tính, Kiến trúc phần cứng và Kiến trúc phần mềm; 'Lắp đặt phần cứng' không phải một kiến trúc."}, {"id": 88, "ch": "C1", "q": "Người ta phân máy tính gồm các loại.", "opts": ["Máy để bàn, máy xách tay, máy cầm tay.", "Siêu máy tính, máy tính lớn, máy vi tính, máy tính mini.", "Máy chủ, máy để bàn, máy xách tay.", "Desktop, Laptop, Ipod."], "ans": 1, "exp": "Bài giảng Mục 1.2 (trang 9): Phân loại máy tính gồm 4 loại: Siêu máy tính, Máy tính lớn, Máy tính mini và Máy vi tính."}, {"id": 89, "ch": "C2", "q": "CPU dòng 2 nhân, 4 nhân của Intel thường có số chân là", "opts": ["370 chân.", "775 chân.", "478 chân.", "1156 chân."], "ans": 1, "exp": "Dòng CPU 2 nhân, 4 nhân (Core 2 Duo / Core 2 Quad) của Intel thường dùng Socket LGA 775 chân."}, {"id": 90, "ch": "C56", "q": "Chương trình *.EXE thường lớn và nằm ở?", "opts": ["Nằm trên đoạn CSeg", "Tất cả sai.", "Nhiều đoạn khác nhau.", "Chỉ trên 1 đoạn duy nhất."], "ans": 2, "exp": "Bài giảng Mục 5.4.1 (trang 90): Tập tin đuôi EXE dùng cho chương trình lớn và nằm ở nhiều đoạn khác nhau."}, {"id": 91, "ch": "C2", "q": "Số Transitor tích hợp trong CPU 2 nhân là?", "opts": ["220.000.000", "410.000.000", "150.000.000", "100.000.000"], "ans": 0, "exp": "CPU 2 nhân thế hệ đầu tích hợp khoảng 220.000.000 (220 triệu) transistor."}, {"id": 92, "ch": "C4", "q": "Tốc độ đọc chuẩn của CDROM là.", "opts": ["155Kb/s.", "150Kb/s.", "155KB/s.", "150KB/s."], "ans": 3, "exp": "Bài giảng Mục 4.2 (trang 64): Tốc độ đọc chuẩn của CD-ROM là 150KB/s (1X, chữ B hoa = Byte/giây)."}, {"id": 93, "ch": "C4", "q": "Trong các loại BUS giao tiếp sau, BUS nào có tốc độ truy xuất thấp nhất.", "opts": ["PCI.", "AGP.", "ISA.", "PCI Express."], "ans": 2, "exp": "Chuẩn bus ISA đời cũ có tốc độ truy xuất thấp nhất."}, {"id": 94, "ch": "C2", "q": "Kiểu tổ hợp toán hạng nào không được dùng trong ALU.", "opts": ["Thanh ghi - Thanh ghi", "Bộ nhớ - Bộ nhớ.", "Thanh ghi - Ngăn xếp.", "Thanh ghi - Bộ nhớ."], "ans": 2, "exp": "Các kiểu tổ hợp toán hạng trong ALU gồm Thanh ghi–Thanh ghi, Thanh ghi–Bộ nhớ và Bộ nhớ–Bộ nhớ; không có Thanh ghi–Ngăn xếp."}, {"id": 95, "ch": "C2", "q": "Thanh ghi nào không có trong máy tính.", "opts": ["Thanh ghi lệnh.", "Thanh ghi chỉ số.", "Thanh ghi điều khiển.", "Thanh ghi trạng thái."], "ans": 2, "exp": "Bài giảng Mục 2.2 (trang 18–21): CPU có Thanh ghi lệnh (IR), Thanh ghi chỉ số (SI, DI) và Thanh ghi trạng thái/cờ (F), không có 'Thanh ghi điều khiển'."}, {"id": 96, "ch": "C56", "q": "Công việc nào không được dùng trong ngắt quãng.", "opts": ["Người lập trình dùng dịch vụ của hệ điều hành.", "Cho một chương trình chạy từng lệnh.", "Lưu trữ dữ liệu lên bộ nhớ.", "Ngoại vi đòi hỏi nhập hoặc xuất số liệu."], "ans": 2, "exp": "Ngắt dùng để gọi dịch vụ HĐH, chạy từng lệnh (cờ Trap TF) hoặc phục vụ I/O ngoại vi; không dùng để lưu trữ dữ liệu thông thường lên bộ nhớ."}, {"id": 97, "ch": "C56", "q": "Các ngôn ngữ C, Python, Java ... được gọi là.", "opts": ["Ngôn ngữ hệ thống.", "Ngôn ngữ cấp cao.", "Ngôn ngữ máy.", "Ngôn ngữ lập trình toán học."], "ans": 1, "exp": "C, Python, Java thuộc nhóm ngôn ngữ lập trình cấp cao (High-level languages)."}, {"id": 98, "ch": "C2", "q": "CPU Pentium IV 2.4GHz có số chân.", "opts": ["775 chân.", "370 chân.", "478 chân.", "1156 chân."], "ans": 2, "exp": "CPU Pentium IV bản 2.4GHz (Northwood) dùng chuẩn Socket 478 chân."}, {"id": 99, "ch": "C2", "q": "Số Transitor tích hợp trong CPU Pentium IV là?", "opts": ["7.500.000", "2.100.000", "42.000.000", "24.000.000"], "ans": 2, "exp": "CPU Intel Pentium IV thế hệ đầu tích hợp 42.000.000 (42 triệu) transistor."}, {"id": 100, "ch": "C3", "q": "Trong các loại RAM sau, loại nào có 240 chân?", "opts": ["DDRAM 2", "DDRAM 1", "SIMM", "SDRAM"], "ans": 0, "exp": "Bài giảng Mục 3.1.1.1 (trang 36): DDR2 SDRAM (DDRAM 2) có 240 chân."}, {"id": 101, "ch": "C1", "q": "Khi nói đến MB thiết bị nào không được nói đến.", "opts": ["CPU", "HDD", "RAM", "Máy in"], "ans": 3, "exp": "CPU (bộ nhớ đệm Cache tính bằng MB), HDD và RAM đều gắn với đơn vị dung lượng MB/GB, còn Máy in tính theo trang/phút (ppm) và DPI."}, {"id": 102, "ch": "C3", "q": "Cách nào không phải là cách chọn khối bộ nhớ đưa vào cache?", "opts": ["Kiểu phối hợp theo tập hợp.", "Kiểu hoàn toàn phối hợp.", "Kiểu tương ứng gián tiếp.", "Kiểu tương ứng trực tiếp."], "ans": 2, "exp": "Bài giảng Mục 3.3.3.1 (trang 43–44): Có 3 kiểu ánh xạ khối vào cache là Tương ứng trực tiếp, Hoàn toàn phối hợp và Phối hợp theo tập hợp — không có 'tương ứng gián tiếp'."}, {"id": 103, "ch": "C56", "q": "Hàm 0Ah của ngắt 21 dùng để?", "opts": ["Đợi đọc 1 chuỗi ký tự từ bàn phím, kết thúc bằng Enter..", "Đọc dữ liệu nối cổng COM1", "Xuất ra cổng COM1", "Đợi đọc 1 lệnh từ bàn phím"], "ans": 0, "exp": "Bài giảng Mục 6.3 (trang 105): Hàm 0Ah của INT 21h dùng để đợi đọc 1 chuỗi ký tự từ bàn phím, kết thúc bằng Enter."}, {"id": 104, "ch": "C4", "q": "Bus giao tiếp nào chỉ dùng cho card màn hình.", "opts": ["PCI Express.", "IDE.", "PCI.", "ISA."], "ans": 0, "exp": "Trong 4 phương án gốc in trên đề (PCI Express, IDE, PCI, ISA) không có AGP nên chọn A. PCI Express (chuẩn đồ họa tốc độ cao thay thế AGP)."}, {"id": 105, "ch": "C3", "q": "Tốc độ truy xuất của loại RAM nào nằm trong khoảng 66..133MHz", "opts": ["RDRAM", "DDRAM", "EDU RAM", "SDRAM."], "ans": 3, "exp": "Bài giảng Mục 3.1.1.1 (trang 34): Tốc độ SDRAM đạt từ 66–133MHz."}, {"id": 106, "ch": "C2", "q": "Kiểu toán hạng nào được dùng trong hệ thống.", "opts": ["Kiểu mảng.", "Kiểu mẫu tin.", "Kiểu số.", "Kiểu con trỏ"], "ans": 2, "exp": "Trong 4 kiểu toán hạng phần cứng (Địa chỉ, Dạng số, Dạng chuỗi, Logic), Kiểu số là toán hạng cơ bản được dùng trong hệ thống."}, {"id": 107, "ch": "C3", "q": "Bộ nhớ trong máy tính bao gồm:", "opts": ["RAM, ROM, HDD, CD, USB.", "RAM, ROM, HDD.", "RAM, ROM", "RAM, đĩa cứng."], "ans": 2, "exp": "Bài giảng Mục 1.5 (trang 14) & Mục 3.1.1 (trang 33): Bộ nhớ trong bao gồm RAM và ROM."}, {"id": 108, "ch": "C56", "q": "Hợp ngữ cho phép tạo tập tin thi hành dạng", "opts": [".COM, .BAT", ".COM, .EXE", ".EXE, .BAT", ".EXE, .html"], "ans": 1, "exp": "Bài giảng Mục 5.4.1 (trang 89): Hợp ngữ MASM cho phép tạo 2 loại tập tin thi hành là .COM và .EXE."}, {"id": 109, "ch": "C2", "q": "Kỹ thuật siêu vô hướng là làm cho máy tính.", "opts": ["Có thể có nhiều giai đoạn thực hiện trong máy tính.", "Chỉ thực hiện 1 công việc trong một thời gian.", "Có thể thực hiện nhiều công việc trong một thời gian.", "Có thể thực hiện đồng thời nhiều lệnh trong một chu kỳ xung nhịp."], "ans": 3, "exp": "Bài giảng Mục 2.6.3 (trang 28): Máy tính siêu vô hướng (Superscalar) thực hiện đồng thời nhiều lệnh trong một chu kỳ xung nhịp."}, {"id": 110, "ch": "C4", "q": "RAID là kỹ thuật.", "opts": ["Hệ thống tìm kiếm nhanh.", "Hệ thống quản lý bộ nhớ.", "Hệ thống đĩa dự phòng.", "Hệ thống truy xuất nhanh trong CPU."], "ans": 2, "exp": "Bài giảng Mục 4.6 (trang 71): RAID (Redundant Array of Independent Disks) là Hệ thống đĩa dự phòng."}, {"id": 111, "ch": "C4", "q": "Đĩa cứng với số vòng quay 7200rps thường dùng cho loại máy tính nào?", "opts": ["Máy để bàn.", "Máy chủ.", "Tất cả đúng.", "Máy xách tay."], "ans": 0, "exp": "Ổ cứng tốc độ 7200 vòng/phút là chuẩn phổ biến cho máy để bàn (Desktop)."}, {"id": 112, "ch": "C1", "q": "Số 35 trong hệ 10 khi đổi sang hệ 2 sẽ cho kết quả nào đúng?", "opts": ["100011", "011101", "110010", "101011"], "ans": 0, "exp": "35 = 32 + 2 + 1 = 2⁵ + 2¹ + 2⁰ = 100011₂."}, {"id": 113, "ch": "C3", "q": "Các nguyên tắc truy cập bộ nhớ cache là:", "opts": ["về không gian, về vị trí.", "về không gian, về giá trị.", "về thời gian, về không gian.", "về thời gian, về giá trị."], "ans": 2, "exp": "Bài giảng Mục 3.3.1 (trang 43): Nạp dữ liệu vào cache dựa trên nguyên tắc về thời gian và nguyên tắc về không gian."}, {"id": 114, "ch": "C2", "q": "CPU dòng i3 của Intel thường có số chân là", "opts": ["370, 478", "478, 775", "1156, 1366", "775, 1156"], "ans": 2, "exp": "Dòng CPU Intel Core i thế hệ đầu sử dụng chuẩn Socket LGA 1156 và LGA 1366."}, {"id": 115, "ch": "C3", "q": "Sự trừng phạt cache ảnh hưởng đến.", "opts": ["Dung lượng cache bị mất.", "Giao tiếp cache và bộ nhớ ngoài.", "Giao tiếp Ram - cache lỗi.", "Thời gian truy cập."], "ans": 3, "exp": "Bài giảng Mục 3.3.4 (trang 48): Trừng phạt cache làm tăng thời gian thâm nhập trung bình (thời gian truy cập)."}, {"id": 116, "ch": "C3", "q": "Thành công cache là.", "opts": ["Bộ xử lý không tìm gặp phần tử cần đọc.", "Dữ liệu có trong RAM.", "Dữ liệu trong bộ nhớ.", "Bộ xử lý tìm gặp phần tử cần đọc."], "ans": 3, "exp": "Bài giảng Mục 3.3.2 (trang 43): Thành công cache (Cache Hit) là khi bộ xử lý tìm gặp phần tử cần đọc trong cache."}, {"id": 117, "ch": "C2", "q": "Kiến trúc CPU với tập lệnh đơn giản là.", "opts": ["Cache", "Thanh ghi", "RISC", "CISC"], "ans": 2, "exp": "RISC (Reduced Instruction Set Computer) là kiến trúc CPU với tập lệnh đơn giản (rút gọn)."}, {"id": 118, "ch": "C3", "q": "Thường bộ nhớ cache L1 nằm đâu trong máy tính.", "opts": ["Tất cả đúng.", "Đĩa cứng.", "Mainboard.", "CPU."], "ans": 3, "exp": "Bài giảng Mục 3.3.5 (trang 49): Cache mức một (Cache L1) là cache trong, nằm bên trong CPU."}, {"id": 119, "ch": "C2", "q": "Máy tính có lệnh dài là.", "opts": ["Thực hiện 2 hoặc 3 lệnh trong mỗi chu kỳ xung nhịp.", "Thực hiện 1 lệnh trong mỗi chu kỳ xung nhịp.", "Thực hiện nhiều công việc của một lệnh trong mỗi chu kỳ xung nhịp.", "Các giai đoạn khác nhau của nhiều lệnh thực thi cùng lúc."], "ans": 2, "exp": "Kiến trúc từ lệnh rất dài (VLIW) gộp nhiều thao tác vào 1 lệnh dài để thực hiện nhiều công việc của một lệnh trong mỗi chu kỳ xung nhịp."}, {"id": 120, "ch": "C56", "q": "Mỗi lệnh dạng ngôn ngữ cấp cao thường gồm bao nhiêu lệnh dạng mã máy.", "opts": ["1 lệnh mã máy → nhiều lệnh cấp cao.", "1 lệnh ngôn ngữ cấp cao → nhiều lệnh mã máy.", "1 lệnh ngôn ngữ cấp cao → 1 lệnh mã máy.", "Tất cả các ý trên."], "ans": 1, "exp": "Một lệnh ngôn ngữ cấp cao (C, Python, Java) khi biên dịch sẽ tạo ra nhiều lệnh dạng mã máy."}, {"id": 121, "ch": "C56", "q": "Chương trình *.EXE không cần bắt đầu bằng lệnh ORG?", "opts": ["255h", "100h", "16h", "32h"], "ans": 1, "exp": "Bài giảng Mục 5.4.1 (trang 90): Tập tin dạng EXE không dùng lệnh ORG 100h ở đầu chương trình."}, {"id": 122, "ch": "C4", "q": "Nhược điểm của đĩa CDROM so với băng từ.", "opts": ["Truy xuất chậm.", "Đọc được 2 mặt.", "Khó bảo quản.", "Lưu trữ nhiều."], "ans": 0, "exp": "Theo barem bộ đề gốc của khoa, chọn A (Truy xuất chậm - so với tốc độ truyền dòng liên tục của băng từ chuyên dụng)."}, {"id": 123, "ch": "C56", "q": "Kiểu định vị nào không có trong bộ xử lý RISC.", "opts": ["Định vị trực tiếp.", "Định vị thanh ghi.", "Định vị đếm.", "Định vị tức thì."], "ans": 2, "exp": "Bài giảng Mục 5.6 (trang 100): Không tồn tại kiểu định vị nào tên là 'Định vị đếm'."}, {"id": 124, "ch": "C56", "q": "Assembler là ngôn ngữ lập trình.", "opts": ["Cấp thấp.", "Mã máy.", "Cấp cao.", "Hợp ngữ."], "ans": 3, "exp": "Bài giảng Mục 5.1 (trang 78–79): Assembler / Assembly là hợp ngữ (sử dụng từ gợi nhớ mã lệnh)."}, {"id": 125, "ch": "C3", "q": "Hiện nay có các loại bộ nhớ nào?", "opts": ["RAM, ROM, HDD, CD, USB.", "RAM, ROM.", "Bộ nhớ RAM, ROM, đĩa cứng, CD.", "Bộ nhớ trong - bộ nhớ ngoài."], "ans": 3, "exp": "Bài giảng Mục 1.5 (trang 13) & Mục 3.1 (trang 33): Phân loại tổng quát gồm Bộ nhớ trong và Bộ nhớ ngoài."}, {"id": 126, "ch": "C4", "q": "Chuẩn RAID nào không nằm trong cơ chế an toàn dữ liệu.", "opts": ["RAID 0.", "RAID 1.", "RAID 2.", "RAID 3."], "ans": 0, "exp": "Bài giảng Mục 4.6.1 (trang 72): RAID 0 không có cơ chế an toàn dữ liệu, nếu hỏng 1 đĩa sẽ mất toàn bộ dữ liệu."}, {"id": 127, "ch": "C4", "q": "Cách thâm nhập dữ liệu trên đĩa CD/DVD.", "opts": ["Ngẫu nhiên.", "Thập phân.", "Nhị phân.", "Tuần tự."], "ans": 0, "exp": "Đầu đọc laser định vị trực tiếp đến từng vùng dữ liệu trên đĩa CD/DVD nên cách thâm nhập là ngẫu nhiên."}, {"id": 128, "ch": "C3", "q": "Thứ tự nào là đúng của các loại bộ nhớ được sắp xếp giảm dần về tốc độ truy xuất.", "opts": ["Thanh ghi, bộ nhớ trong, Cache, bộ nhớ ngoài.", "Cache, bộ nhớ trong, bộ nhớ ngoài, thanh ghi", "Bộ nhớ trong, Cache, bộ nhớ ngoài, thanh ghi", "Thanh ghi, Cache, bộ nhớ trong, bộ nhớ ngoài."], "ans": 3, "exp": "Bài giảng Hình 3.10 (trang 42): Tốc độ truy xuất giảm dần từ đỉnh xuống đáy tháp: Thanh ghi → Cache → Bộ nhớ trong → Bộ nhớ ngoài."}, {"id": 129, "ch": "C4", "q": "Ưu điểm của đĩa CDROM so với băng từ.", "opts": ["Lưu trữ nhiều.", "Dễ bảo quản.", "Đọc được 2 mặt.", "Ghi xóa được."], "ans": 1, "exp": "Đĩa CD-ROM không bị nhiễu từ hay rối dây băng nên dễ bảo quản hơn băng từ."}, {"id": 130, "ch": "C4", "q": "Loại ổ đĩa nào đọc/ ghi được đĩa CD.", "opts": ["CD WR", "DVD Combo", "DVD WR", "Tất cả các ý còn lại"], "ans": 3, "exp": "Cả 3 loại ổ đĩa CD WR (CD-RW), DVD Combo và DVD WR (DVD-RW) đều có khả năng đọc và ghi đĩa CD."}, {"id": 131, "ch": "C1", "q": "Đặc trưng của máy tính điện tử thế hệ 3 là:", "opts": ["IC.", "Mạch tích hợp.", "Transitor.", "Đèn điện tử."], "ans": 0, "exp": "Bài giảng Mục 1.1.3 & Bảng 1.1 (trang 7–8): Thế hệ 3 (1965–1971) đặc trưng bởi Mạch IC (mạch tích hợp). Đáp án A và B cùng một nghĩa (Bảng 1.1 ghi 'Mạch IC')."}, {"id": 132, "ch": "C2", "q": "Loại máy tính nào không là máy tính song song?", "opts": ["SIMM.", "MIMD.", "SIMD.", "SISD."], "ans": 3, "exp": "Bài giảng Mục 2.7 (trang 29): Theo phân loại Flynn (SISD, SIMD, MISD, MIMD), SISD là máy tính tuần tự 1 bộ xử lý nên không phải máy tính song song. (Lưu ý: phương án A. SIMM là tên thanh RAM ở Câu 100, nếu thầy chốt theo đáp án lạ không nằm trong 4 loại thì chọn A)."}, {"id": 133, "ch": "C3", "q": "Cache trong máy tính là?", "opts": ["Cách gọi khác của đĩa cứng.", "Thiết bị ngoại vi.", "Một loại bộ nhớ.", "Chuẩn giao tiếp."], "ans": 2, "exp": "Bài giảng Mục 3.3.2 (trang 43): Cache là một loại bộ nhớ đệm tốc độ cao nằm giữa CPU và bộ nhớ trong."}, {"id": 134, "ch": "C4", "q": "Trong các loại đĩa sau, đĩa nào ghi được trên cả 2 mặt.", "opts": ["CD", "DVD_R", "DVD", "CD_R"], "ans": 2, "exp": "Bài giảng Mục 4.2 (trang 65): Đĩa DVD có thể chứa dữ liệu trên cả hai mặt đĩa (tối đa 17GB), còn DVD-R chỉ ghi được 1 mặt."}, {"id": 135, "ch": "C1", "q": "Đặc trưng của máy tính điện tử thế hệ 1 là:", "opts": ["IC.", "Mạch tích hợp.", "Đèn điện tử.", "Transitor."], "ans": 2, "exp": "Bài giảng Mục 1.1.1 (trang 6): Máy tính thế hệ 1 (1946–1957, như ENIAC) đặc trưng bởi đèn điện tử."}, {"id": 136, "ch": "C56", "q": "Hàm 02h của ngắt 21 dùng để?", "opts": ["Hiển thị 1 ký tự tại vị trí con trỏ.", "Đọc dữ liệu nối cổng COM1", "Xuất ra cổng COM1", "Đợi đọc 1 lệnh từ bàn phím"], "ans": 0, "exp": "Bài giảng Mục 6.3 (trang 104): Hàm 02h của INT 21h hiển thị 1 ký tự tại vị trí con trỏ trên màn hình."}, {"id": 137, "ch": "C3", "q": "Hiệu quả của cache được tính bởi các đơn vị.", "opts": ["Thời gian thâm nhập, tỷ lệ thất bại, thời gian trừng phạt thất bại.", "Thời gian thâm nhập thành công, tỷ lệ thất bại, thời gian thất bại.", "Thời gian thâm nhập thành công, tỷ lệ thất bại, thời gian trừng phạt thất bại.", "Thời gian thâm nhập, thời gian trừng phạt thất bại."], "ans": 2, "exp": "Bài giảng Mục 3.3.4 (trang 48): TGTNTB = Thời gian thâm nhập thành công + (tỷ lệ thất bại × thời gian trừng phạt thất bại)."}, {"id": 138, "ch": "C56", "q": "Hàm 3Dh của ngắt 21 dùng để?", "opts": ["Đọc nội dung tập tin vào bộ nhớ.", "Mở tập tin cũ", "Tạo tập tin mới..", "Đóng tập tin."], "ans": 1, "exp": "Bài giảng Mục 6.3 (trang 106): Hàm 3Dh của INT 21h dùng để mở tập tin cũ đã có trên đĩa."}];
+
+    const CHAPTERS = [
+      { code: "ALL", title: "Tất cả 138 câu (Theo đúng thứ tự đề)", desc: "Ôn lần lượt từ Câu 1 đến Câu 138" },
+      { code: "C1", title: "Chương 1: Đại cương & Đổi cơ số", desc: "Thế hệ máy tính, Quy luật Moore, Hệ 2-8-10-16" },
+      { code: "C2", title: "Chương 2: CPU & Kỹ thuật xử lý", desc: "Pentium, Socket, Transistor, RISC/CISC, Pipeline" },
+      { code: "C3", title: "Chương 3: Bộ nhớ, RAM, Cache & Bộ nhớ ảo", desc: "SDRAM, DDRAM, Cache Hit/Miss, Phân cấp bộ nhớ" },
+      { code: "C4", title: "Chương 4: Đĩa cứng, Đĩa quang, Bus & RAID", desc: "IDE/SATA, CD/DVD, PCIe/ISA, RAID 0–6" },
+      { code: "C56", title: "Chương 5 & 6: Hợp ngữ, .COM/.EXE & Ngắt 21h", desc: "Thanh ghi, ORG 100h, Các hàm INT 21h" }
+    ];
+
+    const STORAGE_KEY = 'ktmt_blu_pwa_progress_v2';
+
+    let state = {
+      xp: 0,
+      streak: 0,
+      mastered: [],
+      wrong: [],
+      settings: {
+        sound: true,
+        soundPack: 'kalimba',
+        timer: 60,
+        autoNext: true,
+        shuffle: false
+      }
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved) {
+        state = {
+          ...state,
+          ...saved,
+          settings: { ...state.settings, ...(saved.settings || {}) }
+        };
+      }
+    } catch (e) {}
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      updateDashboard();
+    }
+
+    (function checkInAppBrowser() {
+      const ua = navigator.userAgent || "";
+      if (/Zalo|FBAN|FBAV|Messenger/i.test(ua)) {
+        document.getElementById("zalo-banner").classList.add("show");
+      }
+    })();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    function openInstallModal() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+      } else {
+        document.getElementById("modal-install").classList.add("open");
+      }
+    }
+
+    function handleBackdropClick(e, id) {
+      if (e.target === e.currentTarget) closeModal(id);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function openSettingsModal() {
+      document.getElementById("set-sound").checked = state.settings.sound;
+      document.getElementById("set-sound-pack").value = state.settings.soundPack || "kalimba";
+      document.getElementById("set-bgm").checked = Boolean(bgmInterval);
+      document.getElementById("set-timer").value = String(state.settings.timer);
+      document.getElementById("set-autonext").checked = state.settings.autoNext;
+      document.getElementById("set-shuffle").checked = state.settings.shuffle;
+      document.getElementById("modal-settings").classList.add("open");
+    }
+
+    function saveSettings() {
+      state.settings.sound = document.getElementById("set-sound").checked;
+      state.settings.timer = parseInt(document.getElementById("set-timer").value, 10);
+      state.settings.autoNext = document.getElementById("set-autonext").checked;
+      state.settings.shuffle = document.getElementById("set-shuffle").checked;
+      saveState();
+      showToast("Đã lưu cài đặt!");
+    }
+
+    function changeSoundPack(pack) {
+      state.settings.soundPack = pack;
+      document.getElementById("quick-sound-pack").value = pack;
+      document.getElementById("set-sound-pack").value = pack;
+      saveState();
+      playCorrectSound(2);
+    }
+
+    function testCurrentSound() {
+      if (!state.settings.sound) {
+        state.settings.sound = true;
+        saveState();
+      }
+      playCorrectSound(3);
+    }
+
+    function resetAllProgress() {
+      if (!confirm("Bạn có chắc muốn xóa toàn bộ điểm XP và lịch sử câu đã thuộc không?")) return;
+      state.xp = 0;
+      state.streak = 0;
+      state.mastered = [];
+      state.wrong = [];
+      saveState();
+      closeModal("modal-settings");
+      showToast("Đã đặt lại tiến độ từ đầu!");
+    }
+
+    function copyAppLink() {
+      const url = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          showToast("✅ Đã copy link! Mở Safari/Chrome rồi dán vào nhé.");
+        }).catch(() => fallbackCopy(url));
+      } else {
+        fallbackCopy(url);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast("✅ Đã copy link! Hãy dán vào Safari hoặc Chrome.");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    // Polyphonic Web Audio Engine with 3 Sound Packs + Warm Echo + Lo-Fi BGM
+    let audioCtx = null;
+    let bgmInterval = null;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playVoice(freq, duration, delay, type, peakGain, harmonic) {
+      if (!state.settings.sound) return;
+      ensureAudio();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(peakGain || 0.14, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.04);
+
+      if (harmonic) {
+        const osc2 = audioCtx.createOscillator();
+        const gain2 = audioCtx.createGain();
+        osc2.type = "sine";
+        osc2.frequency.setValueAtTime(freq * 2, now);
+        gain2.gain.setValueAtTime(0.0001, now);
+        gain2.gain.exponentialRampToValueAtTime((peakGain || 0.14) * 0.25, now + 0.015);
+        gain2.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.65);
+        osc2.connect(gain2);
+        gain2.connect(audioCtx.destination);
+        osc2.start(now);
+        osc2.stop(now + duration + 0.04);
+      }
+    }
+
+    function playCorrectSound(streakCount) {
+      const pack = state.settings.soundPack || "kalimba";
+      const boost = Math.pow(1.03, Math.min(streakCount || 0, 8));
+      if (pack === "kalimba") {
+        // Warm Crystal Chimes & Kalimba Major 9th arpeggio
+        const notes = [523.25, 659.25, 783.99, 987.77, 1174.66];
+        notes.forEach((n, i) => playVoice(n * boost, 0.45, i * 0.055, "sine", 0.13, true));
+      } else if (pack === "piano") {
+        // Grand Piano & Harp chord flourish
+        const notes = [261.63, 392.00, 523.25, 659.25, 783.99];
+        notes.forEach((n, i) => playVoice(n * boost, 0.55, i * 0.05, "triangle", 0.14, true));
+      } else {
+        // Game Show / Kahoot upbeat synth fanfare
+        const notes = [587.33, 739.99, 880.00, 1174.66];
+        notes.forEach((n, i) => playVoice(n * boost, 0.26, i * 0.06, "triangle", 0.16, false));
+      }
+    }
+
+    function playWrongSound() {
+      const pack = state.settings.soundPack || "kalimba";
+      if (pack === "gameshow") {
+        playVoice(246.94, 0.22, 0, "sawtooth", 0.08, false);
+        playVoice(196.00, 0.35, 0.14, "sawtooth", 0.08, false);
+      } else {
+        playVoice(293.66, 0.28, 0, "triangle", 0.12, false);
+        playVoice(220.00, 0.40, 0.13, "sine", 0.12, false);
+      }
+    }
+
+    function setBgmState(enable) {
+      const topBtn = document.getElementById("btn-bgm-top");
+      const modalChk = document.getElementById("set-bgm");
+      if (enable && !bgmInterval) {
+        ensureAudio();
+        let step = 0;
+        const chords = [
+          [261.63, 329.63, 392.00, 493.88],
+          [220.00, 261.63, 329.63, 392.00],
+          [174.61, 220.00, 261.63, 349.23],
+          [196.00, 246.94, 293.66, 392.00]
+        ];
+        const playChord = () => {
+          if (!audioCtx) return;
+          const chord = chords[step % chords.length];
+          step++;
+          chord.forEach((f, idx) => {
+            const now = audioCtx.currentTime + idx * 0.07;
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(f, now);
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.exponentialRampToValueAtTime(0.028, now + 0.45);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 2.7);
+            osc.connect(g);
+            g.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 2.8);
+          });
+        };
+        playChord();
+        bgmInterval = setInterval(playChord, 2900);
+        topBtn.classList.add("active-bgm");
+        topBtn.textContent = "🎵 Đang bật";
+        if (modalChk) modalChk.checked = true;
+      } else if (!enable && bgmInterval) {
+        clearInterval(bgmInterval);
+        bgmInterval = null;
+        topBtn.classList.remove("active-bgm");
+        topBtn.textContent = "🎵 Lo-Fi";
+        if (modalChk) modalChk.checked = false;
+      }
+    }
+
+    function toggleBgmQuick() {
+      setBgmState(!bgmInterval);
+    }
+
+    function toggleBgmFromModal() {
+      setBgmState(document.getElementById("set-bgm").checked);
+    }
+
+    // Confetti Canvas
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#2dd4bf", "#38bdf8", "#fbbf24", "#f43f5e", "#a78bfa", "#34d399"];
+      const pieces = Array.from({ length: 75 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 120,
+        w: 7 + Math.random() * 6,
+        h: 10 + Math.random() * 8,
+        vx: -2 + Math.random() * 4,
+        vy: 3 + Math.random() * 4.5,
+        rot: Math.random() * 360,
+        vrot: -6 + Math.random() * 12,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 95) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+
+    // Navigation & Dashboard
+    function showScreen(screenId) {
+      clearTimers();
+      document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+      document.getElementById(screenId).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome() {
+      showScreen("screen-home");
+      updateDashboard();
+    }
+
+    function updateDashboard() {
+      document.getElementById("stat-xp").textContent = state.xp;
+      document.getElementById("stat-streak").textContent = state.streak;
+      document.getElementById("quick-sound-pack").value = state.settings.soundPack || "kalimba";
+
+      const mCount = state.mastered.length;
+      const pct = Math.round((mCount / QUESTIONS.length) * 100);
+      document.getElementById("mastered-count").textContent = mCount;
+      document.getElementById("mastered-pct").textContent = pct + "%";
+      document.getElementById("mastered-bar").style.width = pct + "%";
+      document.getElementById("wrong-badge").textContent = state.wrong.length;
+
+      const listEl = document.getElementById("chapter-list");
+      listEl.innerHTML = CHAPTERS.map((ch) => {
+        const subset = ch.code === "ALL" ? QUESTIONS : QUESTIONS.filter((q) => q.ch === ch.code);
+        const done = subset.filter((q) => state.mastered.includes(q.id)).length;
+        return `
+          <button class="chapter-btn" onclick="startQuiz('${ch.code}', 'ORDERED')">
+            <div>
+              <strong>${escapeHtml(ch.title)}</strong>
+              <span>${escapeHtml(ch.desc)}</span>
+            </div>
+            <span class="badge-count teal" style="position:static;">${done}/${subset.length} câu</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    // Quiz Engine
+    let quizQueue = [];
+    let quizIdx = 0;
+    let quizCorrectCount = 0;
+    let answeredCurrent = false;
+    let timerInterval = null;
+    let autoNextTimeout = null;
+    let timeLeft = 60;
+    let currentOptionOrder = [0, 1, 2, 3];
+
+    function clearTimers() {
+      if (timerInterval) clearInterval(timerInterval);
+      if (autoNextTimeout) clearTimeout(autoNextTimeout);
+      timerInterval = null;
+      autoNextTimeout = null;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz(chapterCode, mode) {
+      let pool = chapterCode === "ALL" ? [...QUESTIONS] : QUESTIONS.filter((q) => q.ch === chapterCode);
+      if (mode === "EXAM40") {
+        pool = shuffleArray(pool).slice(0, 40);
+      } else if (mode === "SHUFFLE_ALL") {
+        pool = shuffleArray(pool);
+      }
+      quizQueue = pool;
+      quizIdx = 0;
+      quizCorrectCount = 0;
+      showScreen("screen-quiz");
+      renderQuestion();
+    }
+
+    function startWrongVault() {
+      if (state.wrong.length === 0) {
+        showToast("🎉 Kho câu sai đang trống! Bạn chưa làm sai câu nào.");
+        return;
+      }
+      quizQueue = QUESTIONS.filter((q) => state.wrong.includes(q.id));
+      quizIdx = 0;
+      quizCorrectCount = 0;
+      showScreen("screen-quiz");
+      renderQuestion();
+    }
+
+    function getChapterLabel(code) {
+      const found = CHAPTERS.find((c) => c.code === code);
+      return found ? found.title : code;
+    }
+
+    function renderQuestion() {
+      clearTimers();
+      answeredCurrent = false;
+      const item = quizQueue[quizIdx];
+      document.getElementById("quiz-progress-text").textContent = `Câu ${quizIdx + 1}/${quizQueue.length}`;
+      const progPct = Math.round(((quizIdx) / quizQueue.length) * 100);
+      document.getElementById("quiz-progress-fill").style.width = progPct + "%";
+      document.getElementById("q-category-tag").textContent = `Câu #${item.id} • ${getChapterLabel(item.ch)}`;
+      document.getElementById("q-text").textContent = item.q;
+
+      const fb = document.getElementById("feedback-box");
+      fb.classList.remove("show");
+      document.getElementById("auto-next-bar").style.width = "0%";
+      document.getElementById("auto-next-bar").style.transition = "none";
+
+      currentOptionOrder = state.settings.shuffle ? shuffleArray([0, 1, 2, 3]) : [0, 1, 2, 3];
+      const letters = ["A", "B", "C", "D"];
+      const grid = document.getElementById("options-grid");
+      grid.innerHTML = currentOptionOrder.map((origIdx, pos) => `
+        <button class="opt-btn" data-idx="${pos}" data-orig="${origIdx}" onclick="selectOption(${pos}, ${origIdx})">
+          <span class="opt-letter">${letters[pos]}</span>
+          <span>${escapeHtml(item.opts[origIdx])}</span>
+        </button>
+      `).join("");
+
+      startQuestionTimer();
+    }
+
+    function startQuestionTimer() {
+      const tEl = document.getElementById("timer-display");
+      const limit = state.settings.timer;
+      if (!limit || limit <= 0) {
+        tEl.textContent = "∞";
+        tEl.className = "timer-pill";
+        return;
+      }
+      timeLeft = limit;
+      tEl.textContent = timeLeft + "s";
+      tEl.className = "timer-pill";
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        tEl.textContent = timeLeft + "s";
+        if (timeLeft <= 10) tEl.className = "timer-pill danger";
+        else if (timeLeft <= 20) tEl.className = "timer-pill warn";
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          if (!answeredCurrent) handleTimeout();
+        }
+      }, 1000);
+    }
+
+    function handleTimeout() {
+      answeredCurrent = true;
+      const item = quizQueue[quizIdx];
+      state.streak = 0;
+      if (!state.wrong.includes(item.id)) state.wrong.push(item.id);
+      saveState();
+      playWrongSound();
+
+      document.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.disabled = true;
+        const orig = parseInt(btn.getAttribute("data-orig"), 10);
+        if (orig === item.ans) btn.classList.add("correct");
+        else btn.classList.add("dimmed");
+      });
+
+      showFeedback(false, "⏰ Hết thời gian 60s!", item.exp, 3200);
+    }
+
+    function selectOption(posIdx, origIdx) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+      clearTimers();
+
+      const item = quizQueue[quizIdx];
+      const isCorrect = origIdx === item.ans;
+
+      document.querySelectorAll(".opt-btn").forEach((btn, idx) => {
+        btn.disabled = true;
+        const orig = parseInt(btn.getAttribute("data-orig"), 10);
+        if (orig === item.ans) {
+          btn.classList.add("correct");
+        } else if (idx === posIdx && !isCorrect) {
+          btn.classList.add("wrong");
+        } else {
+          btn.classList.add("dimmed");
+        }
+      });
+
+      if (isCorrect) {
+        quizCorrectCount++;
+        state.streak++;
+        const gained = 10 + Math.min(state.streak, 10) * 2;
+        state.xp += gained;
+        if (!state.mastered.includes(item.id)) state.mastered.push(item.id);
+        state.wrong = state.wrong.filter((id) => id !== item.id);
+        saveState();
+        playCorrectSound(state.streak);
+        if (state.streak > 0 && state.streak % 10 === 0) launchConfetti();
+        showFeedback(true, `✅ Chính xác! (+${gained} XP • Chuỗi 🔥${state.streak})`, item.exp, 1800);
+      } else {
+        state.streak = 0;
+        if (!state.wrong.includes(item.id)) state.wrong.push(item.id);
+        saveState();
+        playWrongSound();
+        showFeedback(false, "❌ Chưa chính xác! (Đã lưu vào Kho Câu Sai)", item.exp, 3200);
+      }
+    }
+
+    function showFeedback(isOk, titleText, expText, autoDelayMs) {
+      const fb = document.getElementById("feedback-box");
+      const titleEl = document.getElementById("fb-title");
+      const expEl = document.getElementById("fb-exp");
+      const bar = document.getElementById("auto-next-bar");
+      const pauseBtn = document.getElementById("btn-pause-auto");
+
+      titleEl.textContent = titleText;
+      titleEl.className = "fb-title " + (isOk ? "ok" : "err");
+      expEl.textContent = expText;
+      fb.classList.add("show");
+
+      if (state.settings.autoNext) {
+        pauseBtn.style.display = "inline-block";
+        bar.style.transition = "none";
+        bar.style.width = "0%";
+        void bar.offsetWidth;
+        bar.style.transition = `width ${autoDelayMs}ms linear`;
+        bar.style.width = "100%";
+        autoNextTimeout = setTimeout(() => {
+          nextQuestion();
+        }, autoDelayMs);
+      } else {
+        pauseBtn.style.display = "none";
+      }
+    }
+
+    function pauseAutoNext() {
+      if (autoNextTimeout) {
+        clearTimeout(autoNextTimeout);
+        autoNextTimeout = null;
+      }
+      const bar = document.getElementById("auto-next-bar");
+      bar.style.transition = "none";
+      bar.style.width = "0%";
+      document.getElementById("btn-pause-auto").style.display = "none";
+      showToast("Đã giữ lại để bạn đọc kỹ giải thích.");
+    }
+
+    function redoCurrentQuestion() {
+      clearTimers();
+      renderQuestion();
+    }
+
+    function nextQuestion() {
+      clearTimers();
+      if (quizIdx + 1 < quizQueue.length) {
+        quizIdx++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      showScreen("screen-result");
+      const total = quizQueue.length;
+      const pct = Math.round((quizCorrectCount / total) * 100);
+      document.getElementById("res-summary").textContent = `Bạn trả lời đúng ${quizCorrectCount}/${total} câu (${pct}%) • Tổng điểm: ${state.xp} XP`;
+      if (pct >= 80) {
+        document.getElementById("res-emoji").textContent = "🏆";
+        document.getElementById("res-title").textContent = "Xuất sắc! Sẵn sàng đi thi!";
+        launchConfetti();
+      } else if (pct >= 50) {
+        document.getElementById("res-emoji").textContent = "🎯";
+        document.getElementById("res-title").textContent = "Khá tốt! Cố thêm chút nữa!";
+      } else {
+        document.getElementById("res-emoji").textContent = "💪";
+        document.getElementById("res-title").textContent = "Cày lại kho câu sai để thuộc bài nhé!";
+      }
+      document.getElementById("btn-retry-wrong-res").style.display = state.wrong.length > 0 ? "inline-block" : "none";
+    }
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (document.getElementById("screen-quiz").classList.contains("active")) {
+        const keyMap = { "1": 0, "a": 0, "A": 0, "2": 1, "b": 1, "B": 1, "3": 2, "c": 2, "C": 2, "4": 3, "d": 3, "D": 3 };
+        if (keyMap[e.key] !== undefined && !answeredCurrent) {
+          const btns = document.querySelectorAll(".opt-btn");
+          if (btns[keyMap[e.key]]) btns[keyMap[e.key]].click();
+        } else if ((e.key === "Enter" || e.key === "ArrowRight") && answeredCurrent) {
+          nextQuestion();
+        }
+      } else if (document.getElementById("screen-flashcard").classList.contains("active")) {
+        if (e.key === " ") { e.preventDefault(); flipCard(); }
+        else if (e.key === "ArrowRight") nextFlashcard();
+        else if (e.key === "ArrowLeft") prevFlashcard();
+      }
+    });
+
+    // Flashcards
+    let fcDeck = [...QUESTIONS];
+    let fcIndex = 0;
+
+    function startFlashcards() {
+      document.getElementById("fc-chapter-select").value = "ALL";
+      fcDeck = [...QUESTIONS];
+      fcIndex = 0;
+      showScreen("screen-flashcard");
+      renderFlashcard();
+    }
+
+    function filterFlashcards(chCode) {
+      fcDeck = chCode === "ALL" ? [...QUESTIONS] : QUESTIONS.filter((q) => q.ch === chCode);
+      fcIndex = 0;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      fcDeck = shuffleArray(fcDeck);
+      fcIndex = 0;
+      renderFlashcard();
+      showToast("🔀 Đã trộn ngẫu nhiên bộ thẻ!");
+    }
+
+    function renderFlashcard() {
+      const card = document.getElementById("fc-card");
+      card.classList.remove("flipped");
+      const item = fcDeck[fcIndex];
+      document.getElementById("fc-counter").textContent = `Thẻ ${fcIndex + 1}/${fcDeck.length}`;
+      document.getElementById("fc-tag").textContent = `Câu #${item.id} • ${getChapterLabel(item.ch)}`;
+      document.getElementById("fc-front-text").textContent = item.q;
+      const letters = ["A", "B", "C", "D"];
+      document.getElementById("fc-back-ans").textContent = `${letters[item.ans]}. ${item.opts[item.ans]}`;
+      document.getElementById("fc-back-exp").textContent = item.exp;
+    }
+
+    function flipCard() {
+      document.getElementById("fc-card").classList.toggle("flipped");
+    }
+
+    function nextFlashcard() {
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      renderFlashcard();
+    }
+
+    function markFlashcardMastered() {
+      const item = fcDeck[fcIndex];
+      if (!state.mastered.includes(item.id)) {
+        state.mastered.push(item.id);
+        state.xp += 5;
+        saveState();
+      }
+      playCorrectSound(2);
+      showToast(`✅ Đã đánh dấu thuộc Câu #${item.id}`);
+      nextFlashcard();
+    }
+
+    // Handbook & Search
+    function openHandbook() {
+      showScreen("screen-handbook");
+      filterSearch();
+    }
+
+    function filterSearch() {
+      const kw = (document.getElementById("search-box").value || "").trim().toLowerCase();
+      const letters = ["A", "B", "C", "D"];
+      const matched = QUESTIONS.filter((item) => {
+        if (!kw) return true;
+        return (
+          String(item.id) === kw ||
+          item.q.toLowerCase().includes(kw) ||
+          item.opts[item.ans].toLowerCase().includes(kw) ||
+          item.exp.toLowerCase().includes(kw)
+        );
+      });
+      const container = document.getElementById("search-results");
+      if (matched.length === 0) {
+        container.innerHTML = `<div class="search-item" style="text-align:center;color:#94a3b8;">Không tìm thấy câu hỏi nào khớp từ khóa "${escapeHtml(kw)}"</div>`;
+        return;
+      }
+      container.innerHTML = matched.map((item) => `
+        <div class="search-item">
+          <div class="sq">Câu ${item.id}. ${escapeHtml(item.q)}</div>
+          <div class="sa">→ ${letters[item.ans]}. ${escapeHtml(item.opts[item.ans])}</div>
+          <div class="se">${escapeHtml(item.exp)}</div>
+        </div>
+      `).join("");
+    }
+
+    updateDashboard();
+  </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "id": "./ktmt-blu-pwa-2026-v2",
+  "name": "Ôn Thi Kiến Trúc Máy Tính - ĐH Bạc Liêu",
+  "short_name": "Ôn Thi KTMT",
+  "description": "Web game trắc nghiệm & Flashcard ôn thi môn Kiến trúc Máy tính (138 câu chuẩn giáo trình ThS. Hoàng Ngọc Hiển - ĐH Bạc Liêu).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1120",
+  "theme_color": "#0d9488",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
