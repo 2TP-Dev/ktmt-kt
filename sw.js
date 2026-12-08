@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ktmt-blu-cache-v4';
+const CACHE_NAME = 'ktmt-150-blu-cache-v2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

@@ -3,26 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0d9488" />
+  <meta name="theme-color" content="#059669" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Ôn Thi KTMT" />
-  <title>Ôn Thi Kiến Trúc Máy Tính (138 Câu) - ĐH Bạc Liêu</title>
+  <meta name="apple-mobile-web-app-title" content="KTMT 150" />
+  <title>Ôn Thi Kiến Trúc Máy Tính (150 Câu + Số Trang &amp; Trích Giáo Trình)</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <style>
     :root {
-      --bg: #0b1120;
-      --bg-card: #111827;
-      --bg-elevated: #1e293b;
-      --border: #263349;
+      --bg: #071210;
+      --bg-card: #0e1c19;
+      --bg-elevated: #162b26;
+      --border: #214038;
       --text: #f8fafc;
       --text-muted: #94a3b8;
-      --primary: #0d9488;
-      --primary-light: #2dd4bf;
-      --primary-dark: #0f766e;
-      --accent: #0284c7;
+      --primary: #059669;
+      --primary-light: #34d399;
+      --primary-dark: #047857;
+      --accent: #0d9488;
       --success: #10b981;
       --danger: #f43f5e;
       --warning: #f59e0b;
@@ -40,7 +40,7 @@
     }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at top right, #0f292e 0%, var(--bg) 55%);
+      background: radial-gradient(circle at top right, #0a3326 0%, var(--bg) 55%);
       color: var(--text);
       min-height: 100vh;
       min-height: 100dvh;
@@ -91,7 +91,7 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.2);
     }
     .topbar {
-      background: rgba(17, 24, 39, 0.9);
+      background: rgba(14, 28, 25, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
@@ -115,17 +115,17 @@
       cursor: pointer;
     }
     .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
       background: linear-gradient(135deg, var(--primary), var(--accent));
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 13px;
+      font-weight: 900;
+      font-size: 12px;
       color: #fff;
-      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.35);
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.4);
       flex-shrink: 0;
     }
     .brand-title {
@@ -179,7 +179,7 @@
       color: #fff;
     }
     .icon-btn.active-bgm {
-      background: rgba(13, 148, 136, 0.28);
+      background: rgba(16, 185, 129, 0.25);
       border-color: var(--primary-light);
       color: var(--primary-light);
     }
@@ -200,8 +200,8 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .hero-card {
-      background: linear-gradient(135deg, rgba(13, 148, 136, 0.22), rgba(2, 132, 199, 0.16));
-      border: 1px solid rgba(45, 212, 191, 0.35);
+      background: linear-gradient(135deg, rgba(5, 150, 105, 0.24), rgba(13, 148, 136, 0.16));
+      border: 1px solid rgba(52, 211, 153, 0.35);
       border-radius: var(--radius);
       padding: 18px;
       margin-bottom: 14px;
@@ -213,11 +213,11 @@
     }
     .hero-card p {
       font-size: 13px;
-      color: #cbd5e1;
+      color: #d1fae5;
       margin-bottom: 12px;
     }
     .progress-wrap {
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(7, 18, 16, 0.65);
       border-radius: 12px;
       padding: 10px 12px;
     }
@@ -227,22 +227,21 @@
       font-size: 12.5px;
       font-weight: 700;
       margin-bottom: 6px;
-      color: #e2e8f0;
+      color: #ecfdf5;
     }
     .progress-bar {
       height: 9px;
-      background: #1e293b;
+      background: #162b26;
       border-radius: 999px;
       overflow: hidden;
     }
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--primary-light), #38bdf8);
+      background: linear-gradient(90deg, #34d399, #2dd4bf);
       border-radius: 999px;
       transition: width 0.35s ease;
       width: 0%;
     }
-    /* Sound Quick Bar */
     .sound-bar {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -309,6 +308,10 @@
     .mode-card:active {
       transform: scale(0.98);
     }
+    .mode-card.highlight {
+      border-color: rgba(52, 211, 153, 0.55);
+      background: linear-gradient(135deg, rgba(5, 150, 105, 0.16), var(--bg-card));
+    }
     .mode-emoji {
       width: 44px;
       height: 44px;
@@ -340,9 +343,13 @@
       padding: 2px 8px;
       border-radius: 999px;
     }
-    .badge-count.teal {
+    .badge-count.green {
       background: var(--primary-dark);
-      color: #ccfbf1;
+      color: #d1fae5;
+    }
+    .badge-count.gold {
+      background: #b45309;
+      color: #fef3c7;
     }
     .chapter-list {
       display: flex;
@@ -418,7 +425,7 @@
     }
     .quiz-progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--primary-light), #38bdf8);
+      background: linear-gradient(90deg, #34d399, #2dd4bf);
       width: 0%;
       transition: width 0.25s ease;
     }
@@ -428,17 +435,27 @@
       border-radius: var(--radius);
       padding: 18px;
       margin-bottom: 14px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    }
+    .q-tag-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
     }
     .q-tag {
       display: inline-block;
       font-size: 11.5px;
       font-weight: 700;
       color: var(--primary-light);
-      background: rgba(13, 148, 136, 0.16);
+      background: rgba(16, 185, 129, 0.16);
       padding: 3px 9px;
       border-radius: 6px;
-      margin-bottom: 8px;
+    }
+    .q-tag.new-badge {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
     }
     .q-text {
       font-size: 17px;
@@ -502,13 +519,14 @@
     .opt-btn.dimmed {
       opacity: 0.45;
     }
+    /* Feedback Box with Page Number & Verbatim Textbook Quote */
     .feedback-box {
       display: none;
       margin-top: 14px;
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 15px 16px;
       position: relative;
       overflow: hidden;
     }
@@ -525,17 +543,40 @@
       width: 0%;
     }
     .fb-title {
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 800;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     .fb-title.ok { color: #34d399; }
     .fb-title.err { color: #fb7185; }
+    .ref-card {
+      background: rgba(7, 18, 16, 0.78);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-left: 4px solid #34d399;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .ref-page {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #6ee7b7;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .ref-quote {
+      font-size: 13px;
+      color: #ecfdf5;
+      font-style: italic;
+      line-height: 1.48;
+    }
     .fb-exp {
-      font-size: 13.5px;
-      color: #e2e8f0;
+      font-size: 13px;
+      color: #cbd5e1;
       margin-bottom: 12px;
-      line-height: 1.5;
+      line-height: 1.45;
     }
     .fb-actions {
       display: flex;
@@ -574,7 +615,7 @@
     }
     .fc-card {
       width: 100%;
-      min-height: 270px;
+      min-height: 310px;
       position: relative;
       transform-style: preserve-3d;
       transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
@@ -590,7 +631,7 @@
       background: var(--bg-card);
       border: 2px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -599,7 +640,7 @@
     }
     .fc-back {
       transform: rotateY(180deg);
-      background: linear-gradient(145deg, #0f292e, #111827);
+      background: linear-gradient(145deg, #0b2e24, #0e1c19);
       border-color: var(--primary-light);
     }
     .fc-hint {
@@ -642,30 +683,26 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 8px;
+      padding: 13px;
+      margin-bottom: 10px;
     }
     .search-item .sq {
       font-weight: 700;
       font-size: 14.5px;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
     .search-item .sa {
       color: #34d399;
-      font-weight: 700;
-      font-size: 13.5px;
-    }
-    .search-item .se {
-      color: var(--text-muted);
-      font-size: 12.5px;
-      margin-top: 4px;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 7px;
     }
     /* Modals */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.78);
+      background: rgba(2, 10, 8, 0.8);
       backdrop-filter: blur(4px);
       z-index: 500;
       align-items: center;
@@ -719,7 +756,7 @@
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: #0f766e;
+      background: #047857;
       color: #fff;
       padding: 10px 18px;
       border-radius: 999px;
@@ -745,8 +782,8 @@
   <!-- Zalo / Messenger In-App Browser Warning -->
   <div id="zalo-banner" class="zalo-banner">
     <div>
-      <strong>⚠️ Đang mở trong Zalo / Messenger</strong>
-      <span>Bấm <b>Copy Link</b> rồi dán vào <b>Safari</b> (iPhone) hoặc <b>Chrome</b> (Android) để nghe đủ âm thanh, lưu điểm và cài App màn hình chính nhé!</span>
+      <strong>⚠️ Đang mở trong trình duyệt Zalo / Messenger</strong>
+      <span>Bấm <b>Copy Link</b> rồi mở bằng <b>Safari</b> (iPhone) hoặc <b>Chrome</b> (Android) để lưu điểm, nghe đủ âm thanh và cài App màn hình chính nhé!</span>
     </div>
     <button class="btn-copy-zalo" onclick="copyAppLink()">📋 Copy Link</button>
   </div>
@@ -755,10 +792,10 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand" onclick="goHome()">
-        <div class="brand-icon">KTMT</div>
+        <div class="brand-icon">KT150</div>
         <div>
-          <div class="brand-title">Kiến Trúc Máy Tính</div>
-          <div class="brand-sub">138 Câu Chuẩn Giáo Trình • ĐH Bạc Liêu</div>
+          <div class="brand-title">Kiến Trúc Máy Tính (150 Câu)</div>
+          <div class="brand-sub">Số Trang + Trích Nguyên Văn Giáo Trình</div>
         </div>
       </div>
       <div class="top-actions">
@@ -778,11 +815,11 @@
     <!-- HOME SCREEN -->
     <section id="screen-home" class="screen active">
       <div class="hero-card">
-        <h1>Chinh Phục 138 Câu KTMT</h1>
-        <p>Đáp án đối chiếu sát Bài giảng ThS. Hoàng Ngọc Hiển • Chạy Offline 100%</p>
+        <h1>Chinh Phục 150 Câu KTMT</h1>
+        <p>Mỗi câu kèm <b>Số trang</b> + <b>1 đoạn câu trích nguyên văn từ Bài giảng ThS. Hoàng Ngọc Hiển</b> để bạn đối chiếu ngay</p>
         <div class="progress-wrap">
           <div class="progress-labels">
-            <span>Tiến độ đã thuộc: <span id="mastered-count">0</span>/138 câu</span>
+            <span>Tiến độ đã thuộc: <span id="mastered-count">0</span>/150 câu</span>
             <span id="mastered-pct">0%</span>
           </div>
           <div class="progress-bar">
@@ -813,18 +850,27 @@
           <div class="mode-emoji">⚡</div>
           <div class="mode-info">
             <h3>Thi Thử Ngẫu Nhiên</h3>
-            <p>Trộn 40 câu có đồng hồ 60s/câu</p>
+            <p>Trộn 40 câu từ kho 150 câu (60s/câu)</p>
           </div>
-          <span class="badge-count teal">40 câu</span>
+          <span class="badge-count green">40 câu</span>
         </button>
 
         <button class="mode-card" onclick="startQuiz('ALL', 'SHUFFLE_ALL')">
           <div class="mode-emoji">🔀</div>
           <div class="mode-info">
-            <h3>Trộn Cả 138 Câu</h3>
+            <h3>Trộn Cả 150 Câu</h3>
             <p>Xáo trộn toàn bộ đề chống học vẹt</p>
           </div>
-          <span class="badge-count teal">138 câu</span>
+          <span class="badge-count green">150 câu</span>
+        </button>
+
+        <button class="mode-card highlight" onclick="startQuiz('NEW12', 'ORDERED')">
+          <div class="mode-emoji">✨</div>
+          <div class="mode-info">
+            <h3>12 Câu Mở Rộng Mới</h3>
+            <p>Câu 139–150 trích 100% giáo trình</p>
+          </div>
+          <span class="badge-count gold">MỚI</span>
         </button>
 
         <button class="mode-card" onclick="startWrongVault()">
@@ -840,20 +886,20 @@
           <div class="mode-emoji">🃏</div>
           <div class="mode-info">
             <h3>Lật Thẻ 3D (Flashcards)</h3>
-            <p>Chạm lật mặt trước/sau học thuộc nhanh</p>
+            <p>Mặt sau ghi rõ số trang + câu trích</p>
           </div>
         </button>
 
-        <button class="mode-card" style="grid-column: 1 / -1;" onclick="openHandbook()">
+        <button class="mode-card" onclick="openHandbook()">
           <div class="mode-emoji">📖</div>
           <div class="mode-info">
-            <h3>Sổ Tay 6 Nhóm Mẹo Phản Xạ 3s &amp; Tra Cứu 138 Câu</h3>
-            <p>Mẹo Ngắt 21h, .COM/.EXE, năm sinh CPU, RAM/Đĩa/Bus, đổi cơ số + Tìm kiếm tức thì</p>
+            <h3>Sổ Tay &amp; Tra Cứu 150 Câu</h3>
+            <p>Xem toàn bộ số trang + trích dẫn giáo trình</p>
           </div>
         </button>
       </div>
 
-      <div class="section-label">Ôn theo từng chuyên đề (Đủ 138 câu)</div>
+      <div class="section-label">Ôn theo từng chuyên đề (Đủ 150 câu)</div>
       <div class="chapter-list" id="chapter-list"></div>
     </section>
 
@@ -872,7 +918,10 @@
       </div>
 
       <div class="question-box">
-        <span class="q-tag" id="q-category-tag">Chương 1</span>
+        <div class="q-tag-row">
+          <span class="q-tag" id="q-category-tag">Chương 1</span>
+          <span class="q-tag new-badge" id="q-new-tag" style="display:none;">✨ Câu mở rộng từ giáo trình</span>
+        </div>
         <div class="q-text" id="q-text">Nội dung câu hỏi...</div>
       </div>
 
@@ -881,6 +930,10 @@
       <div class="feedback-box" id="feedback-box">
         <div class="auto-next-bar" id="auto-next-bar"></div>
         <div class="fb-title" id="fb-title">Chính xác!</div>
+        <div class="ref-card">
+          <div class="ref-page" id="fb-page">📄 Số trang: ...</div>
+          <div class="ref-quote" id="fb-quote">❝ Trích nguyên văn giáo trình... ❞</div>
+        </div>
         <div class="fb-exp" id="fb-exp">Giải thích chi tiết...</div>
         <div class="fb-actions">
           <button class="btn-action" onclick="redoCurrentQuestion()">↩️ Làm lại câu vừa chọn</button>
@@ -908,17 +961,18 @@
       <div class="quiz-header">
         <button class="icon-btn" onclick="goHome()">← Trang chủ</button>
         <div class="quiz-meta">
-          <span id="fc-counter">Thẻ 1/138</span>
+          <span id="fc-counter">Thẻ 1/150</span>
         </div>
       </div>
 
       <div class="fc-filter-row">
         <select id="fc-chapter-select" class="sound-select" style="flex:1;" onchange="filterFlashcards(this.value)">
-          <option value="ALL">Tất cả 138 câu</option>
+          <option value="ALL">Tất cả 150 câu</option>
+          <option value="NEW12">✨ Riêng 12 câu mới (Câu 139–150)</option>
           <option value="C1">Chương 1: Đại cương &amp; Đổi cơ số</option>
           <option value="C2">Chương 2: CPU &amp; Kỹ thuật xử lý</option>
           <option value="C3">Chương 3: Bộ nhớ, RAM, Cache &amp; Bộ nhớ ảo</option>
-          <option value="C4">Chương 4: Đĩa cứng, Đĩa quang, Bus &amp; RAID</option>
+          <option value="C4">Chương 4: Đĩa cứng, SSD, Đĩa quang, Bus &amp; RAID</option>
           <option value="C56">Chương 5 &amp; 6: Hợp ngữ, .COM/.EXE &amp; Ngắt 21h</option>
         </select>
         <button class="icon-btn" onclick="shuffleFlashcards()">🔀 Trộn thẻ</button>
@@ -927,14 +981,16 @@
       <div class="fc-container">
         <div class="fc-card" id="fc-card" onclick="flipCard()">
           <div class="fc-face fc-front">
-            <span class="q-tag" id="fc-tag">Câu 1</span>
+            <span class="q-tag" id="fc-tag" style="margin-bottom:10px;">Câu 1</span>
             <div class="q-text" id="fc-front-text">Câu hỏi</div>
-            <div class="fc-hint">👆 Chạm vào thẻ (hoặc bấm phím Space) để lật xem đáp án</div>
+            <div class="fc-hint">👆 Chạm vào thẻ (hoặc bấm phím Space) để lật xem đáp án, số trang &amp; đoạn trích</div>
           </div>
           <div class="fc-face fc-back">
-            <span class="q-tag" style="background:rgba(16,185,129,0.2); color:#34d399;">Đáp án chuẩn</span>
-            <div class="q-text" id="fc-back-ans" style="color:#34d399; margin-bottom:10px;">Đáp án</div>
-            <div style="font-size:13px; color:#cbd5e1;" id="fc-back-exp">Giải thích</div>
+            <div class="q-text" id="fc-back-ans" style="color:#34d399; margin-bottom:10px; font-size:16.5px;">Đáp án</div>
+            <div class="ref-card" style="text-align:left; width:100%; margin-bottom:0;">
+              <div class="ref-page" id="fc-back-page">📄 Số trang...</div>
+              <div class="ref-quote" id="fc-back-quote" style="font-size:12.5px;">❝ Trích giáo trình... ❞</div>
+            </div>
           </div>
         </div>
       </div>
@@ -950,66 +1006,49 @@
     <section id="screen-handbook" class="screen">
       <div class="quiz-header">
         <button class="icon-btn" onclick="goHome()">← Trang chủ</button>
-        <div class="quiz-meta">Sổ Tay Mẹo &amp; Tra Cứu</div>
+        <div class="quiz-meta">Sổ Tay &amp; Đối Chiếu 150 Câu</div>
       </div>
 
       <div class="tip-card">
         <h4>1. Nhóm câu hỏi trùng lặp / hỏi ngược (Học 1 ăn 2–3 câu)</h4>
         <ul>
           <li><b>Ngắt quãng</b> (Câu 57, 85): CPU hoạt động ngưng theo sự sắp đặt trước.</li>
-          <li><b>Tập lệnh CPU</b>: Phức tạp (Câu 16) = <b>CISC</b> (Complex) | Đơn giản (Câu 117) = <b>RISC</b> (Reduced).</li>
-          <li><b>Phân cấp bộ nhớ</b> (Câu 58, 79, 128): <b>Thanh ghi → Cache → RAM → Đĩa cứng → Đĩa CD → Đĩa mềm</b>.</li>
-          <li><b>Ổ đĩa quang</b>: Nhiều chức năng nhất (Câu 13) = <b>DVDWR</b> | Ít nhất (Câu 59) = <b>CDROM</b>.</li>
-          <li><b>Bus giao tiếp</b>: Cao nhất (Câu 8) &amp; card màn hình (Câu 104) = <b>PCI Express</b> | Thấp nhất (Câu 93) = <b>ISA</b>.</li>
+          <li><b>Tập lệnh CPU</b>: Phức tạp (Câu 16, tr.24) = <b>CISC</b> | Đơn giản (Câu 117, tr.24) = <b>RISC</b>.</li>
+          <li><b>Phân cấp bộ nhớ</b> (Câu 58, 79, 128 – tr.41–42): <b>Thanh ghi → Cache → RAM → Đĩa cứng → Đĩa CD → Đĩa mềm</b>.</li>
+          <li><b>Ổ đĩa quang</b> (tr.65): Nhiều chức năng nhất (13) = <b>DVDWR</b> | Ít nhất (59) = <b>CDROM</b>.</li>
+          <li><b>4 Thế hệ máy tính</b> (tr.6–8): TH1 = <b>Đèn điện tử</b> (135) → TH2 = <b>Transistor</b> (24) → TH3 = <b>IC</b> (131) → TH4 = <b>LSI &amp; VLSI</b> (139).</li>
         </ul>
       </div>
 
       <div class="tip-card">
-        <h4>2. Mẹo 8 hàm Ngắt 21h (INT 21h) theo quy trình tập tin</h4>
+        <h4>2. Mẹo 9 hàm Ngắt 21h (INT 21h – Trang 104–107)</h4>
         <ul>
-          <li><b>3Ch</b> (Câu 30): <b>Tạo</b> tập tin mới (C = Create) → <b>3Dh</b> (Câu 138): <b>Mở</b> tập tin cũ → <b>3Eh</b> (Câu 84): <b>Đóng</b> tập tin → <b>41h</b> (Câu 35): <b>Xóa</b> tập tin → <b>4Ch</b> (Câu 73): <b>Kết thúc</b> chương trình về HĐH.</li>
-          <li><b>02h</b> (Câu 136): Hiển thị <b>1 ký tự</b> → <b>06h</b> (Câu 29): Nhập/xuất thiết bị chuẩn → <b>0Ah</b> (Câu 103): Đọc <b>1 chuỗi ký tự</b> kết thúc bằng Enter.</li>
+          <li><b>Quy trình tập tin</b>: <b>3Ch</b> (Tạo mới, tr.105) → <b>3Dh</b> (Mở cũ, tr.106) → <b>3Eh</b> (Đóng, tr.106) → <b>41h</b> (Xóa, tr.106) → <b>4Ch</b> (Kết thúc về DOS, tr.107).</li>
+          <li><b>Nhập/Xuất màn hình &amp; bàn phím</b>: <b>02h</b> (Xuất 1 ký tự, tr.104) | <b>06h</b> (Nhập/xuất thiết bị chuẩn, tr.105) | <b>09h</b> (Xuất 1 chuỗi ký tự, Câu 150 tr.105) | <b>0Ah</b> (Đọc 1 chuỗi ký tự kết thúc bằng Enter, tr.105).</li>
         </ul>
       </div>
 
       <div class="tip-card">
-        <h4>3. Công thức bất bại cho 8 câu .COM và .EXE</h4>
+        <h4>3. Công thức .COM, .EXE &amp; MASM (Trang 82, 89–91)</h4>
         <ul>
-          <li><b>.COM</b>: Tối đa <b>64K</b> (Câu 80), nằm <b>1 đoạn duy nhất</b> dùng <b>CS, DS, ES, SS</b> (Câu 36), độ dời bắt đầu <b>100h</b> (Câu 11), chạy <b>nhanh hơn .EXE</b> (Câu 56).</li>
-          <li><b>.EXE</b>: Lớn, nằm <b>nhiều đoạn khác nhau</b> (Câu 90), không cần <b>ORG 100h</b> (Câu 121), chạy <b>chậm hơn .COM</b> (Câu 45).</li>
+          <li><b>.COM</b>: Tối đa <b>64K</b> (80), <b>1 đoạn duy nhất</b> dùng <b>CS, DS, ES, SS</b> (36), bắt đầu <b>100h</b> (11), chạy <b>nhanh hơn .EXE</b> (56).</li>
+          <li><b>.EXE</b>: Nằm <b>nhiều đoạn khác nhau</b> (90), không cần <b>ORG 100h</b> (121), chạy <b>chậm hơn .COM</b> (45).</li>
+          <li><b>Quy trình MASM</b> (149, tr.91): <code>*.ASM</code> → (MASM) → <b><code>*.OBJ</code></b> → (LINK) → <code>*.EXE</code>.</li>
         </ul>
       </div>
 
       <div class="tip-card">
-        <h4>4. Trục năm sinh – Số chân – Số Transistor CPU</h4>
+        <h4>4. CPU 8086, Cờ, RAM, SSD &amp; RAID (Bổ sung Câu 139–150)</h4>
         <ul>
-          <li><b>Thế hệ máy tính</b>: Thế hệ 1 = <b>Đèn điện tử</b> (135) → Thế hệ 2 = <b>Transistor</b> (24) → Thế hệ 3 = <b>IC</b> (131).</li>
-          <li><b>Năm ra đời CPU</b>: 8086 (<b>1978</b>) → 80486 (<b>1989</b>) → Pentium II (<b>1997</b>) → Pentium III (<b>1999</b>) → Pentium IV (<b>2000</b>) → CPU 2 nhân (<b>2005</b>). Đĩa CD (<b>1978</b> theo giáo trình trang 64), DVD (<b>1995</b>).</li>
-          <li><b>Số chân Intel</b>: Pentium III (<b>370</b>) → Pentium IV 2.4GHz (<b>478</b>) → Pentium IV 3.2GHz &amp; 2/4 nhân (<b>775</b>) → Core i3 (<b>1156, 1366</b>). AMD = <b>939</b>.</li>
-          <li><b>Transistor</b>: Pentium III (<b>24 triệu</b>) → Pentium IV (<b>42 triệu</b>) → CPU 2 nhân (<b>220 triệu</b>).</li>
+          <li><b>CPU 8086</b> (tr.17–21): Gồm <b>EU &amp; BIU</b> (141) | Thanh ghi đếm vòng lặp = <b>CX</b> (142) | Cờ kết quả bằng 0 = <b>ZF</b> (143).</li>
+          <li><b>RAM</b> (tr.34–36): DRAM = <b>1 transistor + 1 tụ điện</b> (144) | <b>168 chân</b> = SDRAM | <b>184 chân</b> = DDR1 | <b>240 chân</b> = DDR2/DDR3 | <b>288 chân</b> = <b>DDR4 &amp; DDR5</b> (145) | Nhanh nhất = RDRAM.</li>
+          <li><b>SSD &amp; Cache</b>: SSD cốt lõi gồm <b>Chip Flash NAND + Controller</b> (147, tr.41) | Chiến thuật thay thế <b>LRU</b> = chọn <b>khối xưa nhất</b> (146, tr.47).</li>
+          <li><b>RAID</b> (tr.71–76): <b>RAID 0</b> không an toàn (126) | <b>RAID 1</b> đĩa gương 50% (148) | <b>RAID 2/3</b> truy cập/ghi song song (60, 86) | <b>RAID 4–6</b> truy cập độc lập.</li>
         </ul>
       </div>
 
-      <div class="tip-card">
-        <h4>5. Mẹo nhìn con số khoanh RAM &amp; Ổ đĩa</h4>
-        <ul>
-          <li><b>RAM</b>: <b>168 chân</b> / 66..133MHz = <b>SDRAM</b> | <b>184 chân</b> / 200..400MHz = <b>DDRAM 1</b> | <b>240 chân</b> = <b>DDRAM 2</b> | Nhanh nhất = <b>RDRAM</b>.</li>
-          <li><b>Tốc độ (Chú ý B hoa vs b thường)</b>: CDROM = <b>150KB/s</b> | DVDROM = <b>1,3MB/s</b> | HDD IDE = <b>900Mb/s</b> | HDD SATA = <b>3Gb/s</b>.</li>
-          <li><b>Vòng quay HDD</b>: Máy để bàn = <b>7200</b> | Máy chủ = <b>10000..15000</b>.</li>
-        </ul>
-      </div>
-
-      <div class="tip-card">
-        <h4>6. Đáp án nhanh 8 câu Đổi cơ số</h4>
-        <ul>
-          <li><b>Câu 4</b>: 30₁₀ → <b>1E₁₆</b> (đã sửa chuẩn từ lỗi in 1C của đề gốc) | <b>Câu 15</b>: 79₁₀ → <b>1001111₂</b> (số lẻ tận cùng là 1).</li>
-          <li><b>Câu 23</b>: 10101111₂ → <b>AF₁₆</b> | <b>Câu 32</b>: 101₁₀ → <b>65₁₆</b> | <b>Câu 46</b>: 19₁₀ → <b>23₈</b>.</li>
-          <li><b>Câu 48</b>: 101100₂ → <b>54₈</b> | <b>Câu 64</b>: 10100₂ → <b>20₁₀</b> | <b>Câu 112</b>: 35₁₀ → <b>100011₂</b>.</li>
-        </ul>
-      </div>
-
-      <div class="section-label">Tra cứu nhanh toàn bộ 138 câu</div>
-      <input type="text" id="search-box" class="search-input" placeholder="Gõ số câu hoặc từ khóa (ví dụ: 3Ch, Pentium, 79, RAID, cache...)" oninput="filterSearch()" />
+      <div class="section-label">Tra cứu nhanh toàn bộ 150 câu (Tìm theo số câu, số trang hoặc câu trích)</div>
+      <input type="text" id="search-box" class="search-input" placeholder="Gõ số câu, từ khóa hoặc số trang (vd: 145, Trang 64, SSD, 09h, LRU...)" oninput="filterSearch()" />
       <div id="search-results"></div>
     </section>
   </main>
@@ -1063,11 +1102,11 @@
   <div id="modal-install" class="modal-backdrop" onclick="handleBackdropClick(event, 'modal-install')">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>📲 Cài App Về Màn Hình Chính</h3>
+        <h3>📲 Cài App KTMT 150 Về Màn Hình Chính</h3>
         <button class="icon-btn" onclick="closeModal('modal-install')">✕</button>
       </div>
       <div style="font-size:13.5px; color:#cbd5e1; line-height:1.6;">
-        <p style="margin-bottom:10px;">Cài thành App giúp bạn mở học <b>Offline 100% không cần mạng</b> và tách biệt hoàn toàn với các môn khác:</p>
+        <p style="margin-bottom:10px;">Cài thành App giúp bạn mở học <b>Offline 100% không cần mạng</b> và cài song song hoàn toàn độc lập với các môn khác:</p>
         <div style="background:var(--bg-elevated); padding:12px; border-radius:12px; margin-bottom:10px;">
           <strong style="color:#38bdf8; display:block; margin-bottom:4px;">🍎 Trên iPhone / iPad (Safari):</strong>
           1. Mở đường link web này bằng <b>Safari</b> (không dùng Zalo).<br/>
@@ -1086,18 +1125,19 @@
   <div id="toast" class="toast">Đã sao chép!</div>
 
   <script>
-    const QUESTIONS = [{"id": 1, "ch": "C2", "q": "Các kiểu toán hạng thường dùng trong máy tính là?", "opts": ["Số, Chuỗi, Ngày, Logic", "Địa chỉ, Dạng số, Dạng chuỗi, Logic", "Thanh ghi, Địa chỉ, Logic", "Địa chỉ, Số liệu ngày, Số liệu số."], "ans": 1, "exp": "Lệnh máy tính thao tác trên 4 kiểu toán hạng chuẩn: Địa chỉ, Dạng số, Dạng chuỗi và Dữ liệu Logic (đối chiếu Câu 106). Ở cấp độ phần cứng không có kiểu 'Ngày'."}, {"id": 2, "ch": "C2", "q": "CPU Pentium IV 3.2GHz có số chân.", "opts": ["478 chân.", "775 chân.", "1156 chân.", "370 chân."], "ans": 1, "exp": "CPU Pentium IV bản 3.2GHz đời sau (Prescott) dùng Socket LGA 775 chân (khác bản 2.4GHz đời đầu ở Câu 98 dùng 478 chân)."}, {"id": 3, "ch": "C2", "q": "CPU 2 nhân ra đời năm nào?", "opts": ["2004", "2002", "2005", "2003"], "ans": 2, "exp": "Các dòng vi xử lý 2 nhân (Dual-core) thương mại ra đời vào năm 2005."}, {"id": 4, "ch": "C1", "q": "Số 30 trong hệ 10 khi đổi sang hệ 16 sẽ cho kết quả nào đúng?", "opts": ["1E", "1D", "4C", "2F"], "ans": 0, "exp": "30 : 16 = 1 dư 14 (14 trong hệ 16 là E) → kết quả đúng là 1E (đề PDF gốc in nhầm ký tự E thành C)."}, {"id": 5, "ch": "C3", "q": "Các khái niệm liên quan đến hệ thống bộ nhớ ảo gồm.", "opts": ["KB và B", "Hz.", "Bus.", "Trang và đoạn."], "ans": 3, "exp": "Bài giảng Mục 3.5.1 (trang 54): Hệ thống bộ nhớ ảo được chia theo 2 loại là phân trang (Trang) và phân đoạn (Đoạn)."}, {"id": 6, "ch": "C4", "q": "Tốc độ truyền tối đa của đĩa cứng chuẩn IDE là", "opts": ["3GB/s", "900Mb/s", "3Gb/s", "900MB/s"], "ans": 1, "exp": "Bài giảng Bảng 4.1 (trang 59): Tốc độ dữ liệu tối đa (Internal) của đĩa cứng đạt 900 Mb/s (Megabit/giây, chữ b thường)."}, {"id": 7, "ch": "C4", "q": "Trong các thiết bị ngoại vi sau, thiết bị nào truy xuất cao nhất.", "opts": ["Card âm thanh.", "Chuột.", "Card màn hình.", "Bàn phím."], "ans": 2, "exp": "Bài giảng Hình 4.13 (trang 70): Card màn hình (Graphics display) có tốc độ truyền dữ liệu cao nhất trong nhóm thiết bị trên."}, {"id": 8, "ch": "C4", "q": "Trong các loại BUS giao tiếp sau, BUS nào có tốc độ truy xuất cao nhất.", "opts": ["PCI.", "ISA.", "AGP.", "PCI Express."], "ans": 3, "exp": "Thứ tự tốc độ bus tăng dần: ISA < PCI < AGP < PCI Express (PCIe)."}, {"id": 9, "ch": "C2", "q": "CPU Pentium III ra đời năm nào?", "opts": ["1997", "1993", "1998", "1999"], "ans": 3, "exp": "Intel ra mắt dòng CPU Pentium III vào năm 1999 (Mẹo nhớ: Pentium 3 đi với đuôi 99)."}, {"id": 10, "ch": "C4", "q": "High speed bus là bus giao tiếp với.", "opts": ["SCSI, IDE, Lan, Sound", "SCSI, Video, Keyboard, Mouse.", "SCSI, Graphic, Video, Lan.", "SCSI, LAN, Sound, Printer."], "ans": 2, "exp": "Bài giảng Mục 4.5.1 & Hình 4.12 (trang 69–70): High-Speed Bus hỗ trợ kết nối các thiết bị tốc độ cao gồm SCSI, Graphic, Video, LAN."}, {"id": 11, "ch": "C56", "q": "Chương trình *.COM phải có địa chỉ độ dời bắt đầu là?", "opts": ["255h", "32h", "16h", "100h"], "ans": 3, "exp": "Bài giảng Mục 5.4.1 (trang 89): Vùng 0h–0FFh chứa PSP cho DOS nên địa chỉ bắt đầu của tập tin .COM phải có độ dời là 100h (ORG 100h)."}, {"id": 12, "ch": "C4", "q": "Bus giao tiếp nào được gọi là đa năng?", "opts": ["USB.", "PCI.", "AGP.", "ISA."], "ans": 0, "exp": "USB (Universal Serial Bus) là chuẩn bus nối tiếp đa năng kết nối hầu hết các thiết bị ngoại vi."}, {"id": 13, "ch": "C4", "q": "Trong các ổ đĩa quang sau, ổ nào có nhiều chức năng nhất.", "opts": ["DVDWR", "CDRW", "CDROM", "DVD combo"], "ans": 0, "exp": "Ổ DVDWR (DVD-RW) đọc và ghi/xóa được cả đĩa DVD lẫn đĩa CD nên có nhiều chức năng nhất."}, {"id": 14, "ch": "C4", "q": "Bus hệ thống bao gồm các bus mà mainboard giao tiếp với.", "opts": ["CPU, RAM, LAN, Máy in.", "RAM, Cache, CPU, VGA.", "CPU, RAM, Cache.", "CPU, RAM, VGA, SOUND."], "ans": 2, "exp": "Bài giảng Mục 1.5 (trang 13–15) & Hình 4.12 (trang 70): Bus hệ thống kết nối trực tiếp CPU, RAM và Cache."}, {"id": 15, "ch": "C1", "q": "Số 79 trong hệ 10 khi đổi sang hệ 2 sẽ cho kết quả nào đúng?", "opts": ["1001111", "1001010", "1011011", "1010010"], "ans": 0, "exp": "79 = 64 + 8 + 4 + 2 + 1 = 2⁶ + 2³ + 2² + 2¹ + 2⁰ = 1001111₂ (còn phương án C là 1011011₂ = 91)."}, {"id": 16, "ch": "C2", "q": "Kiến trúc CPU với tập lệnh phức tạp là.", "opts": ["Thanh ghi", "CISC", "Cache", "RISC"], "ans": 1, "exp": "Bài giảng Mục 2.4.2 (trang 24): CISC (Complex Instruction Set Computer) là kiến trúc CPU với tập lệnh phức tạp."}, {"id": 17, "ch": "C3", "q": "Tốc độ truy xuất của loại RAM nào nằm trong khoảng 200..400MHz", "opts": ["SDRAM.", "RDRAM", "EDU RAM", "DDRAM"], "ans": 3, "exp": "Bài giảng Mục 3.1.1.1 (trang 34): Tốc độ DDR SDRAM (DDRAM) đạt từ 200–400MHz."}, {"id": 18, "ch": "C2", "q": "Tiến trình thi hành lệnh dạng mã máy gồm.", "opts": ["Đọc lệnh, giải mã, thi hành, lưu trữ.", "Đọc lệnh, thi hành, giải mã, thâm nhập bộ nhớ hoặc nhảy, lưu kết quả.", "Tất cả các ý trên.", "Đọc lệnh, giải mã, thi hành, thâm nhập bộ nhớ trong hoặc nhảy và lưu trữ kết quả."], "ans": 3, "exp": "Bài giảng Mục 2.5 (trang 25): 5 giai đoạn gồm Đọc lệnh (IF), Giải mã lệnh (ID), Thi hành lệnh (EX), Thâm nhập bộ nhớ trong hoặc nhảy (MEM) và Lưu trữ kết quả (RS)."}, {"id": 19, "ch": "C4", "q": "Bus giao tiếp nào dùng cho các thiết bị LAN, Sound.", "opts": ["USB.", "Tất cả đúng.", "PCI.", "ISA."], "ans": 2, "exp": "Khe cắm PCI trên bo mạch chủ dùng để gắn các card mở rộng như card mạng LAN và card âm thanh Sound."}, {"id": 20, "ch": "C2", "q": "Phát biểu nào không là khó khăn của kỹ thuật ống dẫn.", "opts": ["Lệnh dùng kết quả của lệnh trước.", "Thiếu mạch chức năng.", "Lệnh nhảy.", "Lệnh tuần tự."], "ans": 3, "exp": "Các lệnh tuần tự độc lập giúp ống dẫn (Pipeline) hoạt động mượt mà, không gây xung đột."}, {"id": 21, "ch": "C4", "q": "Bus ngoại là bus giao tiếp với.", "opts": ["Modem, Fax, Seria.", "Sound, Vga, Lan.", "Sound, Lan, Fax", "Modem, Lan, Vga."], "ans": 0, "exp": "Bài giảng Mục 4.5.1 & Hình 4.12 (trang 69–70): Bus mở rộng / Bus ngoại (Expansion Bus) nối với các thiết bị tốc độ thấp như Modem, FAX, Serial."}, {"id": 22, "ch": "C2", "q": "Số Transitor tích hợp trong CPU Pentium III là?", "opts": ["42.000.000", "7.500.000", "2.100.000", "24.000.000"], "ans": 3, "exp": "Theo 4 mốc tăng dần của dòng Pentium (Pentium I: 2,1 triệu; Pentium II: 7,5 triệu; Pentium III: 24 triệu; Pentium IV: 42 triệu). Lưu ý: một số barem cũ có thể ghi 7.500.000, ưu tiên chốt theo đáp án thầy trên lớp."}, {"id": 23, "ch": "C1", "q": "Số 10101111 trong hệ 2 khi đổi sang hệ 16 sẽ cho kết quả nào đúng?", "opts": ["FF", "AF", "9F", "74"], "ans": 1, "exp": "Tách đôi mỗi nhóm 4 bit: 1010₂ = 10 (A) và 1111₂ = 15 (F) → AF₁₆."}, {"id": 24, "ch": "C1", "q": "Đặc trưng của máy tính điện tử thế hệ 2 là:", "opts": ["IC.", "Transitor.", "Mạch tích hợp.", "Đèn điện tử."], "ans": 1, "exp": "Bài giảng Mục 1.1.2 (trang 7): Thế hệ 2 (1958–1964) đặc trưng bởi sự thay thế đèn điện tử bằng các Transistor lưỡng cực."}, {"id": 25, "ch": "C2", "q": "Khi nói đến GHz tức là nói đến", "opts": ["CPU", "HDD", "Máy in", "RAM"], "ans": 0, "exp": "Bài giảng Mục 2.8.1 (trang 30): Tốc độ xử lý (xung nhịp) của CPU được đo bằng đơn vị GHz hoặc MHz."}, {"id": 26, "ch": "C4", "q": "Tốc độ truyền tối đa của đĩa cứng chuẩn SATA là", "opts": ["3Gb/s", "900MB/s", "900Mb/s", "3GB/s"], "ans": 0, "exp": "Bài giảng Mục 4.1.2 (trang 62): Chuẩn SATA II đạt tốc độ truyền tối đa 3Gb/s (3Gbps, chữ b thường)."}, {"id": 27, "ch": "C3", "q": "Trong các loại ROM sau, loại nào không thể xóa.", "opts": ["Tất cả sai", "PROM", "EEFROM", "EPROM"], "ans": 1, "exp": "Bài giảng Mục 3.1.1.2 & Bảng 3.1 (trang 37–38): PROM được chế tạo bằng các mối nối cầu chì, chỉ ghi 1 lần và không thể xóa."}, {"id": 28, "ch": "C4", "q": "Đĩa DVD ra đời năm nào?", "opts": ["1995", "1997", "1998", "1988"], "ans": 0, "exp": "Chuẩn đĩa quang DVD ra đời vào năm 1995."}, {"id": 29, "ch": "C56", "q": "Hàm 06h của ngắt 21 dùng để?", "opts": ["Nhập/ xuất từ thiết bị chuẩn..", "Đọc dữ liệu nối cổng COM1", "Đợi đọc 1 lệnh từ bàn phím", "Xuất ra cổng COM1"], "ans": 0, "exp": "Bài giảng Mục 6.3 (trang 105): Hàm 06h của INT 21h dùng để Nhập/Xuất từ thiết bị chuẩn (không đợi)."}, {"id": 30, "ch": "C56", "q": "Hàm 3Ch của ngắt 21 dùng để?", "opts": ["Đóng tập tin.", "Tạo tập tin mới..", "Mở tập tin cũ", "Đọc nội dung tập tin vào bộ nhớ."], "ans": 1, "exp": "Bài giảng Mục 6.3 (trang 105): Hàm 3Ch (Create) của INT 21h dùng để tạo tập tin mới."}, {"id": 31, "ch": "C1", "q": "Ý kiến nào là thành quả của qui luật moore.", "opts": ["Phần mềm ngày càng phong phú.", "Tiết kiệm năng lượng.", "Số lượng máy tính bán được nhiều.", "Chi phí cho máy tính tăng."], "ans": 1, "exp": "Bài giảng Mục 1.3 (trang 11): Kết quả của quy luật Moore gồm giảm chi phí, giảm kích thước linh kiện, tăng độ tin cậy và tiết kiệm năng lượng."}, {"id": 32, "ch": "C1", "q": "Số 101 trong hệ 10 khi đổi sang hệ 16 sẽ cho kết quả nào đúng?", "opts": ["59", "65", "101", "78"], "ans": 1, "exp": "101 : 16 = 6 dư 5 → 65₁₆."}, {"id": 33, "ch": "C4", "q": "Tốc độ đọc chuẩn của DVDROM là.", "opts": ["1,2MB/s.", "1,2Mb/s.", "1,3MB/s.", "1,3Mb/s."], "ans": 2, "exp": "Bài giảng Mục 4.2 (trang 65): Tốc độ đọc chuẩn (1X) của DVD là 1,3MB/s (chữ B hoa = Byte/giây)."}, {"id": 34, "ch": "C2", "q": "CPU 8086 ra đời năm nào?", "opts": ["1978", "1977", "1979", "1980"], "ans": 0, "exp": "Bài giảng Hình 1.4 (trang 11): CPU Intel 8086 ra đời vào năm 1978 (Mẹo nhớ: 86 lùi thành 78)."}, {"id": 35, "ch": "C56", "q": "Hàm 41h của ngắt 21 dùng để?", "opts": ["Tạo tập tin mới..", "Mở tập tin cũ", "Xóa tập tin.", "Đóng tập tin."], "ans": 2, "exp": "Bài giảng Mục 6.3 (trang 106): Hàm 41h của INT 21h dùng để xóa tập tin trên đĩa."}, {"id": 36, "ch": "C56", "q": "Tập tin *.COM chỉ dùng các thanh ghi nào?", "opts": ["CS, DS, ES, SS", "AL, BL, CL, DL", "AH, BH, CH, DH", "AX, BX, CX, DX"], "ans": 0, "exp": "Bài giảng Mục 5.4.1 (trang 89): Tập tin .COM chỉ dùng một đoạn duy nhất, cả 4 thanh ghi đoạn CS, DS, ES, SS đều có giá trị giống nhau."}, {"id": 37, "ch": "C2", "q": "Quá trình thực hiện trong CPU là.", "opts": ["Tìm nạp - giải mã - thực hiện.", "Giải mã - tìm nạp - thực hiện.", "Thực hiện - giải mã - tìm nạp.", "Tìm nạp - thực hiện - giải mã."], "ans": 0, "exp": "Chu trình thực hiện lệnh cơ bản trong CPU: Tìm nạp (Fetch) → Giải mã (Decode) → Thực hiện (Execute)."}, {"id": 38, "ch": "C3", "q": "Sự thất bại cache là.", "opts": ["Quá trình tìm có dữ liệu, không thể truy xuất.", "Quá trình tìm kiếm không có trong cache", "Tất cả các ý trên sai.", "Lỗi do cache hỏng."], "ans": 1, "exp": "Bài giảng Mục 3.3.2 (trang 43): Thất bại cache (Cache Miss) là khi bộ xử lý không tìm gặp phần tử cần dùng trong cache."}, {"id": 39, "ch": "C2", "q": "Mỗi giai đoạn lệnh dạng mã máy thực hiện trong.", "opts": ["1 chu kỳ lệnh.", "Cả 2 đều đúng.", "Cả 2 ý đều sai.", "Nhiều chu kỳ lệnh."], "ans": 1, "exp": "Bài giảng Mục 2.5 (trang 25) ghi nguyên văn: 'Mỗi giai đoạn được thi hành trong một hoặc nhiều chu kỳ xung nhịp' → Chọn B (Cả 2 đều đúng)."}, {"id": 40, "ch": "C2", "q": "Loại CPU với số chân nào của hãng Intel", "opts": ["1366.", "938.", "939.", "940."], "ans": 0, "exp": "Socket LGA 1366 là của hãng Intel; các chuẩn 938, 939, 940 đều là socket của AMD."}, {"id": 41, "ch": "C2", "q": "CPU 80486 ra đời năm nào?", "opts": ["1998", "1990", "1997", "1989"], "ans": 3, "exp": "Intel cho ra mắt bộ vi xử lý 80486 vào năm 1989."}, {"id": 42, "ch": "C2", "q": "CPU Pentium IV ra đời năm nào?", "opts": ["2002", "1999", "1997", "2000"], "ans": 3, "exp": "Intel ra mắt CPU Pentium IV vào năm 2000."}, {"id": 43, "ch": "C2", "q": "Kỹ thuật ống dẫn là kỹ thuật.", "opts": ["Làm cho các giai đoạn khác nhau của nhiều lệnh thực thi cùng lúc.", "Nhiều lệnh thực thi cùng lúc.", "Nhiều công việc của một lệnh thực thi cùng lúc.", "Tất cả sai."], "ans": 0, "exp": "Bài giảng Mục 2.6.1 (trang 26): Kỹ thuật ống dẫn (Pipeline) làm cho các giai đoạn khác nhau của nhiều lệnh được thi hành cùng một lúc."}, {"id": 44, "ch": "C4", "q": "Đĩa cứng hiện nay có các chuẩn giao tiếp phổ biến nào?", "opts": ["PCI, ATA, SATA, SCSI", "ATA, SATA, SCSI, PCI.", "ISA, SATA, SCSI", "ATA, SATA, SCSI"], "ans": 3, "exp": "Bài giảng Mục 4.1.1 (trang 59–60): Các chuẩn giao tiếp phổ biến của đĩa cứng là ATA, SATA và SCSI."}, {"id": 45, "ch": "C56", "q": "Chương trình *.EXE khi thi hành?", "opts": ["Tất cả sai.", "Do nằm trên nhiều đoạn nên lúc nhanh lúc chậm.", "Chậm hơn tập tin .COM", "Nhanh hơn tập tin .COM"], "ans": 2, "exp": "Bài giảng Mục 5.4.1 (trang 90): Tập tin dạng EXE có header và nằm ở nhiều đoạn nên thi hành chậm hơn tập tin dạng COM."}, {"id": 46, "ch": "C1", "q": "Số 19 trong hệ 10 khi đổi sang hệ 8 sẽ cho kết quả nào đúng?", "opts": ["22", "21", "23", "19"], "ans": 2, "exp": "19 : 8 = 2 dư 3 → 23₈."}, {"id": 47, "ch": "C56", "q": "Khi một ngắt xảy ra, bộ xử lý thi hành các bước nào.", "opts": ["Thực hiện xong lệnh đang làm, lưu trữ trạng thái hiện tại, nhảy đến chương trình phục vụ ngắt, khôi phục các trạng thái cũ.", "Nhảy đến chương trình phục vụ, thực hiện lệnh, khôi phục trạng thái cũ.", "Tạm ngưng chương trình đang chạy, thực hiện lệnh, lưu trữ trạng thái, khôi phục trạng thái cũ.", "Khôi phục trạng thái cũ, thực hiện lệnh, nhảy đến chương trình phục vụ."], "ans": 0, "exp": "Quy trình xử lý ngắt chuẩn: thực hiện xong lệnh hiện hành → lưu trạng thái hiện tại → nhảy đến trình phục vụ ngắt → khôi phục trạng thái cũ."}, {"id": 48, "ch": "C1", "q": "Số 101100 trong hệ 2 khi đổi sang hệ 8 sẽ cho kết quả nào đúng?", "opts": ["17", "54", "40", "60"], "ans": 1, "exp": "Tách thành từng nhóm 3 bit từ phải sang trái: 101₂ = 5 và 100₂ = 4 → 54₈."}, {"id": 49, "ch": "C3", "q": "Trong các loại RAM sau, loại nào có 168 chân?", "opts": ["SDRAM", "DDRAM 2", "DDRAM 1", "DDRAM 3"], "ans": 0, "exp": "Bài giảng Mục 3.1.1.1 (trang 35): SDR SDRAM có 168 chân và hai rãnh trên đầu nối."}, {"id": 50, "ch": "C2", "q": "Phát biểu nào không phải lợi ích của CPU RISC.", "opts": ["Thời gian cần thiết kế bộ điều khiển ít.", "Chương trình dịch gặp nhiều khó khăn.", "Tốc độ tính toán nhanh.", "Diện tích bộ xử lý giảm."], "ans": 1, "exp": "Chương trình dịch gặp nhiều khó khăn khi biên dịch tối ưu là nhược điểm của RISC, không phải lợi ích."}, {"id": 51, "ch": "C3", "q": "Xét tính hiệu quả của bộ nhớ trong dựa vào.", "opts": ["Thời gian thâm nhập và dung lượng.", "Tốc độ truy xuất và dung lượng.", "bus dữ liệu", "Thời gian thâm nhập, bề rộng dãy thông."], "ans": 3, "exp": "Bài giảng Mục 3.4 (trang 49): Việc đo hiệu quả của bộ nhớ trong dựa vào thời gian thâm nhập và bề rộng dải thông."}, {"id": 52, "ch": "C4", "q": "Cách thâm nhập dữ liệu trên băng từ.", "opts": ["Tuần tự.", "Thập phân.", "Nhị phân.", "Ngẫu nhiên."], "ans": 0, "exp": "Bài giảng Mục 4.4 (trang 67): Thâm nhập dữ liệu trên băng từ là tuần tự (khác với đĩa từ là ngẫu nhiên)."}, {"id": 53, "ch": "C3", "q": "Trừng phạt cache là.", "opts": ["Thời gian thâm nhập đĩa cứng và thời gian chuyển khối về cache.", "Thời gian thâm nhập RAM và thời gian thâm nhập đĩa cứng.", "Thời gian chuyển khối cần tìm về cache.", "Thời gian thâm nhập bộ nhớ trong và thời gian chuyển khối cần đọc về cache."], "ans": 3, "exp": "Bài giảng Mục 3.3.2 (trang 43): Trừng phạt cache gồm thời gian thâm nhập bộ nhớ trong và thời gian chuyển khối từ bộ nhớ trong về cache."}, {"id": 54, "ch": "C2", "q": "Ưu điểm nào không có trong tổ hợp toán hạng thanh ghi - thanh ghi.", "opts": ["Chiều dài mã máy cố định", "Thâm nhập bộ nhớ nhiều.", "Tạo các mã máy đơn giản", "Số chu kỳ xung nhịp cần thiết cho việc thực hiện lệnh là cố định."], "ans": 1, "exp": "Toán hạng nằm ngay trong thanh ghi của CPU nên không cần thâm nhập bộ nhớ (không có đặc điểm 'Thâm nhập bộ nhớ nhiều')."}, {"id": 55, "ch": "C56", "q": "Để biên dịch một chương trình cấp cao sang dạng mã máy người ta sử dụng.", "opts": ["Tất cả các ý trên sai.", "Trình biên dịch, bộ dịch hợp ngữ.", "Bộ dịch hợp ngữ, Assembler.", "Trình biên dịch, bộ đếm chương trình."], "ans": 1, "exp": "Để chuyển chương trình cấp cao sang mã máy, hệ thống dùng Trình biên dịch (Compiler) và Bộ dịch hợp ngữ (Assembler)."}, {"id": 56, "ch": "C56", "q": "Chương trình *.COM được nạp vào bộ nhớ trong và thực hiện?", "opts": ["Chậm hơn tập tin *.EXE", "Nhanh hơn tập tin *.EXE", "Tất cả sai.", "Hai loại tập tin này thực hiện như nhau"], "ans": 1, "exp": "Bài giảng Mục 5.4.1 (trang 89): Tập tin COM được nạp vào bộ nhớ trong và thực hiện nhanh hơn tập tin EXE."}, {"id": 57, "ch": "C56", "q": "Ngắt quãng là quá trình.", "opts": ["CPU tự ngưng hoạt động.", "Máy tính hoạt động bình thường.", "Máy tính tự tắt.", "CPU hoạt động ngưng theo sự sắp đặt trước."], "ans": 3, "exp": "Ngắt quãng (Interrupt) là quá trình CPU tạm ngưng hoạt động hiện tại theo sự sắp đặt trước để phục vụ yêu cầu ngắt."}, {"id": 58, "ch": "C3", "q": "Thứ tự nào đúng của dung lượng bộ nhớ được sắp xếp tăng dần.", "opts": ["Thanh ghi, cache, ram, đĩa cứng, đĩa cd, đĩa mềm.", "Thanh ghi, cache, đĩa cứng, đĩa cd, ram, đĩa mềm.", "Thanh ghi, ram, cache, đĩa cứng, đĩa cd, đĩa mềm.", "Thanh ghi, cache, đĩa cd, ram, đĩa mềm, đĩa cứng."], "ans": 0, "exp": "Bài giảng Mục 3.2 & Hình 3.9 (trang 41–42): Thứ tự phân cấp chuẩn trong đề ôn là Thanh ghi → Cache → RAM → Đĩa cứng → Đĩa CD → Đĩa mềm."}, {"id": 59, "ch": "C4", "q": "Trong các ổ đĩa quang sau, ổ nào có ít chức năng nhất.", "opts": ["DVD combo", "CDRW", "CDROM", "DVDWR"], "ans": 2, "exp": "Bài giảng Mục 4.2 (trang 65): Ổ CD-ROM chỉ có duy nhất chức năng đọc đĩa CD."}, {"id": 60, "ch": "C4", "q": "Kỹ thuật RAID nào sử dụng kỹ thuật ghi song song.", "opts": ["RAID 0.", "RAID 2.", "RAID 5.", "RAID 4."], "ans": 1, "exp": "Bài giảng Mục 4.6.3–4.6.4 (trang 73–74): RAID 2 dùng 'truy cập đĩa song song' (đọc/ghi đồng thời toàn bộ đĩa dữ liệu và đĩa sửa lỗi) và RAID 3 dùng 'ghi song song'. Vì 4 phương án không có RAID 3 (chỉ có RAID 0, 2, 4, 5) nên chọn B. RAID 2."}, {"id": 61, "ch": "C2", "q": "Bước nào không có trong các bước thi hành lệnh mã máy.", "opts": ["Thi hành.", "Tìm lệnh.", "Giải mã.", "Đọc lệnh."], "ans": 1, "exp": "Bài giảng Mục 2.5 (trang 25): 5 giai đoạn gồm Đọc lệnh (IF), Giải mã (ID), Thi hành (EX), Thâm nhập bộ nhớ/nhảy (MEM), Lưu trữ kết quả (RS) — không có bước 'Tìm lệnh'."}, {"id": 62, "ch": "C4", "q": "Đĩa cứng cho máy chủ thường có số vòng quay/ giây (phút) là.", "opts": ["4500.. 5400", "5400.. 7200", "10000.. 15000", "3600.. 4500"], "ans": 2, "exp": "Bài giảng Bảng 4.1 (trang 59): Đĩa cứng tốc độ cao dành cho máy chủ (Server) thường quay 10.000..15.000 vòng/phút."}, {"id": 63, "ch": "C2", "q": "Loại CPU với số chân nào không phải của hãng Intel", "opts": ["775.", "370.", "939.", "1156."], "ans": 2, "exp": "Socket 939 là của hãng AMD; còn 370, 775 và 1156 đều là chuẩn chân cắm của Intel."}, {"id": 64, "ch": "C1", "q": "Số 10100 trong hệ 2 khi đổi sang hệ 10 sẽ cho kết quả nào đúng?", "opts": ["10", "12", "14", "20"], "ans": 3, "exp": "10100₂ = 1×2⁴ + 0×2³ + 1×2² + 0×2¹ + 0×2⁰ = 16 + 4 = 20₁₀."}, {"id": 65, "ch": "C1", "q": "Hệ thống bus trong máy tính gồm.", "opts": ["bus giao tiếp, bus điều khiển, bus số liệu.", "bus dữ liệu, bus địa chỉ, bus điều khiển.", "bus địa chỉ, bus số liệu, bus giao tiếp.", "bus dữ liệu, bus điều khiển, bus giao tiếp."], "ans": 1, "exp": "Bài giảng Mục 1.5 (trang 13): Hệ thống bus bao gồm 3 loại: Bus dữ liệu, Bus địa chỉ và Bus điều khiển."}, {"id": 66, "ch": "C3", "q": "Trong các loại RAM sau, loại nào có 184 chân?", "opts": ["DDRAM 1", "DDRAM 3", "DDRAM 2", "SDRAM"], "ans": 0, "exp": "Bài giảng Mục 3.1.1.1 (trang 35): DDR SDRAM (DDRAM 1) có 184 chân và một rãnh trên đầu nối."}, {"id": 67, "ch": "C3", "q": "Thẻ nhớ thường có dung lượng.", "opts": ["> đĩa mềm, < đĩa cứng.", "Tất cả các ý trên sai.", "= đĩa mềm, = đĩa cứng.", "> đĩa cứng, < đĩa mềm."], "ans": 0, "exp": "Thẻ nhớ có dung lượng lớn hơn đĩa mềm (1,44MB) nhưng nhỏ hơn đĩa cứng."}, {"id": 68, "ch": "C1", "q": "Dự đoán 'Khả năng của máy tính sẽ tăng lên gấp đôi sau 18 tháng với giá thành là như nhau' do.", "opts": ["Michel Moore.", "Richate Moore.", "Gordon Moore.", "Linux Moore."], "ans": 2, "exp": "Bài giảng Mục 1.3 (trang 11): Dự đoán này do Gordon Moore (đồng sáng lập Intel) đưa ra năm 1965."}, {"id": 69, "ch": "C1", "q": "Loại máy tính nào được liệt kê vào để thiết kế máy tính.", "opts": ["Máy tính đa năng.", "Máy tính đa cấu hình.", "Máy tính đa nhân.", "Máy tính song song."], "ans": 3, "exp": "Bài giảng Mục 2.7 (trang 29) & Bảng 1.1 (trang 8): Kiến trúc thiết kế máy tính được liệt kê riêng thành một mục trong giáo trình là Máy tính song song (SISD, SIMD, MISD, MIMD); các khái niệm ở A, B, C không có trong bài giảng."}, {"id": 70, "ch": "C2", "q": "Tốc độ máy tính phụ thuộc vào.", "opts": ["RAM, CPU, Mainboard, Lan", "CPU, RAM, HDD, Mainboard, sound.", "Mainboard, RAM, CPU, FDD", "CPU, RAM, HDD, Mainboard."], "ans": 3, "exp": "Bài giảng Mục 2.8.1 (trang 30): Tốc độ xử lý của máy tính phụ thuộc chính vào 4 linh kiện cốt lõi: CPU, RAM, HDD và Mainboard."}, {"id": 71, "ch": "C3", "q": "Trong các cấp bộ nhớ, bộ nhớ nào có giá thành cao nhất.", "opts": ["RAM.", "Thanh ghi.", "Bộ nhớ cache.", "Đĩa cứng."], "ans": 1, "exp": "Bài giảng Hình 3.10 (trang 42): Thanh ghi nằm ở đỉnh tháp phân cấp nên có tốc độ nhanh nhất và giá thành/bit cao nhất."}, {"id": 72, "ch": "C3", "q": "Bộ nhớ quy ước có dung lượng.", "opts": ["640KB.", "256KB.", "64KB.", "128 KB."], "ans": 0, "exp": "Vùng bộ nhớ quy ước (Conventional Memory) trong kiến trúc IBM PC/DOS có dung lượng chuẩn là 640KB."}, {"id": 73, "ch": "C56", "q": "Hàm 4Ch của ngắt 21 dùng để?", "opts": ["Kết thúc chương trình, trở về hệ điều hành.", "Đóng tập tin.", "Tạo tập tin mới..", "Mở tập tin cũ"], "ans": 0, "exp": "Bài giảng Mục 6.3 (trang 107): Hàm 4Ch của INT 21h dùng để kết thúc chương trình và trở về hệ điều hành DOS."}, {"id": 74, "ch": "C1", "q": "Kiến trúc mềm của máy tính dựa vào.", "opts": ["Phần mềm bộ xử lý.", "Phần mềm hệ điều hành.", "Tất cả sai.", "Phần mềm hệ thống."], "ans": 3, "exp": "Kiến trúc mềm của máy tính gắn liền với lớp phần mềm hệ thống (hệ điều hành, trình biên dịch, hợp ngữ...)."}, {"id": 75, "ch": "C3", "q": "Bộ nhớ nào không là bộ nhớ trong của máy tính.", "opts": ["ROM.", "RAM.", "Đĩa cứng.", "Cache."], "ans": 2, "exp": "Bài giảng Mục 3.1.2 (trang 38): Đĩa cứng thuộc nhóm bộ nhớ ngoài, không phải bộ nhớ trong."}, {"id": 76, "ch": "C2", "q": "CPU Pentium III có số chân.", "opts": ["478 chân.", "1156 chân.", "775 chân.", "370 chân."], "ans": 3, "exp": "CPU Intel Pentium III dùng chuẩn Socket 370 chân."}, {"id": 77, "ch": "C1", "q": "Ý kiến nào không là thành quả của qui luật moore.", "opts": ["Phần mềm ngày càng phong phú.", "Kích thước linh kiện giảm.", "Tăng độ tin cậy.", "Chi phí cho máy tính giảm."], "ans": 0, "exp": "Bài giảng Mục 1.3 (trang 11): Quy luật Moore nói về phần cứng bán dẫn, không đề cập đến việc phần mềm ngày càng phong phú."}, {"id": 78, "ch": "C3", "q": "Trong các loại RAM sau, loại RAM nào có tốc độ truy xuất là nhanh nhất.", "opts": ["DDRAM", "SDRAM.", "EDU RAM", "RDRAM"], "ans": 3, "exp": "Bài giảng Mục 3.1.1.1 (trang 34) & Mục 3.4 (trang 52): RDRAM (Rambus RAM) tổ chức bộ nhớ đan chéo dải độc lập có tốc độ truy xuất nhanh nhất."}, {"id": 79, "ch": "C3", "q": "Kiểu phân cấp bộ nhớ nào sau đây có thứ tự đúng nhất.", "opts": ["Thanh ghi, ram, cache, đĩa cứng, đĩa cd, đĩa mềm.", "Thanh ghi, cache, đĩa cd, ram, đĩa mềm, đĩa cứng.", "Thanh ghi, cache, đĩa cứng, đĩa cd, ram, đĩa mềm.", "Thanh ghi, cache, ram, đĩa cứng, đĩa cd, đĩa mềm."], "ans": 3, "exp": "Bài giảng Hình 3.9 & 3.10 (trang 42): Phân cấp chuẩn từ trên xuống là Thanh ghi → Cache → RAM → Đĩa cứng → Đĩa CD → Đĩa mềm."}, {"id": 80, "ch": "C56", "q": "Kích thước chương trình *.COM tối đa là?", "opts": ["32K", "16K", "126K", "64K"], "ans": 3, "exp": "Bài giảng Mục 5.4.1 (trang 89): Kích thước chương trình dạng .COM tối đa là 64K."}, {"id": 81, "ch": "C2", "q": "Khó khăn nào có trong kỹ thuật ống dẫn.", "opts": ["Khó khăn do làm việc với thanh ghi.", "Khó khăn về số liệu.", "Khó khăn do việc thiết kế bộ đếm chương trình.", "Khó khăn về lưu trữ dữ liệu."], "ans": 1, "exp": "Kỹ thuật ống dẫn gặp 3 nhóm khó khăn: xung đột cấu trúc, khó khăn về số liệu (Data Hazard) và lệnh nhảy (điều khiển)."}, {"id": 82, "ch": "C2", "q": "CPU Pentium II ra đời năm nào?", "opts": ["1999", "1993", "1997", "1998"], "ans": 2, "exp": "CPU Intel Pentium II ra đời vào năm 1997."}, {"id": 83, "ch": "C4", "q": "Đĩa CD ra đời năm nào?", "opts": ["1980", "1988", "1978", "1982"], "ans": 2, "exp": "Bài giảng Mục 4.2 Đĩa quang (trang 64) ghi rõ: 'Ra đời vào năm 1978, đây là sản phẩm của sự hợp tác nghiên cứu giữa hai công ty Sony và Philips...' (Lưu ý: phát hành thương mại năm 1982)."}, {"id": 84, "ch": "C56", "q": "Hàm 3Eh của ngắt 21 dùng để?", "opts": ["Mở tập tin cũ", "Tạo tập tin mới..", "Đóng tập tin.", "Đọc nội dung tập tin vào bộ nhớ."], "ans": 2, "exp": "Bài giảng Mục 6.3 (trang 106): Hàm 3Eh của INT 21h dùng để đóng tập tin đang mở."}, {"id": 85, "ch": "C56", "q": "Ngắt quãng là quá trình.", "opts": ["Máy tính tự tắt.", "CPU hoạt động ngưng theo sự sắp đặt trước.", "CPU tự ngưng hoạt động.", "Máy tính hoạt động bình thường."], "ans": 1, "exp": "Ngắt quãng (Interrupt) làm CPU ngưng hoạt động hiện tại theo sự sắp đặt trước để phục vụ ngắt."}, {"id": 86, "ch": "C4", "q": "Kỹ thuật RAID nào không sử dụng kỹ thuật truy cập đĩa trong mảng.", "opts": ["RAID 5.", "RAID 6.", "RAID 4.", "RAID 3."], "ans": 3, "exp": "Bài giảng Mục 4.6.5 (trang 75): Từ RAID 4 đến RAID 6 dùng kỹ thuật truy cập các đĩa trong mảng độc lập, còn RAID 3 dùng kỹ thuật ghi song song."}, {"id": 87, "ch": "C1", "q": "Kiến trúc nào không nằm trong kiến trúc máy tính.", "opts": ["Tổ chức máy tính.", "Kiến trúc phần mềm.", "Kiến trúc phần cứng.", "Lắp đặt phần cứng."], "ans": 3, "exp": "Kiến trúc máy tính gồm Tổ chức máy tính, Kiến trúc phần cứng và Kiến trúc phần mềm; 'Lắp đặt phần cứng' không phải một kiến trúc."}, {"id": 88, "ch": "C1", "q": "Người ta phân máy tính gồm các loại.", "opts": ["Máy để bàn, máy xách tay, máy cầm tay.", "Siêu máy tính, máy tính lớn, máy vi tính, máy tính mini.", "Máy chủ, máy để bàn, máy xách tay.", "Desktop, Laptop, Ipod."], "ans": 1, "exp": "Bài giảng Mục 1.2 (trang 9): Phân loại máy tính gồm 4 loại: Siêu máy tính, Máy tính lớn, Máy tính mini và Máy vi tính."}, {"id": 89, "ch": "C2", "q": "CPU dòng 2 nhân, 4 nhân của Intel thường có số chân là", "opts": ["370 chân.", "775 chân.", "478 chân.", "1156 chân."], "ans": 1, "exp": "Dòng CPU 2 nhân, 4 nhân (Core 2 Duo / Core 2 Quad) của Intel thường dùng Socket LGA 775 chân."}, {"id": 90, "ch": "C56", "q": "Chương trình *.EXE thường lớn và nằm ở?", "opts": ["Nằm trên đoạn CSeg", "Tất cả sai.", "Nhiều đoạn khác nhau.", "Chỉ trên 1 đoạn duy nhất."], "ans": 2, "exp": "Bài giảng Mục 5.4.1 (trang 90): Tập tin đuôi EXE dùng cho chương trình lớn và nằm ở nhiều đoạn khác nhau."}, {"id": 91, "ch": "C2", "q": "Số Transitor tích hợp trong CPU 2 nhân là?", "opts": ["220.000.000", "410.000.000", "150.000.000", "100.000.000"], "ans": 0, "exp": "CPU 2 nhân thế hệ đầu tích hợp khoảng 220.000.000 (220 triệu) transistor."}, {"id": 92, "ch": "C4", "q": "Tốc độ đọc chuẩn của CDROM là.", "opts": ["155Kb/s.", "150Kb/s.", "155KB/s.", "150KB/s."], "ans": 3, "exp": "Bài giảng Mục 4.2 (trang 64): Tốc độ đọc chuẩn của CD-ROM là 150KB/s (1X, chữ B hoa = Byte/giây)."}, {"id": 93, "ch": "C4", "q": "Trong các loại BUS giao tiếp sau, BUS nào có tốc độ truy xuất thấp nhất.", "opts": ["PCI.", "AGP.", "ISA.", "PCI Express."], "ans": 2, "exp": "Chuẩn bus ISA đời cũ có tốc độ truy xuất thấp nhất."}, {"id": 94, "ch": "C2", "q": "Kiểu tổ hợp toán hạng nào không được dùng trong ALU.", "opts": ["Thanh ghi - Thanh ghi", "Bộ nhớ - Bộ nhớ.", "Thanh ghi - Ngăn xếp.", "Thanh ghi - Bộ nhớ."], "ans": 2, "exp": "Các kiểu tổ hợp toán hạng trong ALU gồm Thanh ghi–Thanh ghi, Thanh ghi–Bộ nhớ và Bộ nhớ–Bộ nhớ; không có Thanh ghi–Ngăn xếp."}, {"id": 95, "ch": "C2", "q": "Thanh ghi nào không có trong máy tính.", "opts": ["Thanh ghi lệnh.", "Thanh ghi chỉ số.", "Thanh ghi điều khiển.", "Thanh ghi trạng thái."], "ans": 2, "exp": "Bài giảng Mục 2.2 (trang 18–21): CPU có Thanh ghi lệnh (IR), Thanh ghi chỉ số (SI, DI) và Thanh ghi trạng thái/cờ (F), không có 'Thanh ghi điều khiển'."}, {"id": 96, "ch": "C56", "q": "Công việc nào không được dùng trong ngắt quãng.", "opts": ["Người lập trình dùng dịch vụ của hệ điều hành.", "Cho một chương trình chạy từng lệnh.", "Lưu trữ dữ liệu lên bộ nhớ.", "Ngoại vi đòi hỏi nhập hoặc xuất số liệu."], "ans": 2, "exp": "Ngắt dùng để gọi dịch vụ HĐH, chạy từng lệnh (cờ Trap TF) hoặc phục vụ I/O ngoại vi; không dùng để lưu trữ dữ liệu thông thường lên bộ nhớ."}, {"id": 97, "ch": "C56", "q": "Các ngôn ngữ C, Python, Java ... được gọi là.", "opts": ["Ngôn ngữ hệ thống.", "Ngôn ngữ cấp cao.", "Ngôn ngữ máy.", "Ngôn ngữ lập trình toán học."], "ans": 1, "exp": "C, Python, Java thuộc nhóm ngôn ngữ lập trình cấp cao (High-level languages)."}, {"id": 98, "ch": "C2", "q": "CPU Pentium IV 2.4GHz có số chân.", "opts": ["775 chân.", "370 chân.", "478 chân.", "1156 chân."], "ans": 2, "exp": "CPU Pentium IV bản 2.4GHz (Northwood) dùng chuẩn Socket 478 chân."}, {"id": 99, "ch": "C2", "q": "Số Transitor tích hợp trong CPU Pentium IV là?", "opts": ["7.500.000", "2.100.000", "42.000.000", "24.000.000"], "ans": 2, "exp": "CPU Intel Pentium IV thế hệ đầu tích hợp 42.000.000 (42 triệu) transistor."}, {"id": 100, "ch": "C3", "q": "Trong các loại RAM sau, loại nào có 240 chân?", "opts": ["DDRAM 2", "DDRAM 1", "SIMM", "SDRAM"], "ans": 0, "exp": "Bài giảng Mục 3.1.1.1 (trang 36): DDR2 SDRAM (DDRAM 2) có 240 chân."}, {"id": 101, "ch": "C1", "q": "Khi nói đến MB thiết bị nào không được nói đến.", "opts": ["CPU", "HDD", "RAM", "Máy in"], "ans": 3, "exp": "CPU (bộ nhớ đệm Cache tính bằng MB), HDD và RAM đều gắn với đơn vị dung lượng MB/GB, còn Máy in tính theo trang/phút (ppm) và DPI."}, {"id": 102, "ch": "C3", "q": "Cách nào không phải là cách chọn khối bộ nhớ đưa vào cache?", "opts": ["Kiểu phối hợp theo tập hợp.", "Kiểu hoàn toàn phối hợp.", "Kiểu tương ứng gián tiếp.", "Kiểu tương ứng trực tiếp."], "ans": 2, "exp": "Bài giảng Mục 3.3.3.1 (trang 43–44): Có 3 kiểu ánh xạ khối vào cache là Tương ứng trực tiếp, Hoàn toàn phối hợp và Phối hợp theo tập hợp — không có 'tương ứng gián tiếp'."}, {"id": 103, "ch": "C56", "q": "Hàm 0Ah của ngắt 21 dùng để?", "opts": ["Đợi đọc 1 chuỗi ký tự từ bàn phím, kết thúc bằng Enter..", "Đọc dữ liệu nối cổng COM1", "Xuất ra cổng COM1", "Đợi đọc 1 lệnh từ bàn phím"], "ans": 0, "exp": "Bài giảng Mục 6.3 (trang 105): Hàm 0Ah của INT 21h dùng để đợi đọc 1 chuỗi ký tự từ bàn phím, kết thúc bằng Enter."}, {"id": 104, "ch": "C4", "q": "Bus giao tiếp nào chỉ dùng cho card màn hình.", "opts": ["PCI Express.", "IDE.", "PCI.", "ISA."], "ans": 0, "exp": "Trong 4 phương án gốc in trên đề (PCI Express, IDE, PCI, ISA) không có AGP nên chọn A. PCI Express (chuẩn đồ họa tốc độ cao thay thế AGP)."}, {"id": 105, "ch": "C3", "q": "Tốc độ truy xuất của loại RAM nào nằm trong khoảng 66..133MHz", "opts": ["RDRAM", "DDRAM", "EDU RAM", "SDRAM."], "ans": 3, "exp": "Bài giảng Mục 3.1.1.1 (trang 34): Tốc độ SDRAM đạt từ 66–133MHz."}, {"id": 106, "ch": "C2", "q": "Kiểu toán hạng nào được dùng trong hệ thống.", "opts": ["Kiểu mảng.", "Kiểu mẫu tin.", "Kiểu số.", "Kiểu con trỏ"], "ans": 2, "exp": "Trong 4 kiểu toán hạng phần cứng (Địa chỉ, Dạng số, Dạng chuỗi, Logic), Kiểu số là toán hạng cơ bản được dùng trong hệ thống."}, {"id": 107, "ch": "C3", "q": "Bộ nhớ trong máy tính bao gồm:", "opts": ["RAM, ROM, HDD, CD, USB.", "RAM, ROM, HDD.", "RAM, ROM", "RAM, đĩa cứng."], "ans": 2, "exp": "Bài giảng Mục 1.5 (trang 14) & Mục 3.1.1 (trang 33): Bộ nhớ trong bao gồm RAM và ROM."}, {"id": 108, "ch": "C56", "q": "Hợp ngữ cho phép tạo tập tin thi hành dạng", "opts": [".COM, .BAT", ".COM, .EXE", ".EXE, .BAT", ".EXE, .html"], "ans": 1, "exp": "Bài giảng Mục 5.4.1 (trang 89): Hợp ngữ MASM cho phép tạo 2 loại tập tin thi hành là .COM và .EXE."}, {"id": 109, "ch": "C2", "q": "Kỹ thuật siêu vô hướng là làm cho máy tính.", "opts": ["Có thể có nhiều giai đoạn thực hiện trong máy tính.", "Chỉ thực hiện 1 công việc trong một thời gian.", "Có thể thực hiện nhiều công việc trong một thời gian.", "Có thể thực hiện đồng thời nhiều lệnh trong một chu kỳ xung nhịp."], "ans": 3, "exp": "Bài giảng Mục 2.6.3 (trang 28): Máy tính siêu vô hướng (Superscalar) thực hiện đồng thời nhiều lệnh trong một chu kỳ xung nhịp."}, {"id": 110, "ch": "C4", "q": "RAID là kỹ thuật.", "opts": ["Hệ thống tìm kiếm nhanh.", "Hệ thống quản lý bộ nhớ.", "Hệ thống đĩa dự phòng.", "Hệ thống truy xuất nhanh trong CPU."], "ans": 2, "exp": "Bài giảng Mục 4.6 (trang 71): RAID (Redundant Array of Independent Disks) là Hệ thống đĩa dự phòng."}, {"id": 111, "ch": "C4", "q": "Đĩa cứng với số vòng quay 7200rps thường dùng cho loại máy tính nào?", "opts": ["Máy để bàn.", "Máy chủ.", "Tất cả đúng.", "Máy xách tay."], "ans": 0, "exp": "Ổ cứng tốc độ 7200 vòng/phút là chuẩn phổ biến cho máy để bàn (Desktop)."}, {"id": 112, "ch": "C1", "q": "Số 35 trong hệ 10 khi đổi sang hệ 2 sẽ cho kết quả nào đúng?", "opts": ["100011", "011101", "110010", "101011"], "ans": 0, "exp": "35 = 32 + 2 + 1 = 2⁵ + 2¹ + 2⁰ = 100011₂."}, {"id": 113, "ch": "C3", "q": "Các nguyên tắc truy cập bộ nhớ cache là:", "opts": ["về không gian, về vị trí.", "về không gian, về giá trị.", "về thời gian, về không gian.", "về thời gian, về giá trị."], "ans": 2, "exp": "Bài giảng Mục 3.3.1 (trang 43): Nạp dữ liệu vào cache dựa trên nguyên tắc về thời gian và nguyên tắc về không gian."}, {"id": 114, "ch": "C2", "q": "CPU dòng i3 của Intel thường có số chân là", "opts": ["370, 478", "478, 775", "1156, 1366", "775, 1156"], "ans": 2, "exp": "Dòng CPU Intel Core i thế hệ đầu sử dụng chuẩn Socket LGA 1156 và LGA 1366."}, {"id": 115, "ch": "C3", "q": "Sự trừng phạt cache ảnh hưởng đến.", "opts": ["Dung lượng cache bị mất.", "Giao tiếp cache và bộ nhớ ngoài.", "Giao tiếp Ram - cache lỗi.", "Thời gian truy cập."], "ans": 3, "exp": "Bài giảng Mục 3.3.4 (trang 48): Trừng phạt cache làm tăng thời gian thâm nhập trung bình (thời gian truy cập)."}, {"id": 116, "ch": "C3", "q": "Thành công cache là.", "opts": ["Bộ xử lý không tìm gặp phần tử cần đọc.", "Dữ liệu có trong RAM.", "Dữ liệu trong bộ nhớ.", "Bộ xử lý tìm gặp phần tử cần đọc."], "ans": 3, "exp": "Bài giảng Mục 3.3.2 (trang 43): Thành công cache (Cache Hit) là khi bộ xử lý tìm gặp phần tử cần đọc trong cache."}, {"id": 117, "ch": "C2", "q": "Kiến trúc CPU với tập lệnh đơn giản là.", "opts": ["Cache", "Thanh ghi", "RISC", "CISC"], "ans": 2, "exp": "RISC (Reduced Instruction Set Computer) là kiến trúc CPU với tập lệnh đơn giản (rút gọn)."}, {"id": 118, "ch": "C3", "q": "Thường bộ nhớ cache L1 nằm đâu trong máy tính.", "opts": ["Tất cả đúng.", "Đĩa cứng.", "Mainboard.", "CPU."], "ans": 3, "exp": "Bài giảng Mục 3.3.5 (trang 49): Cache mức một (Cache L1) là cache trong, nằm bên trong CPU."}, {"id": 119, "ch": "C2", "q": "Máy tính có lệnh dài là.", "opts": ["Thực hiện 2 hoặc 3 lệnh trong mỗi chu kỳ xung nhịp.", "Thực hiện 1 lệnh trong mỗi chu kỳ xung nhịp.", "Thực hiện nhiều công việc của một lệnh trong mỗi chu kỳ xung nhịp.", "Các giai đoạn khác nhau của nhiều lệnh thực thi cùng lúc."], "ans": 2, "exp": "Kiến trúc từ lệnh rất dài (VLIW) gộp nhiều thao tác vào 1 lệnh dài để thực hiện nhiều công việc của một lệnh trong mỗi chu kỳ xung nhịp."}, {"id": 120, "ch": "C56", "q": "Mỗi lệnh dạng ngôn ngữ cấp cao thường gồm bao nhiêu lệnh dạng mã máy.", "opts": ["1 lệnh mã máy → nhiều lệnh cấp cao.", "1 lệnh ngôn ngữ cấp cao → nhiều lệnh mã máy.", "1 lệnh ngôn ngữ cấp cao → 1 lệnh mã máy.", "Tất cả các ý trên."], "ans": 1, "exp": "Một lệnh ngôn ngữ cấp cao (C, Python, Java) khi biên dịch sẽ tạo ra nhiều lệnh dạng mã máy."}, {"id": 121, "ch": "C56", "q": "Chương trình *.EXE không cần bắt đầu bằng lệnh ORG?", "opts": ["255h", "100h", "16h", "32h"], "ans": 1, "exp": "Bài giảng Mục 5.4.1 (trang 90): Tập tin dạng EXE không dùng lệnh ORG 100h ở đầu chương trình."}, {"id": 122, "ch": "C4", "q": "Nhược điểm của đĩa CDROM so với băng từ.", "opts": ["Truy xuất chậm.", "Đọc được 2 mặt.", "Khó bảo quản.", "Lưu trữ nhiều."], "ans": 0, "exp": "Theo barem bộ đề gốc của khoa, chọn A (Truy xuất chậm - so với tốc độ truyền dòng liên tục của băng từ chuyên dụng)."}, {"id": 123, "ch": "C56", "q": "Kiểu định vị nào không có trong bộ xử lý RISC.", "opts": ["Định vị trực tiếp.", "Định vị thanh ghi.", "Định vị đếm.", "Định vị tức thì."], "ans": 2, "exp": "Bài giảng Mục 5.6 (trang 100): Không tồn tại kiểu định vị nào tên là 'Định vị đếm'."}, {"id": 124, "ch": "C56", "q": "Assembler là ngôn ngữ lập trình.", "opts": ["Cấp thấp.", "Mã máy.", "Cấp cao.", "Hợp ngữ."], "ans": 3, "exp": "Bài giảng Mục 5.1 (trang 78–79): Assembler / Assembly là hợp ngữ (sử dụng từ gợi nhớ mã lệnh)."}, {"id": 125, "ch": "C3", "q": "Hiện nay có các loại bộ nhớ nào?", "opts": ["RAM, ROM, HDD, CD, USB.", "RAM, ROM.", "Bộ nhớ RAM, ROM, đĩa cứng, CD.", "Bộ nhớ trong - bộ nhớ ngoài."], "ans": 3, "exp": "Bài giảng Mục 1.5 (trang 13) & Mục 3.1 (trang 33): Phân loại tổng quát gồm Bộ nhớ trong và Bộ nhớ ngoài."}, {"id": 126, "ch": "C4", "q": "Chuẩn RAID nào không nằm trong cơ chế an toàn dữ liệu.", "opts": ["RAID 0.", "RAID 1.", "RAID 2.", "RAID 3."], "ans": 0, "exp": "Bài giảng Mục 4.6.1 (trang 72): RAID 0 không có cơ chế an toàn dữ liệu, nếu hỏng 1 đĩa sẽ mất toàn bộ dữ liệu."}, {"id": 127, "ch": "C4", "q": "Cách thâm nhập dữ liệu trên đĩa CD/DVD.", "opts": ["Ngẫu nhiên.", "Thập phân.", "Nhị phân.", "Tuần tự."], "ans": 0, "exp": "Đầu đọc laser định vị trực tiếp đến từng vùng dữ liệu trên đĩa CD/DVD nên cách thâm nhập là ngẫu nhiên."}, {"id": 128, "ch": "C3", "q": "Thứ tự nào là đúng của các loại bộ nhớ được sắp xếp giảm dần về tốc độ truy xuất.", "opts": ["Thanh ghi, bộ nhớ trong, Cache, bộ nhớ ngoài.", "Cache, bộ nhớ trong, bộ nhớ ngoài, thanh ghi", "Bộ nhớ trong, Cache, bộ nhớ ngoài, thanh ghi", "Thanh ghi, Cache, bộ nhớ trong, bộ nhớ ngoài."], "ans": 3, "exp": "Bài giảng Hình 3.10 (trang 42): Tốc độ truy xuất giảm dần từ đỉnh xuống đáy tháp: Thanh ghi → Cache → Bộ nhớ trong → Bộ nhớ ngoài."}, {"id": 129, "ch": "C4", "q": "Ưu điểm của đĩa CDROM so với băng từ.", "opts": ["Lưu trữ nhiều.", "Dễ bảo quản.", "Đọc được 2 mặt.", "Ghi xóa được."], "ans": 1, "exp": "Đĩa CD-ROM không bị nhiễu từ hay rối dây băng nên dễ bảo quản hơn băng từ."}, {"id": 130, "ch": "C4", "q": "Loại ổ đĩa nào đọc/ ghi được đĩa CD.", "opts": ["CD WR", "DVD Combo", "DVD WR", "Tất cả các ý còn lại"], "ans": 3, "exp": "Cả 3 loại ổ đĩa CD WR (CD-RW), DVD Combo và DVD WR (DVD-RW) đều có khả năng đọc và ghi đĩa CD."}, {"id": 131, "ch": "C1", "q": "Đặc trưng của máy tính điện tử thế hệ 3 là:", "opts": ["IC.", "Mạch tích hợp.", "Transitor.", "Đèn điện tử."], "ans": 0, "exp": "Bài giảng Mục 1.1.3 & Bảng 1.1 (trang 7–8): Thế hệ 3 (1965–1971) đặc trưng bởi Mạch IC (mạch tích hợp). Đáp án A và B cùng một nghĩa (Bảng 1.1 ghi 'Mạch IC')."}, {"id": 132, "ch": "C2", "q": "Loại máy tính nào không là máy tính song song?", "opts": ["SIMM.", "MIMD.", "SIMD.", "SISD."], "ans": 3, "exp": "Bài giảng Mục 2.7 (trang 29): Theo phân loại Flynn (SISD, SIMD, MISD, MIMD), SISD là máy tính tuần tự 1 bộ xử lý nên không phải máy tính song song. (Lưu ý: phương án A. SIMM là tên thanh RAM ở Câu 100, nếu thầy chốt theo đáp án lạ không nằm trong 4 loại thì chọn A)."}, {"id": 133, "ch": "C3", "q": "Cache trong máy tính là?", "opts": ["Cách gọi khác của đĩa cứng.", "Thiết bị ngoại vi.", "Một loại bộ nhớ.", "Chuẩn giao tiếp."], "ans": 2, "exp": "Bài giảng Mục 3.3.2 (trang 43): Cache là một loại bộ nhớ đệm tốc độ cao nằm giữa CPU và bộ nhớ trong."}, {"id": 134, "ch": "C4", "q": "Trong các loại đĩa sau, đĩa nào ghi được trên cả 2 mặt.", "opts": ["CD", "DVD_R", "DVD", "CD_R"], "ans": 2, "exp": "Bài giảng Mục 4.2 (trang 65): Đĩa DVD có thể chứa dữ liệu trên cả hai mặt đĩa (tối đa 17GB), còn DVD-R chỉ ghi được 1 mặt."}, {"id": 135, "ch": "C1", "q": "Đặc trưng của máy tính điện tử thế hệ 1 là:", "opts": ["IC.", "Mạch tích hợp.", "Đèn điện tử.", "Transitor."], "ans": 2, "exp": "Bài giảng Mục 1.1.1 (trang 6): Máy tính thế hệ 1 (1946–1957, như ENIAC) đặc trưng bởi đèn điện tử."}, {"id": 136, "ch": "C56", "q": "Hàm 02h của ngắt 21 dùng để?", "opts": ["Hiển thị 1 ký tự tại vị trí con trỏ.", "Đọc dữ liệu nối cổng COM1", "Xuất ra cổng COM1", "Đợi đọc 1 lệnh từ bàn phím"], "ans": 0, "exp": "Bài giảng Mục 6.3 (trang 104): Hàm 02h của INT 21h hiển thị 1 ký tự tại vị trí con trỏ trên màn hình."}, {"id": 137, "ch": "C3", "q": "Hiệu quả của cache được tính bởi các đơn vị.", "opts": ["Thời gian thâm nhập, tỷ lệ thất bại, thời gian trừng phạt thất bại.", "Thời gian thâm nhập thành công, tỷ lệ thất bại, thời gian thất bại.", "Thời gian thâm nhập thành công, tỷ lệ thất bại, thời gian trừng phạt thất bại.", "Thời gian thâm nhập, thời gian trừng phạt thất bại."], "ans": 2, "exp": "Bài giảng Mục 3.3.4 (trang 48): TGTNTB = Thời gian thâm nhập thành công + (tỷ lệ thất bại × thời gian trừng phạt thất bại)."}, {"id": 138, "ch": "C56", "q": "Hàm 3Dh của ngắt 21 dùng để?", "opts": ["Đọc nội dung tập tin vào bộ nhớ.", "Mở tập tin cũ", "Tạo tập tin mới..", "Đóng tập tin."], "ans": 1, "exp": "Bài giảng Mục 6.3 (trang 106): Hàm 3Dh của INT 21h dùng để mở tập tin cũ đã có trên đĩa."}];
+    const QUESTIONS = [{"id": 1, "ch": "C2", "q": "Các kiểu toán hạng thường dùng trong máy tính là?", "opts": ["Số, Chuỗi, Ngày, Logic", "Địa chỉ, Dạng số, Dạng chuỗi, Logic", "Thanh ghi, Địa chỉ, Logic", "Địa chỉ, Số liệu ngày, Số liệu số."], "ans": 1, "exp": "Lệnh máy tính thao tác trên 4 kiểu toán hạng chuẩn: Địa chỉ, Dạng số, Dạng chuỗi và Dữ liệu Logic (đối chiếu Câu 106). Ở cấp độ phần cứng không có kiểu 'Ngày'.", "page": "Ngoài giáo trình PDF 2022 (Ngân hàng đề gốc)", "isNew": false, "quote": "Ngoài PDF 2022 (Ngân hàng đề gốc). Tham khảo Mục 2.1.1 (Trang 17): \"Các số toán học và logic sẽ được tính toán và đưa ra kết quả\" & Mục 5.3.4 (Trang 86): \"Hợp ngữ phân biệt 3 loại toán hạng: tức thì, thanh ghi và ô nhớ.\""}, {"id": 2, "ch": "C2", "q": "CPU Pentium IV 3.2GHz có số chân.", "opts": ["478 chân.", "775 chân.", "1156 chân.", "370 chân."], "ans": 1, "exp": "CPU Pentium IV bản 3.2GHz đời sau (Prescott) dùng Socket LGA 775 chân (khác bản 2.4GHz đời đầu ở Câu 98 dùng 478 chân).", "page": "Ngoài giáo trình PDF 2022 (Ngân hàng đề gốc)", "isNew": false, "quote": "Ngoài PDF 2022 (Ngân hàng đề gốc). Mục 2.1 (Trang 17) chỉ liệt kê tên: \"...Pentium II, Pentium III, Pentium IV, Core 2 Duo, Core i3...\""}, {"id": 3, "ch": "C2", "q": "CPU 2 nhân ra đời năm nào?", "opts": ["2004", "2002", "2005", "2003"], "ans": 2, "exp": "Các dòng vi xử lý 2 nhân (Dual-core) thương mại ra đời vào năm 2005.", "page": "Ngoài giáo trình PDF 2022 (Ngân hàng đề gốc)", "isNew": false, "quote": "Ngoài PDF 2022 (Ngân hàng đề gốc). Mục 2.8 (Trang 30–32) chỉ trình bày các dòng Core i thế hệ 1, 6, 7."}, {"id": 4, "ch": "C1", "q": "Số 30 trong hệ 10 khi đổi sang hệ 16 sẽ cho kết quả nào đúng?", "opts": ["1E", "1D", "4C", "2F"], "ans": 0, "exp": "30 : 16 = 1 dư 14 (14 trong hệ 16 là E) → kết quả đúng là 1E (đề PDF gốc in nhầm ký tự E thành C).", "page": "Trang 12 (Mục 1.4.2 – Đổi các hệ số; đề gốc in nhầm 1E thành 1C)", "isNew": false, "quote": "Mục 1.4.2 (Trang 12): \"Chúng ta sẽ chuyển đổi phần nguyên dùng phương thức số dư...\" (30 : 16 = 1 dư 14 → E, kết quả đúng là 1E; đề gốc gõ nhầm E thành C)."}, {"id": 5, "ch": "C3", "q": "Các khái niệm liên quan đến hệ thống bộ nhớ ảo gồm.", "opts": ["KB và B", "Hz.", "Bus.", "Trang và đoạn."], "ans": 3, "exp": "Bài giảng Mục 3.5.1 (trang 54): Hệ thống bộ nhớ ảo được chia theo 2 loại là phân trang (Trang) và phân đoạn (Đoạn).", "page": "Trang 54 (Mục 3.5.1 – Hoạt động của bộ nhớ ảo)", "isNew": false, "quote": "Mục 3.5.1 (Trang 54): \"Các hệ thống bộ nhớ ảo có thể được chia thành 2 loại: loại với khối có dung lượng cố định gọi là trang, và loại với khối có chiều dài thay đổi gọi là đoạn.\""}, {"id": 6, "ch": "C4", "q": "Tốc độ truyền tối đa của đĩa cứng chuẩn IDE là", "opts": ["3GB/s", "900Mb/s", "3Gb/s", "900MB/s"], "ans": 1, "exp": "Bài giảng Bảng 4.1 (trang 59): Tốc độ dữ liệu tối đa (Internal) của đĩa cứng đạt 900 Mb/s (Megabit/giây, chữ b thường).", "page": "Trang 59 (Bảng 4.1 – Thông số kỹ thuật đĩa cứng: 900 Mb/s)", "isNew": false, "quote": "Bảng 4.1 – Thông số kỹ thuật đĩa cứng (Trang 59): \"Tốc độ dữ liệu tối đa (Internal): có thể đạt 900 Mb/s\"."}, {"id": 7, "ch": "C4", "q": "Trong các thiết bị ngoại vi sau, thiết bị nào truy xuất cao nhất.", "opts": ["Card âm thanh.", "Chuột.", "Card màn hình.", "Bàn phím."], "ans": 2, "exp": "Bài giảng Hình 4.13 (trang 70): Card màn hình (Graphics display) có tốc độ truyền dữ liệu cao nhất trong nhóm thiết bị trên.", "page": "Trang 70 (Hình 4.13 – Tốc độ dữ liệu của các ngoại vi)", "isNew": false, "quote": "Hình 4.13 – Bảng biểu diễn tốc độ dữ liệu của các ngoại vi (Trang 70): \"Graphics display\" (Card màn hình) đứng nhóm cao nhất (~10⁸–10⁹ bps), vượt xa Mouse và Keyboard (~10² bps)."}, {"id": 8, "ch": "C4", "q": "Trong các loại BUS giao tiếp sau, BUS nào có tốc độ truy xuất cao nhất.", "opts": ["PCI.", "ISA.", "AGP.", "PCI Express."], "ans": 3, "exp": "Thứ tự tốc độ bus tăng dần: ISA < PCI < AGP < PCI Express (PCIe).", "page": "Trang 40 & 62 (Mục 3.1.2.4, 4.1.2 – Giao tiếp PCIe tốc độ siêu cao)", "isNew": false, "quote": "Mục 3.1.2.4 (Trang 40): \"Loại này cắm qua khe M.2 và tận dụng băng thông của cổng PCI Express (PCIe) giúp đạt tốc độ siêu cao.\""}, {"id": 9, "ch": "C2", "q": "CPU Pentium III ra đời năm nào?", "opts": ["1997", "1993", "1998", "1999"], "ans": 3, "exp": "Intel ra mắt dòng CPU Pentium III vào năm 1999 (Mẹo nhớ: Pentium 3 đi với đuôi 99).", "page": "Ngoài giáo trình PDF 2022 (Ngân hàng đề gốc)", "isNew": false, "quote": "Ngoài PDF 2022 (Ngân hàng đề gốc). Mục 2.1 (Trang 17) chỉ nêu tên: \"...Pentium MMX, Pentium II, Pentium III, Pentium IV...\""}, {"id": 10, "ch": "C4", "q": "High speed bus là bus giao tiếp với.", "opts": ["SCSI, IDE, Lan, Sound", "SCSI, Video, Keyboard, Mouse.", "SCSI, Graphic, Video, Lan.", "SCSI, LAN, Sound, Printer."], "ans": 2, "exp": "Bài giảng Mục 4.5.1 & Hình 4.12 (trang 69–70): High-Speed Bus hỗ trợ kết nối các thiết bị tốc độ cao gồm SCSI, Graphic, Video, LAN.", "page": "Trang 69–70 (Mục 4.5.1 & Hình 4.12 – Hệ thống bus phân cấp)", "isNew": false, "quote": "Mục 4.5.1 (Trang 69): \"Trong đó, bus tốc độ cao (high-speed bus) hỗ trợ kết nối các thiết bị tốc độ cao như SCSI, LAN, Graphic, Video,…\" (Hình 4.12 Trang 70)."}, {"id": 11, "ch": "C56", "q": "Chương trình *.COM phải có địa chỉ độ dời bắt đầu là?", "opts": ["255h", "32h", "16h", "100h"], "ans": 3, "exp": "Bài giảng Mục 5.4.1 (trang 89): Vùng 0h–0FFh chứa PSP cho DOS nên địa chỉ bắt đầu của tập tin .COM phải có độ dời là 100h (ORG 100h).", "page": "Trang 89 (Mục 5.4.1 – Tập tin đuôi COM: địa chỉ độ dời 100h)", "isNew": false, "quote": "Mục 5.4.1 (Trang 89): \"Vùng này gọi là vùng PSP (program segment prefix) và tất cả các thanh ghi đoạn đều phải chỉ tới vùng PSP này. Vì thế địa chỉ bắt đầu của tập tin COM phải có địa chỉ độ dời là 100h.\""}, {"id": 12, "ch": "C4", "q": "Bus giao tiếp nào được gọi là đa năng?", "opts": ["USB.", "PCI.", "AGP.", "ISA."], "ans": 0, "exp": "USB (Universal Serial Bus) là chuẩn bus nối tiếp đa năng kết nối hầu hết các thiết bị ngoại vi.", "page": "Ngoài giáo trình PDF 2022 (Ngân hàng đề gốc)", "isNew": false, "quote": "Ngoài PDF 2022 (Ngân hàng đề gốc). Tham khảo Mục 4.5.2 (Trang 71): \"Các chuẩn làm cho việc nối kết các ngoại vi vào máy tính được dễ dàng...\""}, {"id": 13, "ch": "C4", "q": "Trong các ổ đĩa quang sau, ổ nào có nhiều chức năng nhất.", "opts": ["DVDWR", "CDRW", "CDROM", "DVD combo"], "ans": 0, "exp": "Ổ DVDWR (DVD-RW) đọc và ghi/xóa được cả đĩa DVD lẫn đĩa CD nên có nhiều chức năng nhất.", "page": "Trang 65 (Mục 4.2 – Các loại đĩa quang: DVD-RW đọc/ghi/xóa)", "isNew": false, "quote": "Mục 4.2 (Trang 65): \"DVD-RW (DVD-Rewritable): Giống như đĩa DVD-ROM, người dùng có thể ghi, xoá và ghi lại dữ liệu lên đĩa nhiều lần.\""}, {"id": 14, "ch": "C4", "q": "Bus hệ thống bao gồm các bus mà mainboard giao tiếp với.", "opts": ["CPU, RAM, LAN, Máy in.", "RAM, Cache, CPU, VGA.", "CPU, RAM, Cache.", "CPU, RAM, VGA, SOUND."], "ans": 2, "exp": "Bài giảng Mục 1.5 (trang 13–15) & Hình 4.12 (trang 70): Bus hệ thống kết nối trực tiếp CPU, RAM và Cache.", "page": "Trang 13, 15 & 70 (Mục 1.5 & Hình 4.12 – Bus hệ thống: CPU, RAM, Cache)", "isNew": false, "quote": "Mục 1.5 (Trang 13): \"Thông thường người ta phân biệt một bus hệ thống dùng trao đổi thông tin giữa CPU và bộ nhớ trong (thông qua cache)\" (Hình 1.6 Trang 15)."}, {"id": 15, "ch": "C1", "q": "Số 79 trong hệ 10 khi đổi sang hệ 2 sẽ cho kết quả nào đúng?", "opts": ["1001111", "1001010", "1011011", "1010010"], "ans": 0, "exp": "79 = 64 + 8 + 4 + 2 + 1 = 2⁶ + 2³ + 2² + 2¹ + 2⁰ = 1001111₂ (còn phương án C là 1011011₂ = 91).", "page": "Trang 12 (Mục 1.4.2 – Đổi thập phân sang nhị phân)", "isNew": false, "quote": "Mục 1.4.2 (Trang 12): \"Đổi phần nguyên của số thập phân sang nhị phân... Chúng ta sẽ chuyển đổi phần nguyên dùng phương thức số dư\" (79₁₀ = 1001111₂)."}, {"id": 16, "ch": "C2", "q": "Kiến trúc CPU với tập lệnh phức tạp là.", "opts": ["Thanh ghi", "CISC", "Cache", "RISC"], "ans": 1, "exp": "Bài giảng Mục 2.4.2 (trang 24): CISC (Complex Instruction Set Computer) là kiến trúc CPU với tập lệnh phức tạp.", "page": "Trang 24 (Mục 2.4.2 – Bộ xử lý CISC có tập lệnh phức tạp)", "isNew": false, "quote": "Mục 2.4.2 (Trang 24): \"Bộ điều khiển bằng vi chương trình được dùng rộng rãi trong các bộ xử lý CISC. Bộ xử lý này có tập lệnh phức tạp với các lệnh có chiều dài khác nhau và có dạng thức phức tạp.\""}, {"id": 17, "ch": "C3", "q": "Tốc độ truy xuất của loại RAM nào nằm trong khoảng 200..400MHz", "opts": ["SDRAM.", "RDRAM", "EDU RAM", "DDRAM"], "ans": 3, "exp": "Bài giảng Mục 3.1.1.1 (trang 34): Tốc độ DDR SDRAM (DDRAM) đạt từ 200–400MHz.", "page": "Trang 34 (Mục 3.1.1.1 – Tốc độ DDR SDRAM đạt 200–400MHz)", "isNew": false, "quote": "Mục 3.1.1.1 (Trang 34): \"Tốc độ DDR SDRAM đạt từ 200-400MHz\"."}, {"id": 18, "ch": "C2", "q": "Tiến trình thi hành lệnh dạng mã máy gồm.", "opts": ["Đọc lệnh, giải mã, thi hành, lưu trữ.", "Đọc lệnh, thi hành, giải mã, thâm nhập bộ nhớ hoặc nhảy, lưu kết quả.", "Tất cả các ý trên.", "Đọc lệnh, giải mã, thi hành, thâm nhập bộ nhớ trong hoặc nhảy và lưu trữ kết quả."], "ans": 3, "exp": "Bài giảng Mục 2.5 (trang 25): 5 giai đoạn gồm Đọc lệnh (IF), Giải mã lệnh (ID), Thi hành lệnh (EX), Thâm nhập bộ nhớ trong hoặc nhảy (MEM) và Lưu trữ kết quả (RS).", "page": "Trang 25 (Mục 2.5 – 5 giai đoạn thi hành lệnh mã máy)", "isNew": false, "quote": "Mục 2.5 (Trang 25): \"Việc thi hành một lệnh mã máy có thể chia thành 5 giai đoạn: - Đọc lệnh (IF) - Giải mã lệnh (ID) - Thi hành lệnh (EX) - Thâm nhập bộ nhớ trong hoặc nhảy (MEM) - Lưu trữ kết quả (RS).\""}, {"id": 19, "ch": "C4", "q": "Bus giao tiếp nào dùng cho các thiết bị LAN, Sound.", "opts": ["USB.", "Tất cả đúng.", "PCI.", "ISA."], "ans": 2, "exp": "Khe cắm PCI trên bo mạch chủ dùng để gắn các card mở rộng như card mạng LAN và card âm thanh Sound.", "page": "Ngoài giáo trình PDF 2022 (Ngân hàng đề gốc)", "isNew": false, "quote": "Ngoài PDF 2022 (Ngân hàng đề gốc về chuẩn khe cắm mở rộng PCI cho card LAN, Sound)."}, {"id": 20, "ch": "C2", "q": "Phát biểu nào không là khó khăn của kỹ thuật ống dẫn.", "opts": ["Lệnh dùng kết quả của lệnh trước.", "Thiếu mạch chức năng.", "Lệnh nhảy.", "Lệnh tuần tự."], "ans": 3, "exp": "Các lệnh tuần tự độc lập giúp ống dẫn (Pipeline) hoạt động mượt mà, không gây xung đột.", "page": "Trang 26–27 (Mục 2.6.1–2.6.2 – Kỹ thuật ống dẫn & trì hoãn lệnh nhảy)", "isNew": false, "quote": "Mục 2.6.1 (Trang 26): \"Đây là một kỹ thuật làm cho các giai đoạn khác nhau của nhiều lệnh được thi hành cùng một lúc.\" & Mục 2.6.2 (Trang 27): \"...việc trì hoãn trong thi hành lệnh nhảy lớn.\""}, {"id": 21, "ch": "C4", "q": "Bus ngoại là bus giao tiếp với.", "opts": ["Modem, Fax, Seria.", "Sound, Vga, Lan.", "Sound, Lan, Fax", "Modem, Lan, Vga."], "ans": 0, "exp": "Bài giảng Mục 4.5.1 & Hình 4.12 (trang 69–70): Bus mở rộng / Bus ngoại (Expansion Bus) nối với các thiết bị tốc độ thấp như Modem, FAX, Serial.", "page": "Trang 69–70 (Mục 4.5.1 & Hình 4.12 – Expansion Bus: Modem, FAX, Serial)", "isNew": false, "quote": "Mục 4.5.1 (Trang 69): \"hệ thống bus mở rộng (expansion bus) được thiết kế để kết nối với các ngoại vi yêu cầu tốc độ thấp như: modem, cổng nối tiếp, cổng song song,...\" (Hình 4.12 Trang 70: FAX, Serial, Modem)."}, {"id": 22, "ch": "C2", "q": "Số Transitor tích hợp trong CPU Pentium III là?", "opts": ["42.000.000", "7.500.000", "2.100.000", "24.000.000"], "ans": 3, "exp": "Theo 4 mốc tăng dần của dòng Pentium (Pentium I: 2,1 triệu; Pentium II: 7,5 triệu; Pentium III: 24 triệu; Pentium IV: 42 triệu). Lưu ý: một số barem cũ có thể ghi 7.500.000, ưu tiên chốt theo đáp án thầy trên lớp.", "page": "Ngoài giáo trình PDF 2022 (Ngân hàng đề gốc)", "isNew": false, "quote": "Ngoài PDF 2022 (Ngân hàng đề gốc). Mục 2.1 (Trang 17) chỉ liệt kê tên Pentium III; đối chiếu cùng Câu 99 (Pentium IV = 42.000.000)."}, {"id": 23, "ch": "C1", "q": "Số 10101111 trong hệ 2 khi đổi sang hệ 16 sẽ cho kết quả nào đúng?", "opts": ["FF", "AF", "9F", "74"], "ans": 1, "exp": "Tách đôi mỗi nhóm 4 bit: 1010₂ = 10 (A) và 1111₂ = 15 (F) → AF₁₆.", "page": "Trang 12 (Mục 1.4.2 – Đổi các hệ số)", "isNew": false, "quote": "Mục 1.4.2 – Đổi các hệ số (Trang 12): Nhóm 4 bit nhị phân thành 1 ký số thập lục phân (1010₂ = A₁₆, 1111₂ = F₁₆ → AF₁₆)."}, {"id": 24, "ch": "C1", "q": "Đặc trưng của máy tính điện tử thế hệ 2 là:", "opts": ["IC.", "Transitor.", "Mạch tích hợp.", "Đèn điện tử."], "ans": 1, "exp": "Bài giảng Mục 1.1.2 (trang 7): Thế hệ 2 (1958–1964) đặc trưng bởi sự thay thế đèn điện tử bằng các Transistor lưỡng cực.", "page": "Trang 7–8 (Mục 1.1.2 & Bảng 1.1 – Thế hệ 2: Transistors)", "isNew": false, "quote": "Mục 1.1.2 (Trang 7): \"...thế hệ 2 của máy tính được đặc trưng bằng sự thay thế các đèn điện tử bằng các transistor lưỡng cực.\" (Bảng 1.1 Trang 8: Transistors)."}, {"id": 25, "ch": "C2", "q": "Khi nói đến GHz tức là nói đến", "opts": ["CPU", "HDD", "Máy in", "RAM"], "ans": 0, "exp": "Bài giảng Mục 2.8.1 (trang 30): Tốc độ xử lý (xung nhịp) của CPU được đo bằng đơn vị GHz hoặc MHz.", "page": "Trang 30 (Mục 2.8.1 – Tốc độ xử lý CPU đo bằng GHz/MHz)", "isNew": false, "quote": "Mục 2.8.1 (Trang 30): \"Tốc độ xử lý của CPU là tần số tính toán và làm việc của nó được đo bằng đơn vị GHz hoặc MHz.\""}, {"id": 26, "ch": "C4", "q": "Tốc độ truyền tối đa của đĩa cứng chuẩn SATA là", "opts": ["3Gb/s", "900MB/s", "900Mb/s", "3GB/s"], "ans": 0, "exp": "Bài giảng Mục 4.1.2 (trang 62): Chuẩn SATA II đạt tốc độ truyền tối đa 3Gb/s (3Gbps, chữ b thường).", "page": "Trang 62 (Mục 4.1.2 – Chuẩn SATA II băng thông 3Gbps)", "isNew": false, "quote": "Mục 4.1.2 (Trang 62): \"...kiểm tra xem máy tính của mình có hỗ trợ Sata 3 hay chỉ là Sata I (1,5Gbps) hoặc Sata II (3Gbps) hay không...\""}, {"id": 27, "ch": "C3", "q": "Trong các loại ROM sau, loại nào không thể xóa.", "opts": ["Tất cả sai", "PROM", "EEFROM", "EPROM"], "ans": 1, "exp": "Bài giảng Mục 3.1.1.2 & Bảng 3.1 (trang 37–38): PROM được chế tạo bằng các mối nối cầu chì, chỉ ghi 1 lần và không thể xóa.", "page": "Trang 37–38 (Mục 3.1.1.2 & Bảng 3.1 – PROM không thể xóa)", "isNew": false, "quote": "Mục 3.1.1.2 (Trang 37): \"Chương trình nằm trong PROM có thể được viết vào bởi người sử dụng bằng thiết bị đặc biệt và không thể xóa được.\" (Bảng 3.1 Trang 38)."}, {"id": 28, "ch": "C4", "q": "Đĩa DVD ra đời năm nào?", "opts": ["1995", "1997", "1998", "1988"], "ans": 0, "exp": "Chuẩn đĩa quang DVD ra đời vào năm 1995.", "page": "Ngoài giáo trình PDF 2022 (Ngân hàng đề gốc)", "isNew": false, "quote": "Ngoài PDF 2022 (Ngân hàng đề gốc). Mục 4.2 (Trang 65) chỉ giới thiệu: \"DVD (Digital Video Disk - Digital Versatile Disk): Ra đời phục vụ cho công nghiệp giải trí...\" mà không ghi năm 1995."}, {"id": 29, "ch": "C56", "q": "Hàm 06h của ngắt 21 dùng để?", "opts": ["Nhập/ xuất từ thiết bị chuẩn..", "Đọc dữ liệu nối cổng COM1", "Đợi đọc 1 lệnh từ bàn phím", "Xuất ra cổng COM1"], "ans": 0, "exp": "Bài giảng Mục 6.3 (trang 105): Hàm 06h của INT 21h dùng để Nhập/Xuất từ thiết bị chuẩn (không đợi).", "page": "Trang 105 (Mục 6.3 – Hàm 06h của INT 21h)", "isNew": false, "quote": "Mục 6.3 – INT 21h (Trang 105): \"Hàm 06h: Nhập / Xuất từ thiết bị chuẩn (không đợi)\"."}, {"id": 30, "ch": "C56", "q": "Hàm 3Ch của ngắt 21 dùng để?", "opts": ["Đóng tập tin.", "Tạo tập tin mới..", "Mở tập tin cũ", "Đọc nội dung tập tin vào bộ nhớ."], "ans": 1, "exp": "Bài giảng Mục 6.3 (trang 105): Hàm 3Ch (Create) của INT 21h dùng để tạo tập tin mới.", "page": "Trang 105 (Mục 6.3 – Hàm 3Ch của INT 21h)", "isNew": false, "quote": "Mục 6.3 – INT 21h (Trang 105): \"Hàm 3Ch: Tạo tập tin mới\"."}, {"id": 31, "ch": "C1", "q": "Ý kiến nào là thành quả của qui luật moore.", "opts": ["Phần mềm ngày càng phong phú.", "Tiết kiệm năng lượng.", "Số lượng máy tính bán được nhiều.", "Chi phí cho máy tính tăng."], "ans": 1, "exp": "Bài giảng Mục 1.3 (trang 11): Kết quả của quy luật Moore gồm giảm chi phí, giảm kích thước linh kiện, tăng độ tin cậy và tiết kiệm năng lượng.", "page": "Trang 11 (Mục 1.3 – Kết quả của quy luật Moore)", "isNew": false, "quote": "Mục 1.3 (Trang 11): \"Kết quả của quy luật Moore là: - Chi phí cho máy tính giảm. - Giảm kích thước các linh kiện... - Tiết kiệm năng lượng cung cấp, toả nhiệt thấp.\""}, {"id": 32, "ch": "C1", "q": "Số 101 trong hệ 10 khi đổi sang hệ 16 sẽ cho kết quả nào đúng?", "opts": ["59", "65", "101", "78"], "ans": 1, "exp": "101 : 16 = 6 dư 5 → 65₁₆.", "page": "Trang 12 (Mục 1.4.2 – Đổi các hệ số)", "isNew": false, "quote": "Mục 1.4.2 – Đổi các hệ số (Trang 12): Chia liên tiếp cho 16 lấy số dư (101 : 16 = 6 dư 5 → 65₁₆)."}, {"id": 33, "ch": "C4", "q": "Tốc độ đọc chuẩn của DVDROM là.", "opts": ["1,2MB/s.", "1,2Mb/s.", "1,3MB/s.", "1,3Mb/s."], "ans": 2, "exp": "Bài giảng Mục 4.2 (trang 65): Tốc độ đọc chuẩn (1X) của DVD là 1,3MB/s (chữ B hoa = Byte/giây).", "page": "Trang 65 (Mục 4.2 – Tốc độ đọc chuẩn 1X của DVD là 1.3MB/s)", "isNew": false, "quote": "Mục 4.2 (Trang 65): \"Tốc độ đọc chuẩn (1X) của DVD là 1.3MB/s (1X của DVD tương đương khoảng 9X của CDROM).\""}, {"id": 34, "ch": "C2", "q": "CPU 8086 ra đời năm nào?", "opts": ["1978", "1977", "1979", "1980"], "ans": 0, "exp": "Bài giảng Hình 1.4 (trang 11): CPU Intel 8086 ra đời vào năm 1978 (Mẹo nhớ: 86 lùi thành 78).", "page": "Trang 11 (Hình 1.4 – Biểu đồ CPU 8086 tại mốc năm 1978)", "isNew": false, "quote": "Hình 1.4 – Đánh giá thành quả về tần số xung nhịp (Trang 11): Biểu đồ đánh dấu mốc chip 8086 tại năm 1978."}, {"id": 35, "ch": "C56", "q": "Hàm 41h của ngắt 21 dùng để?", "opts": ["Tạo tập tin mới..", "Mở tập tin cũ", "Xóa tập tin.", "Đóng tập tin."], "ans": 2, "exp": "Bài giảng Mục 6.3 (trang 106): Hàm 41h của INT 21h dùng để xóa tập tin trên đĩa.", "page": "Trang 106 (Mục 6.3 – Hàm 41h của INT 21h)", "isNew": false, "quote": "Mục 6.3 – INT 21h (Trang 106): \"Hàm 41h: Xóa tập tin trên đĩa\"."}, {"id": 36, "ch": "C56", "q": "Tập tin *.COM chỉ dùng các thanh ghi nào?", "opts": ["CS, DS, ES, SS", "AL, BL, CL, DL", "AH, BH, CH, DH", "AX, BX, CX, DX"], "ans": 0, "exp": "Bài giảng Mục 5.4.1 (trang 89): Tập tin .COM chỉ dùng một đoạn duy nhất, cả 4 thanh ghi đoạn CS, DS, ES, SS đều có giá trị giống nhau.", "page": "Trang 89 (Mục 5.4.1 – Tập tin .COM dùng CS, DS, ES, SS giống nhau)", "isNew": false, "quote": "Mục 5.4.1 (Trang 89): \"* Đặc điểm tập tin có đuôi COM: - Chỉ dùng một đoạn duy nhất, các thanh ghi CS, DS, ES và SS đều có giá trị giống nhau.\""}, {"id": 37, "ch": "C2", "q": "Quá trình thực hiện trong CPU là.", "opts": ["Tìm nạp - giải mã - thực hiện.", "Giải mã - tìm nạp - thực hiện.", "Thực hiện - giải mã - tìm nạp.", "Tìm nạp - thực hiện - giải mã."], "ans": 0, "exp": "Chu trình thực hiện lệnh cơ bản trong CPU: Tìm nạp (Fetch) → Giải mã (Decode) → Thực hiện (Execute).", "page": "Trang 17 & 25 (Mục 2.1.1 & Mục 2.5 – Đọc/Tìm nạp, Giải mã, Thi hành)", "isNew": false, "quote": "Mục 2.1.1 (Trang 17) & Mục 2.5 (Trang 25): \"- Đọc lệnh (IF: Instruction Fetch) - Giải mã lệnh (ID: Instruction Decode) - Thi hành lệnh (EX: Execute)\"."}, {"id": 38, "ch": "C3", "q": "Sự thất bại cache là.", "opts": ["Quá trình tìm có dữ liệu, không thể truy xuất.", "Quá trình tìm kiếm không có trong cache", "Tất cả các ý trên sai.", "Lỗi do cache hỏng."], "ans": 1, "exp": "Bài giảng Mục 3.3.2 (trang 43): Thất bại cache (Cache Miss) là khi bộ xử lý không tìm gặp phần tử cần dùng trong cache.", "page": "Trang 43 (Mục 3.3.2 – Khái niệm Thất bại cache)", "isNew": false, "quote": "Mục 3.3.2 (Trang 43): \"- Thất bại cache: Khi bộ xử lý không tìm gặp phần tử mà mình cần trong cache.\""}, {"id": 39, "ch": "C2", "q": "Mỗi giai đoạn lệnh dạng mã máy thực hiện trong.", "opts": ["1 chu kỳ lệnh.", "Cả 2 đều đúng.", "Cả 2 ý đều sai.", "Nhiều chu kỳ lệnh."], "ans": 1, "exp": "Bài giảng Mục 2.5 (trang 25) ghi nguyên văn: 'Mỗi giai đoạn được thi hành trong một hoặc nhiều chu kỳ xung nhịp' → Chọn B (Cả 2 đều đúng).", "page": "Trang 25 (Mục 2.5 – Mỗi giai đoạn thi hành trong một hoặc nhiều chu kỳ)", "isNew": false, "quote": "Mục 2.5 (Trang 25): \"Mỗi giai đoạn được thi hành trong một hoặc nhiều chu kỳ xung nhịp.\""}, {"id": 40, "ch": "C2", "q": "Loại CPU với số chân nào của hãng Intel", "opts": ["1366.", "938.", "939.", "940."], "ans": 0, "exp": "Socket LGA 1366 là của hãng Intel; các chuẩn 938, 939, 940 đều là socket của AMD.", "page": "Ngoài giáo trình PDF 2022 (Ngân hàng đề gốc)", "isNew": false, "quote": "Ngoài PDF 2022 (Ngân hàng đề gốc về chuẩn chân cắm Socket LGA 1366 của Intel; các số 938, 939, 940 là của AMD)."}, {"id": 41, "ch": "C2", "q": "CPU 80486 ra đời năm nào?", "opts": ["1998", "1990", "1997", "1989"], "ans": 3, "exp": "Intel cho ra mắt bộ vi xử lý 80486 vào năm 1989.", "page": "Ngoài giáo trình PDF 2022 (Ngân hàng đề gốc)", "isNew": false, "quote": "Ngoài PDF 2022 (Ngân hàng đề gốc). Hình 1.3 (Trang 10) chỉ vẽ điểm mật độ tích hợp của vi xử lý 80486 mà không ghi năm 1989."}, {"id": 42, "ch": "C2", "q": "CPU Pentium IV ra đời năm nào?", "opts": ["2002", "1999", "1997", "2000"], "ans": 3, "exp": "Intel ra mắt CPU Pentium IV vào năm 2000.", "page": "Ngoài giáo trình PDF 2022 (Ngân hàng đề gốc)", "isNew": false, "quote": "Ngoài PDF 2022 (Ngân hàng đề gốc). Mục 2.1 (Trang 17) chỉ liệt kê tên Pentium IV."}, {"id": 43, "ch": "C2", "q": "Kỹ thuật ống dẫn là kỹ thuật.", "opts": ["Làm cho các giai đoạn khác nhau của nhiều lệnh thực thi cùng lúc.", "Nhiều lệnh thực thi cùng lúc.", "Nhiều công việc của một lệnh thực thi cùng lúc.", "Tất cả sai."], "ans": 0, "exp": "Bài giảng Mục 2.6.1 (trang 26): Kỹ thuật ống dẫn (Pipeline) làm cho các giai đoạn khác nhau của nhiều lệnh được thi hành cùng một lúc.", "page": "Trang 26 (Mục 2.6.1 – Định nghĩa Kỹ thuật ống dẫn)", "isNew": false, "quote": "Mục 2.6.1 (Trang 26): \"Đây là một kỹ thuật làm cho các giai đoạn khác nhau của nhiều lệnh được thi hành cùng một lúc.\""}, {"id": 44, "ch": "C4", "q": "Đĩa cứng hiện nay có các chuẩn giao tiếp phổ biến nào?", "opts": ["PCI, ATA, SATA, SCSI", "ATA, SATA, SCSI, PCI.", "ISA, SATA, SCSI", "ATA, SATA, SCSI"], "ans": 3, "exp": "Bài giảng Mục 4.1.1 (trang 59–60): Các chuẩn giao tiếp phổ biến của đĩa cứng là ATA, SATA và SCSI.", "page": "Trang 59–60 (Mục 4.1.1 – Chuẩn giao tiếp ATA, SATA, SCSI)", "isNew": false, "quote": "Mục 4.1.1 (Trang 59–60): \"Chuẩn giao tiếp: - ATA (AT Attachement)... - SATA (Serial ATA - 2003)... - SCSI (Small Computer System Interface)...\""}, {"id": 45, "ch": "C56", "q": "Chương trình *.EXE khi thi hành?", "opts": ["Tất cả sai.", "Do nằm trên nhiều đoạn nên lúc nhanh lúc chậm.", "Chậm hơn tập tin .COM", "Nhanh hơn tập tin .COM"], "ans": 2, "exp": "Bài giảng Mục 5.4.1 (trang 90): Tập tin dạng EXE có header và nằm ở nhiều đoạn nên thi hành chậm hơn tập tin dạng COM.", "page": "Trang 90 (Mục 5.4.1 – Tập tin EXE thi hành chậm hơn COM)", "isNew": false, "quote": "Mục 5.4.1 (Trang 90): \"* Tập tin có đuôi EXE có các đặc điểm: ... - Thi hành chậm hơn tập tin dạng COM.\""}, {"id": 46, "ch": "C1", "q": "Số 19 trong hệ 10 khi đổi sang hệ 8 sẽ cho kết quả nào đúng?", "opts": ["22", "21", "23", "19"], "ans": 2, "exp": "19 : 8 = 2 dư 3 → 23₈.", "page": "Trang 12 (Mục 1.4.2 – Đổi các hệ số)", "isNew": false, "quote": "Mục 1.4.2 – Đổi các hệ số (Trang 12): Chia liên tiếp cho 8 lấy số dư (19 : 8 = 2 dư 3 → 23₈)."}, {"id": 47, "ch": "C56", "q": "Khi một ngắt xảy ra, bộ xử lý thi hành các bước nào.", "opts": ["Thực hiện xong lệnh đang làm, lưu trữ trạng thái hiện tại, nhảy đến chương trình phục vụ ngắt, khôi phục các trạng thái cũ.", "Nhảy đến chương trình phục vụ, thực hiện lệnh, khôi phục trạng thái cũ.", "Tạm ngưng chương trình đang chạy, thực hiện lệnh, lưu trữ trạng thái, khôi phục trạng thái cũ.", "Khôi phục trạng thái cũ, thực hiện lệnh, nhảy đến chương trình phục vụ."], "ans": 0, "exp": "Quy trình xử lý ngắt chuẩn: thực hiện xong lệnh hiện hành → lưu trạng thái hiện tại → nhảy đến trình phục vụ ngắt → khôi phục trạng thái cũ.", "page": "Trang 55 (Mục 3.5.2 – Lưu giữ và phục hồi trạng thái) & Ch.6 tr.102", "isNew": false, "quote": "Mục 3.5.2 (Trang 55): \"Nhà thiết kế máy tính phải đảm bảo bộ xử lý có thể lưu giữ trạng thái các tiến trình và phục hồi các trạng thái này\" & Chương 6 (Trang 102)."}, {"id": 48, "ch": "C1", "q": "Số 101100 trong hệ 2 khi đổi sang hệ 8 sẽ cho kết quả nào đúng?", "opts": ["17", "54", "40", "60"], "ans": 1, "exp": "Tách thành từng nhóm 3 bit từ phải sang trái: 101₂ = 5 và 100₂ = 4 → 54₈.", "page": "Trang 12 (Mục 1.4.2 – Đổi các hệ số)", "isNew": false, "quote": "Mục 1.4.2 – Đổi các hệ số (Trang 12): Nhóm 3 bit nhị phân thành 1 ký số bát phân (101₂ = 5, 100₂ = 4 → 54₈)."}, {"id": 49, "ch": "C3", "q": "Trong các loại RAM sau, loại nào có 168 chân?", "opts": ["SDRAM", "DDRAM 2", "DDRAM 1", "DDRAM 3"], "ans": 0, "exp": "Bài giảng Mục 3.1.1.1 (trang 35): SDR SDRAM có 168 chân và hai rãnh trên đầu nối.", "page": "Trang 35 (Mục 3.1.1.1 – SDR SDRAM có 168 chân)", "isNew": false, "quote": "Mục 3.1.1.1 (Trang 35): \"...trong khi SDR SDRAM có 168 chân và hai rãnh trên đầu nối.\""}, {"id": 50, "ch": "C2", "q": "Phát biểu nào không phải lợi ích của CPU RISC.", "opts": ["Thời gian cần thiết kế bộ điều khiển ít.", "Chương trình dịch gặp nhiều khó khăn.", "Tốc độ tính toán nhanh.", "Diện tích bộ xử lý giảm."], "ans": 1, "exp": "Chương trình dịch gặp nhiều khó khăn khi biên dịch tối ưu là nhược điểm của RISC, không phải lợi ích.", "page": "Trang 24 (Mục 2.4.1 – Bộ điều khiển RISC đơn giản, diện tích nhỏ)", "isNew": false, "quote": "Mục 2.4.1 (Trang 24): \"Kỹ thuật điều khiển này đơn giản và hữu hiệu khi các lệnh có chiều dài cố định, có dạng thức đơn giản. Nó được dùng nhiều trong các bộ xử lý RISC.\""}, {"id": 51, "ch": "C3", "q": "Xét tính hiệu quả của bộ nhớ trong dựa vào.", "opts": ["Thời gian thâm nhập và dung lượng.", "Tốc độ truy xuất và dung lượng.", "bus dữ liệu", "Thời gian thâm nhập, bề rộng dãy thông."], "ans": 3, "exp": "Bài giảng Mục 3.4 (trang 49): Việc đo hiệu quả của bộ nhớ trong dựa vào thời gian thâm nhập và bề rộng dải thông.", "page": "Trang 49 (Mục 3.4 – Đo hiệu quả bộ nhớ trong: thời gian thâm nhập & dải thông)", "isNew": false, "quote": "Mục 3.4 (Trang 49): \"Việc đo hiệu quả của bộ nhớ trong dựa vào thời gian thâm nhập và bề rộng dãi thông.\""}, {"id": 52, "ch": "C4", "q": "Cách thâm nhập dữ liệu trên băng từ.", "opts": ["Tuần tự.", "Thập phân.", "Nhị phân.", "Ngẫu nhiên."], "ans": 0, "exp": "Bài giảng Mục 4.4 (trang 67): Thâm nhập dữ liệu trên băng từ là tuần tự (khác với đĩa từ là ngẫu nhiên).", "page": "Trang 67 (Mục 4.4 – Thâm nhập vào băng từ là tuần tự)", "isNew": false, "quote": "Mục 4.4 (Trang 67): \"Việc thâm nhập vào đĩa từ là ngẫu nhiên còn việc thâm nhập vào băng từ là tuần tự.\""}, {"id": 53, "ch": "C3", "q": "Trừng phạt cache là.", "opts": ["Thời gian thâm nhập đĩa cứng và thời gian chuyển khối về cache.", "Thời gian thâm nhập RAM và thời gian thâm nhập đĩa cứng.", "Thời gian chuyển khối cần tìm về cache.", "Thời gian thâm nhập bộ nhớ trong và thời gian chuyển khối cần đọc về cache."], "ans": 3, "exp": "Bài giảng Mục 3.3.2 (trang 43): Trừng phạt cache gồm thời gian thâm nhập bộ nhớ trong và thời gian chuyển khối từ bộ nhớ trong về cache.", "page": "Trang 43 (Mục 3.3.2 – Trừng phạt cache gồm 2 thời gian)", "isNew": false, "quote": "Mục 3.3.2 (Trang 43): \"- Trừng phạt cache: Thời gian cần để xử lý một thất bại cache. Trừng phạt cache bao gồm: + Thời gian thâm nhập bộ nhớ trong + Thời gian chuyển từ bộ nhớ trong đến cache.\""}, {"id": 54, "ch": "C2", "q": "Ưu điểm nào không có trong tổ hợp toán hạng thanh ghi - thanh ghi.", "opts": ["Chiều dài mã máy cố định", "Thâm nhập bộ nhớ nhiều.", "Tạo các mã máy đơn giản", "Số chu kỳ xung nhịp cần thiết cho việc thực hiện lệnh là cố định."], "ans": 1, "exp": "Toán hạng nằm ngay trong thanh ghi của CPU nên không cần thâm nhập bộ nhớ (không có đặc điểm 'Thâm nhập bộ nhớ nhiều').", "page": "Trang 101 (Mục 5.6 – Định vị thanh ghi không mất thời gian truy xuất bộ nhớ trong)", "isNew": false, "quote": "Mục 5.6 (Trang 101): \"...còn đối với kiểu định vị thanh ghi, do thanh ghi là một bộ phận bên trong của CPU, nên CPU không mất thời gian truy xuất bộ nhớ trong.\""}, {"id": 55, "ch": "C56", "q": "Để biên dịch một chương trình cấp cao sang dạng mã máy người ta sử dụng.", "opts": ["Tất cả các ý trên sai.", "Trình biên dịch, bộ dịch hợp ngữ.", "Bộ dịch hợp ngữ, Assembler.", "Trình biên dịch, bộ đếm chương trình."], "ans": 1, "exp": "Để chuyển chương trình cấp cao sang mã máy, hệ thống dùng Trình biên dịch (Compiler) và Bộ dịch hợp ngữ (Assembler).", "page": "Trang 79 (Mục 5.1 – Trình hợp dịch Assembler) & biên dịch ngôn ngữ cấp cao", "isNew": false, "quote": "Mục 5.1 (Trang 79): \"Do đó, từng lệnh trong chương trình viết bằng hợp ngữ phải được dịch sang ngôn ngữ máy tương ứng (hình 5.3). Chương trình làm nhiệm vụ này gọi là Trình hợp dịch (Assembler).\""}, {"id": 56, "ch": "C56", "q": "Chương trình *.COM được nạp vào bộ nhớ trong và thực hiện?", "opts": ["Chậm hơn tập tin *.EXE", "Nhanh hơn tập tin *.EXE", "Tất cả sai.", "Hai loại tập tin này thực hiện như nhau"], "ans": 1, "exp": "Bài giảng Mục 5.4.1 (trang 89): Tập tin COM được nạp vào bộ nhớ trong và thực hiện nhanh hơn tập tin EXE.", "page": "Trang 89 (Mục 5.4.1 – Tập tin COM thực hiện nhanh hơn EXE)", "isNew": false, "quote": "Mục 5.4.1 (Trang 89): \"- Tập tin COM được nạp vào bộ nhớ trong và thực hiện nhanh hơn tập tin EXE.\""}, {"id": 57, "ch": "C56", "q": "Ngắt quãng là quá trình.", "opts": ["CPU tự ngưng hoạt động.", "Máy tính hoạt động bình thường.", "Máy tính tự tắt.", "CPU hoạt động ngưng theo sự sắp đặt trước."], "ans": 3, "exp": "Ngắt quãng (Interrupt) là quá trình CPU tạm ngưng hoạt động hiện tại theo sự sắp đặt trước để phục vụ yêu cầu ngắt.", "page": "Ngoài giáo trình PDF 2022 (Ngân hàng đề gốc)", "isNew": false, "quote": "Ngoài PDF 2022 (Ngân hàng đề gốc). Tham khảo Mục 6.1 (Trang 102): \"Ngắt mềm là chương trình mã máy nhị phân... nhằm thực hiện các chức năng điều khiển phần cứng máy tính mỗi khi được gọi thực hiện.\""}, {"id": 58, "ch": "C3", "q": "Thứ tự nào đúng của dung lượng bộ nhớ được sắp xếp tăng dần.", "opts": ["Thanh ghi, cache, ram, đĩa cứng, đĩa cd, đĩa mềm.", "Thanh ghi, cache, đĩa cứng, đĩa cd, ram, đĩa mềm.", "Thanh ghi, ram, cache, đĩa cứng, đĩa cd, đĩa mềm.", "Thanh ghi, cache, đĩa cd, ram, đĩa mềm, đĩa cứng."], "ans": 0, "exp": "Bài giảng Mục 3.2 & Hình 3.9 (trang 41–42): Thứ tự phân cấp chuẩn trong đề ôn là Thanh ghi → Cache → RAM → Đĩa cứng → Đĩa CD → Đĩa mềm.", "page": "Trang 41–42 (Mục 3.2, Hình 3.8–3.10 – Tháp phân cấp bộ nhớ)", "isNew": false, "quote": "Mục 3.2 & Hình 3.9 (Trang 42): Tháp phân cấp từ đỉnh xuống đáy: \"Các thanh ghi → Cache → Bộ nhớ trong → Đĩa cứng → Băng từ, CD, DVD\" (cùng đĩa mềm ở bộ nhớ ngoài)."}, {"id": 59, "ch": "C4", "q": "Trong các ổ đĩa quang sau, ổ nào có ít chức năng nhất.", "opts": ["DVD combo", "CDRW", "CDROM", "DVDWR"], "ans": 2, "exp": "Bài giảng Mục 4.2 (trang 65): Ổ CD-ROM chỉ có duy nhất chức năng đọc đĩa CD.", "page": "Trang 65 (Mục 4.2 – CD-ROM chỉ đọc, ít chức năng nhất)", "isNew": false, "quote": "Mục 4.2 (Trang 65): \"CD-ROM (Compact Disk Read Only Memory): Đĩa không xoá dùng để chứa các dữ liệu máy tính.\" (chỉ có 1 chức năng đọc)."}, {"id": 60, "ch": "C4", "q": "Kỹ thuật RAID nào sử dụng kỹ thuật ghi song song.", "opts": ["RAID 0.", "RAID 2.", "RAID 5.", "RAID 4."], "ans": 1, "exp": "Bài giảng Mục 4.6.3–4.6.4 (trang 73–74): RAID 2 dùng 'truy cập đĩa song song' (đọc/ghi đồng thời toàn bộ đĩa dữ liệu và đĩa sửa lỗi) và RAID 3 dùng 'ghi song song'. Vì 4 phương án không có RAID 3 (chỉ có RAID 0, 2, 4, 5) nên chọn B. RAID 2.", "page": "Trang 73–74 (Mục 4.6.3 RAID 2 truy cập song song; Mục 4.6.4 RAID 3 ghi song song)", "isNew": false, "quote": "Mục 4.6.3 (Trang 73): \"RAID 2: Dùng kỹ thuật truy cập đĩa song song, tất cả các đĩa thành viên trong RAID đều được đọc... tất cả các đĩa dữ liệu và đĩa sửa lỗi đều được truy cập để tiến hành thao tác ghi.\" (Trang 74: RAID 3 dùng kỹ thuật ghi song song, nhưng đề chỉ có RAID 0, 2, 4, 5)."}, {"id": 61, "ch": "C2", "q": "Bước nào không có trong các bước thi hành lệnh mã máy.", "opts": ["Thi hành.", "Tìm lệnh.", "Giải mã.", "Đọc lệnh."], "ans": 1, "exp": "Bài giảng Mục 2.5 (trang 25): 5 giai đoạn gồm Đọc lệnh (IF), Giải mã (ID), Thi hành (EX), Thâm nhập bộ nhớ/nhảy (MEM), Lưu trữ kết quả (RS) — không có bước 'Tìm lệnh'.", "page": "Trang 25 (Mục 2.5 – 5 bước thi hành lệnh mã máy, không có 'Tìm lệnh')", "isNew": false, "quote": "Mục 2.5 (Trang 25): \"Việc thi hành một lệnh mã máy có thể chia thành 5 giai đoạn: - Đọc lệnh (IF) - Giải mã lệnh (ID) - Thi hành lệnh (EX) - Thâm nhập bộ nhớ trong hoặc nhảy (MEM) - Lưu trữ kết quả (RS).\""}, {"id": 62, "ch": "C4", "q": "Đĩa cứng cho máy chủ thường có số vòng quay/ giây (phút) là.", "opts": ["4500.. 5400", "5400.. 7200", "10000.. 15000", "3600.. 4500"], "ans": 2, "exp": "Bài giảng Bảng 4.1 (trang 59): Đĩa cứng tốc độ cao dành cho máy chủ (Server) thường quay 10.000..15.000 vòng/phút.", "page": "Trang 57 & 59 (Mục 4.1.1 & Bảng 4.1 – Tốc độ quay đĩa 3.600–15.000 RPM)", "isNew": false, "quote": "Mục 4.1.1 (Trang 57): \"Một đĩa cứng chứa nhiều lớp đĩa (từ 1 đến 4) quay quanh một trục khoảng 3.600 - 15.000 vòng mỗi phút.\" (Bảng 4.1 Trang 59)."}, {"id": 63, "ch": "C2", "q": "Loại CPU với số chân nào không phải của hãng Intel", "opts": ["775.", "370.", "939.", "1156."], "ans": 2, "exp": "Socket 939 là của hãng AMD; còn 370, 775 và 1156 đều là chuẩn chân cắm của Intel.", "page": "Ngoài giáo trình PDF 2022 (Ngân hàng đề gốc)", "isNew": false, "quote": "Ngoài PDF 2022 (Ngân hàng đề gốc: Socket 939 thuộc hãng AMD, còn 775, 370, 1156 thuộc Intel)."}, {"id": 64, "ch": "C1", "q": "Số 10100 trong hệ 2 khi đổi sang hệ 10 sẽ cho kết quả nào đúng?", "opts": ["10", "12", "14", "20"], "ans": 3, "exp": "10100₂ = 1×2⁴ + 0×2³ + 1×2² + 0×2¹ + 0×2⁰ = 16 + 4 = 20₁₀.", "page": "Trang 12 (Mục 1.4.2 – Đổi nhị phân sang thập phân)", "isNew": false, "quote": "Mục 1.4.2 (Trang 12): \"Ví dụ: Đổi số 10111₂ sang số x₁₀\" (10100₂ = 1×2⁴ + 0×2³ + 1×2² + 0×2¹ + 0×2⁰ = 16 + 4 = 20)."}, {"id": 65, "ch": "C1", "q": "Hệ thống bus trong máy tính gồm.", "opts": ["bus giao tiếp, bus điều khiển, bus số liệu.", "bus dữ liệu, bus địa chỉ, bus điều khiển.", "bus địa chỉ, bus số liệu, bus giao tiếp.", "bus dữ liệu, bus điều khiển, bus giao tiếp."], "ans": 1, "exp": "Bài giảng Mục 1.5 (trang 13): Hệ thống bus bao gồm 3 loại: Bus dữ liệu, Bus địa chỉ và Bus điều khiển.", "page": "Trang 13 & 15 (Mục 1.5 – Hệ thống bus: dữ liệu, địa chỉ, điều khiển)", "isNew": false, "quote": "Mục 1.5 (Trang 13): \"Hệ thống bus bao gồm: bus địa chỉ, bus dữ liệu và bus điều khiển.\""}, {"id": 66, "ch": "C3", "q": "Trong các loại RAM sau, loại nào có 184 chân?", "opts": ["DDRAM 1", "DDRAM 3", "DDRAM 2", "SDRAM"], "ans": 0, "exp": "Bài giảng Mục 3.1.1.1 (trang 35): DDR SDRAM (DDRAM 1) có 184 chân và một rãnh trên đầu nối.", "page": "Trang 35 (Mục 3.1.1.1 – DDR SDRAM có 184 chân)", "isNew": false, "quote": "Mục 3.1.1.1 (Trang 35): \"...loại ram DDR SDRAM vẫn có điểm khác biệt về cấu tạo vật lý (184 chân và một rãnh trên đầu nối)...\""}, {"id": 67, "ch": "C3", "q": "Thẻ nhớ thường có dung lượng.", "opts": ["> đĩa mềm, < đĩa cứng.", "Tất cả các ý trên sai.", "= đĩa mềm, = đĩa cứng.", "> đĩa cứng, < đĩa mềm."], "ans": 0, "exp": "Thẻ nhớ có dung lượng lớn hơn đĩa mềm (1,44MB) nhưng nhỏ hơn đĩa cứng.", "page": "Trang 66 (Mục 4.3 – Thẻ nhớ bán dẫn) & Mục 3.1.2 tr.38", "isNew": false, "quote": "Mục 3.1.2 (Trang 38) & Mục 4.3 (Trang 66): Thẻ nhớ thuộc bộ nhớ ngoài, dung lượng lớn hơn đĩa mềm (1,44MB) và nhỏ hơn đĩa cứng."}, {"id": 68, "ch": "C1", "q": "Dự đoán 'Khả năng của máy tính sẽ tăng lên gấp đôi sau 18 tháng với giá thành là như nhau' do.", "opts": ["Michel Moore.", "Richate Moore.", "Gordon Moore.", "Linux Moore."], "ans": 2, "exp": "Bài giảng Mục 1.3 (trang 11): Dự đoán này do Gordon Moore (đồng sáng lập Intel) đưa ra năm 1965.", "page": "Trang 11 (Mục 1.3 – Dự đoán của Gordon Moore năm 1965)", "isNew": false, "quote": "Mục 1.3 (Trang 11): \"Từ năm 1965, Gordon Moore (đồng sáng lập công ty Intel)... đã đưa ra dự đoán: Khả năng của máy tính sẽ tăng lên gấp đôi sau 18 tháng với giá thành là như nhau.\""}, {"id": 69, "ch": "C1", "q": "Loại máy tính nào được liệt kê vào để thiết kế máy tính.", "opts": ["Máy tính đa năng.", "Máy tính đa cấu hình.", "Máy tính đa nhân.", "Máy tính song song."], "ans": 3, "exp": "Bài giảng Mục 2.7 (trang 29) & Bảng 1.1 (trang 8): Kiến trúc thiết kế máy tính được liệt kê riêng thành một mục trong giáo trình là Máy tính song song (SISD, SIMD, MISD, MIMD); các khái niệm ở A, B, C không có trong bài giảng.", "page": "Trang 8 (Bảng 1.1) & Trang 29 (Mục 2.7 – Máy tính song song)", "isNew": false, "quote": "Mục 2.7 (Trang 29): \"2.7. MÁY TÍNH SONG SONG ... giải pháp song song theo đó người ta tăng cường hiệu quả của máy tính bằng cách tăng số lượng bộ xử lý.\" (Bảng 1.1 Trang 8)."}, {"id": 70, "ch": "C2", "q": "Tốc độ máy tính phụ thuộc vào.", "opts": ["RAM, CPU, Mainboard, Lan", "CPU, RAM, HDD, Mainboard, sound.", "Mainboard, RAM, CPU, FDD", "CPU, RAM, HDD, Mainboard."], "ans": 3, "exp": "Bài giảng Mục 2.8.1 (trang 30): Tốc độ xử lý của máy tính phụ thuộc chính vào 4 linh kiện cốt lõi: CPU, RAM, HDD và Mainboard.", "page": "Trang 30 (Mục 2.8.1 – Tốc độ phụ thuộc CPU, RAM, ổ cứng, bo mạch)", "isNew": false, "quote": "Mục 2.8.1 (Trang 30): \"...tốc độ xử lý của Laptop còn phụ thuộc rất nhiều vào bộ nhớ đệm và các bộ phận khác như RAM, chip đồ họa, ổ cứng…\""}, {"id": 71, "ch": "C3", "q": "Trong các cấp bộ nhớ, bộ nhớ nào có giá thành cao nhất.", "opts": ["RAM.", "Thanh ghi.", "Bộ nhớ cache.", "Đĩa cứng."], "ans": 1, "exp": "Bài giảng Hình 3.10 (trang 42): Thanh ghi nằm ở đỉnh tháp phân cấp nên có tốc độ nhanh nhất và giá thành/bit cao nhất.", "page": "Trang 41–42 (Hình 3.8 & Hình 3.10 – Thanh ghi có giá thành cao nhất)", "isNew": false, "quote": "Hình 3.10 – Phân cấp bộ nhớ (Trang 42): Mũi tên hướng lên đỉnh tháp (Thanh ghi) ghi chú \"Tốc độ, Giá thành\" cao nhất."}, {"id": 72, "ch": "C3", "q": "Bộ nhớ quy ước có dung lượng.", "opts": ["640KB.", "256KB.", "64KB.", "128 KB."], "ans": 0, "exp": "Vùng bộ nhớ quy ước (Conventional Memory) trong kiến trúc IBM PC/DOS có dung lượng chuẩn là 640KB.", "page": "Ngoài giáo trình PDF 2022 (Ngân hàng đề gốc)", "isNew": false, "quote": "Ngoài PDF 2022 (Ngân hàng đề gốc về vùng bộ nhớ quy ước Conventional Memory 640KB trong hệ điều hành MS-DOS)."}, {"id": 73, "ch": "C56", "q": "Hàm 4Ch của ngắt 21 dùng để?", "opts": ["Kết thúc chương trình, trở về hệ điều hành.", "Đóng tập tin.", "Tạo tập tin mới..", "Mở tập tin cũ"], "ans": 0, "exp": "Bài giảng Mục 6.3 (trang 107): Hàm 4Ch của INT 21h dùng để kết thúc chương trình và trở về hệ điều hành DOS.", "page": "Trang 107 (Mục 6.3 – Hàm 4Ch của INT 21h)", "isNew": false, "quote": "Mục 6.3 – INT 21h (Trang 107): \"Hàm 4Ch: Kết thúc chương trình và trở về DOS\"."}, {"id": 74, "ch": "C1", "q": "Kiến trúc mềm của máy tính dựa vào.", "opts": ["Phần mềm bộ xử lý.", "Phần mềm hệ điều hành.", "Tất cả sai.", "Phần mềm hệ thống."], "ans": 3, "exp": "Kiến trúc mềm của máy tính gắn liền với lớp phần mềm hệ thống (hệ điều hành, trình biên dịch, hợp ngữ...).", "page": "Ngoài giáo trình PDF 2022 (Ngân hàng đề gốc)", "isNew": false, "quote": "Ngoài PDF 2022 (Ngân hàng đề gốc về phân loại kiến trúc phần cứng và kiến trúc mềm dựa trên phần mềm hệ thống)."}, {"id": 75, "ch": "C3", "q": "Bộ nhớ nào không là bộ nhớ trong của máy tính.", "opts": ["ROM.", "RAM.", "Đĩa cứng.", "Cache."], "ans": 2, "exp": "Bài giảng Mục 3.1.2 (trang 38): Đĩa cứng thuộc nhóm bộ nhớ ngoài, không phải bộ nhớ trong.", "page": "Trang 14–15 (Mục 1.5) & Trang 38 (Mục 3.1.2 – Đĩa cứng là bộ nhớ ngoài)", "isNew": false, "quote": "Mục 1.5 (Trang 14–15) & Mục 3.1.2 (Trang 38): Bộ nhớ trong gồm ROM, RAM (và Cache); \"Bộ nhớ ngoài... Gồm đĩa cứng, USB, thẻ nhớ, đĩa quang học, băng từ,…\""}, {"id": 76, "ch": "C2", "q": "CPU Pentium III có số chân.", "opts": ["478 chân.", "1156 chân.", "775 chân.", "370 chân."], "ans": 3, "exp": "CPU Intel Pentium III dùng chuẩn Socket 370 chân.", "page": "Ngoài giáo trình PDF 2022 (Ngân hàng đề gốc)", "isNew": false, "quote": "Ngoài PDF 2022 (Ngân hàng đề gốc: CPU Intel Pentium III dùng Socket 370 chân)."}, {"id": 77, "ch": "C1", "q": "Ý kiến nào không là thành quả của qui luật moore.", "opts": ["Phần mềm ngày càng phong phú.", "Kích thước linh kiện giảm.", "Tăng độ tin cậy.", "Chi phí cho máy tính giảm."], "ans": 0, "exp": "Bài giảng Mục 1.3 (trang 11): Quy luật Moore nói về phần cứng bán dẫn, không đề cập đến việc phần mềm ngày càng phong phú.", "page": "Trang 11 (Mục 1.3 – 5 kết quả của quy luật Moore, không có phần mềm)", "isNew": false, "quote": "Mục 1.3 (Trang 11): \"Kết quả của quy luật Moore là: - Chi phí cho máy tính giảm. - Giảm kích thước các linh kiện... - tăng độ tin cậy... - Tiết kiệm năng lượng\" (không có ý phần mềm phong phú)."}, {"id": 78, "ch": "C3", "q": "Trong các loại RAM sau, loại RAM nào có tốc độ truy xuất là nhanh nhất.", "opts": ["DDRAM", "SDRAM.", "EDU RAM", "RDRAM"], "ans": 3, "exp": "Bài giảng Mục 3.1.1.1 (trang 34) & Mục 3.4 (trang 52): RDRAM (Rambus RAM) tổ chức bộ nhớ đan chéo dải độc lập có tốc độ truy xuất nhanh nhất.", "page": "Trang 34 & 52 (Mục 3.1.1.1 & Mục 3.4 – RDRAM tổ chức dải độc lập nhanh nhất)", "isNew": false, "quote": "Mục 3.4 (Trang 52): \"Bộ nhớ đan chéo tổ chức thành dãi độc lập: một tổ chức bộ nhớ đan chéo hiệu quả hơn... RDRAM là bộ nhớ loại này.\""}, {"id": 79, "ch": "C3", "q": "Kiểu phân cấp bộ nhớ nào sau đây có thứ tự đúng nhất.", "opts": ["Thanh ghi, ram, cache, đĩa cứng, đĩa cd, đĩa mềm.", "Thanh ghi, cache, đĩa cd, ram, đĩa mềm, đĩa cứng.", "Thanh ghi, cache, đĩa cứng, đĩa cd, ram, đĩa mềm.", "Thanh ghi, cache, ram, đĩa cứng, đĩa cd, đĩa mềm."], "ans": 3, "exp": "Bài giảng Hình 3.9 & 3.10 (trang 42): Phân cấp chuẩn từ trên xuống là Thanh ghi → Cache → RAM → Đĩa cứng → Đĩa CD → Đĩa mềm.", "page": "Trang 41–42 (Hình 3.9 & 3.10 – Thứ tự phân cấp bộ nhớ)", "isNew": false, "quote": "Hình 3.9 & Hình 3.10 – Phân cấp bộ nhớ (Trang 42): Từ trên xuống dưới: \"Các thanh ghi → Cache → Bộ nhớ trong → Đĩa cứng → Băng từ, CD, DVD\" (cùng đĩa mềm)."}, {"id": 80, "ch": "C56", "q": "Kích thước chương trình *.COM tối đa là?", "opts": ["32K", "16K", "126K", "64K"], "ans": 3, "exp": "Bài giảng Mục 5.4.1 (trang 89): Kích thước chương trình dạng .COM tối đa là 64K.", "page": "Trang 89 (Mục 5.4.1 – Kích thước tập tin .COM tối đa 64K)", "isNew": false, "quote": "Mục 5.4.1 (Trang 89): \"* Đặc điểm tập tin có đuôi COM: ... - Kích thước chương trình tối đa là 64K.\""}, {"id": 81, "ch": "C2", "q": "Khó khăn nào có trong kỹ thuật ống dẫn.", "opts": ["Khó khăn do làm việc với thanh ghi.", "Khó khăn về số liệu.", "Khó khăn do việc thiết kế bộ đếm chương trình.", "Khó khăn về lưu trữ dữ liệu."], "ans": 1, "exp": "Kỹ thuật ống dẫn gặp 3 nhóm khó khăn: xung đột cấu trúc, khó khăn về số liệu (Data Hazard) và lệnh nhảy (điều khiển).", "page": "Trang 28 (Mục 2.6.3 – Quản lý quan hệ giữa số liệu) & Mục 2.6.1–2.6.2", "isNew": false, "quote": "Mục 2.6.3 (Trang 28): \"...phần cứng phải quản lý việc đọc và thi hành đồng thời nhiều lệnh. Vậy nó phải có khả năng quản lý các quan hệ giữa số liệu với nhau.\""}, {"id": 82, "ch": "C2", "q": "CPU Pentium II ra đời năm nào?", "opts": ["1999", "1993", "1997", "1998"], "ans": 2, "exp": "CPU Intel Pentium II ra đời vào năm 1997.", "page": "Ngoài giáo trình PDF 2022 (Ngân hàng đề gốc)", "isNew": false, "quote": "Ngoài PDF 2022 (Ngân hàng đề gốc: CPU Intel Pentium II ra đời năm 1997)."}, {"id": 83, "ch": "C4", "q": "Đĩa CD ra đời năm nào?", "opts": ["1980", "1988", "1978", "1982"], "ans": 2, "exp": "Bài giảng Mục 4.2 Đĩa quang (trang 64) ghi rõ: 'Ra đời vào năm 1978, đây là sản phẩm của sự hợp tác nghiên cứu giữa hai công ty Sony và Philips...' (Lưu ý: phát hành thương mại năm 1982).", "page": "Trang 64 (Mục 4.2 Đĩa quang – 'Ra đời vào năm 1978')", "isNew": false, "quote": "Mục 4.2 – Đĩa quang (Trang 64): \"Ra đời vào năm 1978, đây là sản phẩm của sự hợp tác nghiên cứu giữa hai công ty Sony và Philips trong công nghiệp giải trí.\""}, {"id": 84, "ch": "C56", "q": "Hàm 3Eh của ngắt 21 dùng để?", "opts": ["Mở tập tin cũ", "Tạo tập tin mới..", "Đóng tập tin.", "Đọc nội dung tập tin vào bộ nhớ."], "ans": 2, "exp": "Bài giảng Mục 6.3 (trang 106): Hàm 3Eh của INT 21h dùng để đóng tập tin đang mở.", "page": "Trang 106 (Mục 6.3 – Hàm 3Eh của INT 21h)", "isNew": false, "quote": "Mục 6.3 – INT 21h (Trang 106): \"Hàm 3Eh: Đóng tập tin đang mở.\""}, {"id": 85, "ch": "C56", "q": "Ngắt quãng là quá trình.", "opts": ["Máy tính tự tắt.", "CPU hoạt động ngưng theo sự sắp đặt trước.", "CPU tự ngưng hoạt động.", "Máy tính hoạt động bình thường."], "ans": 1, "exp": "Ngắt quãng (Interrupt) làm CPU ngưng hoạt động hiện tại theo sự sắp đặt trước để phục vụ ngắt.", "page": "Ngoài giáo trình PDF 2022 (Ngân hàng đề gốc)", "isNew": false, "quote": "Ngoài PDF 2022 (Ngân hàng đề gốc – trùng nội dung Câu 57)."}, {"id": 86, "ch": "C4", "q": "Kỹ thuật RAID nào không sử dụng kỹ thuật truy cập đĩa trong mảng.", "opts": ["RAID 5.", "RAID 6.", "RAID 4.", "RAID 3."], "ans": 3, "exp": "Bài giảng Mục 4.6.5 (trang 75): Từ RAID 4 đến RAID 6 dùng kỹ thuật truy cập các đĩa trong mảng độc lập, còn RAID 3 dùng kỹ thuật ghi song song.", "page": "Trang 75 (Mục 4.6.5 – Từ RAID 4 đến RAID 6 truy cập độc lập; RAID 3 ghi song song)", "isNew": false, "quote": "Mục 4.6.5 – RAID 4 (Trang 75): \"Từ RAID 4 đến RAID 6 dùng kỹ thuật truy cập các đĩa trong mảng độc lập.\" (còn RAID 3 ở Mục 4.6.4 Trang 74 dùng kỹ thuật ghi song song)."}, {"id": 87, "ch": "C1", "q": "Kiến trúc nào không nằm trong kiến trúc máy tính.", "opts": ["Tổ chức máy tính.", "Kiến trúc phần mềm.", "Kiến trúc phần cứng.", "Lắp đặt phần cứng."], "ans": 3, "exp": "Kiến trúc máy tính gồm Tổ chức máy tính, Kiến trúc phần cứng và Kiến trúc phần mềm; 'Lắp đặt phần cứng' không phải một kiến trúc.", "page": "Ngoài giáo trình PDF 2022 (Ngân hàng đề gốc)", "isNew": false, "quote": "Ngoài PDF 2022 (Ngân hàng đề gốc: Lắp đặt phần cứng là thao tác kỹ thuật vật lý, không phải một lĩnh vực kiến trúc máy tính)."}, {"id": 88, "ch": "C1", "q": "Người ta phân máy tính gồm các loại.", "opts": ["Máy để bàn, máy xách tay, máy cầm tay.", "Siêu máy tính, máy tính lớn, máy vi tính, máy tính mini.", "Máy chủ, máy để bàn, máy xách tay.", "Desktop, Laptop, Ipod."], "ans": 1, "exp": "Bài giảng Mục 1.2 (trang 9): Phân loại máy tính gồm 4 loại: Siêu máy tính, Máy tính lớn, Máy tính mini và Máy vi tính.", "page": "Trang 9 (Mục 1.2 – 4 loại máy tính: Siêu máy tính, lớn, mini, vi tính)", "isNew": false, "quote": "Mục 1.2 – Phân loại máy tính (Trang 9): Gồm 4 mục: \"1.2.1. Các siêu máy tính... 1.2.2. Các máy tính lớn... 1.2.3. Máy tính mini... 1.2.4. Máy vi tính\"."}, {"id": 89, "ch": "C2", "q": "CPU dòng 2 nhân, 4 nhân của Intel thường có số chân là", "opts": ["370 chân.", "775 chân.", "478 chân.", "1156 chân."], "ans": 1, "exp": "Dòng CPU 2 nhân, 4 nhân (Core 2 Duo / Core 2 Quad) của Intel thường dùng Socket LGA 775 chân.", "page": "Ngoài giáo trình PDF 2022 (Ngân hàng đề gốc)", "isNew": false, "quote": "Ngoài PDF 2022 (Ngân hàng đề gốc: CPU 2 nhân, 4 nhân dòng Core 2 của Intel dùng Socket LGA 775 chân)."}, {"id": 90, "ch": "C56", "q": "Chương trình *.EXE thường lớn và nằm ở?", "opts": ["Nằm trên đoạn CSeg", "Tất cả sai.", "Nhiều đoạn khác nhau.", "Chỉ trên 1 đoạn duy nhất."], "ans": 2, "exp": "Bài giảng Mục 5.4.1 (trang 90): Tập tin đuôi EXE dùng cho chương trình lớn và nằm ở nhiều đoạn khác nhau.", "page": "Trang 90 (Mục 5.4.1 – Tập tin EXE lớn và nằm ở nhiều đoạn khác nhau)", "isNew": false, "quote": "Mục 5.4.1 (Trang 90): \"* Tập tin có đuôi EXE có các đặc điểm: - Chương trình lớn và nằm ở nhiều đoạn khác nhau.\""}, {"id": 91, "ch": "C2", "q": "Số Transitor tích hợp trong CPU 2 nhân là?", "opts": ["220.000.000", "410.000.000", "150.000.000", "100.000.000"], "ans": 0, "exp": "CPU 2 nhân thế hệ đầu tích hợp khoảng 220.000.000 (220 triệu) transistor.", "page": "Ngoài giáo trình PDF 2022 (Ngân hàng đề gốc)", "isNew": false, "quote": "Ngoài PDF 2022 (Ngân hàng đề gốc: Số transistor tích hợp trong CPU 2 nhân thế hệ đầu là 220.000.000)."}, {"id": 92, "ch": "C4", "q": "Tốc độ đọc chuẩn của CDROM là.", "opts": ["155Kb/s.", "150Kb/s.", "155KB/s.", "150KB/s."], "ans": 3, "exp": "Bài giảng Mục 4.2 (trang 64): Tốc độ đọc chuẩn của CD-ROM là 150KB/s (1X, chữ B hoa = Byte/giây).", "page": "Trang 64 (Mục 4.2 – Tốc độ đọc chuẩn CD-ROM là 150KB/s)", "isNew": false, "quote": "Mục 4.2 – Đĩa quang (Trang 64): \"Tốc độ đọc chuẩn của CD-ROM là 75 khối/s hay 153.600 byte/s hay 150KB/s (1X).\""}, {"id": 93, "ch": "C4", "q": "Trong các loại BUS giao tiếp sau, BUS nào có tốc độ truy xuất thấp nhất.", "opts": ["PCI.", "AGP.", "ISA.", "PCI Express."], "ans": 2, "exp": "Chuẩn bus ISA đời cũ có tốc độ truy xuất thấp nhất.", "page": "Ngoài giáo trình PDF 2022 (Ngân hàng đề gốc)", "isNew": false, "quote": "Ngoài PDF 2022 (Ngân hàng đề gốc: Chuẩn bus ISA cũ có tốc độ truy xuất thấp nhất)."}, {"id": 94, "ch": "C2", "q": "Kiểu tổ hợp toán hạng nào không được dùng trong ALU.", "opts": ["Thanh ghi - Thanh ghi", "Bộ nhớ - Bộ nhớ.", "Thanh ghi - Ngăn xếp.", "Thanh ghi - Bộ nhớ."], "ans": 2, "exp": "Các kiểu tổ hợp toán hạng trong ALU gồm Thanh ghi–Thanh ghi, Thanh ghi–Bộ nhớ và Bộ nhớ–Bộ nhớ; không có Thanh ghi–Ngăn xếp.", "page": "Ngoài giáo trình PDF 2022 (Ngân hàng đề gốc)", "isNew": false, "quote": "Ngoài PDF 2022 (Ngân hàng đề gốc về các kiểu tổ hợp toán hạng trong ALU)."}, {"id": 95, "ch": "C2", "q": "Thanh ghi nào không có trong máy tính.", "opts": ["Thanh ghi lệnh.", "Thanh ghi chỉ số.", "Thanh ghi điều khiển.", "Thanh ghi trạng thái."], "ans": 2, "exp": "Bài giảng Mục 2.2 (trang 18–21): CPU có Thanh ghi lệnh (IR), Thanh ghi chỉ số (SI, DI) và Thanh ghi trạng thái/cờ (F), không có 'Thanh ghi điều khiển'.", "page": "Trang 18–22 (Mục 2.2 & 2.3 – Có thanh ghi lệnh, chỉ số, trạng thái; không có thanh ghi điều khiển)", "isNew": false, "quote": "Mục 2.2 (Trang 18–21): Liệt kê 4 nhóm thanh ghi của 8086: Thanh ghi đoạn, Thanh ghi đa dụng, Thanh ghi con trỏ và chỉ số, Thanh ghi đếm chương trình và thanh ghi trạng thái (Cờ) — không có thanh ghi điều khiển."}, {"id": 96, "ch": "C56", "q": "Công việc nào không được dùng trong ngắt quãng.", "opts": ["Người lập trình dùng dịch vụ của hệ điều hành.", "Cho một chương trình chạy từng lệnh.", "Lưu trữ dữ liệu lên bộ nhớ.", "Ngoại vi đòi hỏi nhập hoặc xuất số liệu."], "ans": 2, "exp": "Ngắt dùng để gọi dịch vụ HĐH, chạy từng lệnh (cờ Trap TF) hoặc phục vụ I/O ngoại vi; không dùng để lưu trữ dữ liệu thông thường lên bộ nhớ.", "page": "Trang 21 (Bảng 2.1 – Cờ TF chạy từng bước) & Trang 102–103 (Ngắt phục vụ HĐH/I/O)", "isNew": false, "quote": "Bảng 2.1 (Trang 21): \"TF (Trap): bằng 1: cho phép chương trình chạy từng bước\" & Mục 6.1 (Trang 102): Ngắt phục vụ phần cứng/HĐH (không dùng để lưu trữ dữ liệu bộ nhớ)."}, {"id": 97, "ch": "C56", "q": "Các ngôn ngữ C, Python, Java ... được gọi là.", "opts": ["Ngôn ngữ hệ thống.", "Ngôn ngữ cấp cao.", "Ngôn ngữ máy.", "Ngôn ngữ lập trình toán học."], "ans": 1, "exp": "C, Python, Java thuộc nhóm ngôn ngữ lập trình cấp cao (High-level languages).", "page": "Trang 7 (Mục 1.1.2 – Ngôn ngữ cấp cao) & Ch.5 tr.78", "isNew": false, "quote": "Mục 1.1.2 (Trang 7): \"Ngôn ngữ cấp cao xuất hiện (như FORTRAN năm 1956, COBOL năm 1959, ALGOL năm 1960)...\""}, {"id": 98, "ch": "C2", "q": "CPU Pentium IV 2.4GHz có số chân.", "opts": ["775 chân.", "370 chân.", "478 chân.", "1156 chân."], "ans": 2, "exp": "CPU Pentium IV bản 2.4GHz (Northwood) dùng chuẩn Socket 478 chân.", "page": "Ngoài giáo trình PDF 2022 (Ngân hàng đề gốc)", "isNew": false, "quote": "Ngoài PDF 2022 (Ngân hàng đề gốc: CPU Pentium IV 2.4GHz bản đầu dùng Socket 478 chân)."}, {"id": 99, "ch": "C2", "q": "Số Transitor tích hợp trong CPU Pentium IV là?", "opts": ["7.500.000", "2.100.000", "42.000.000", "24.000.000"], "ans": 2, "exp": "CPU Intel Pentium IV thế hệ đầu tích hợp 42.000.000 (42 triệu) transistor.", "page": "Ngoài giáo trình PDF 2022 (Ngân hàng đề gốc)", "isNew": false, "quote": "Ngoài PDF 2022 (Ngân hàng đề gốc: Số transistor tích hợp trong CPU Pentium IV thế hệ đầu là 42.000.000)."}, {"id": 100, "ch": "C3", "q": "Trong các loại RAM sau, loại nào có 240 chân?", "opts": ["DDRAM 2", "DDRAM 1", "SIMM", "SDRAM"], "ans": 0, "exp": "Bài giảng Mục 3.1.1.1 (trang 36): DDR2 SDRAM (DDRAM 2) có 240 chân.", "page": "Trang 36 (Mục 3.1.1.1 – DDR2 SDRAM có 240 chân)", "isNew": false, "quote": "Mục 3.1.1.1 (Trang 36): \"DDR2 chạy ở điện áp thấp hơn (1,8 V) với 240 chân.\""}, {"id": 101, "ch": "C1", "q": "Khi nói đến MB thiết bị nào không được nói đến.", "opts": ["CPU", "HDD", "RAM", "Máy in"], "ans": 3, "exp": "CPU (bộ nhớ đệm Cache tính bằng MB), HDD và RAM đều gắn với đơn vị dung lượng MB/GB, còn Máy in tính theo trang/phút (ppm) và DPI.", "page": "Trang 59 (Cache 2–16MB), Trang 41 (RAM/HDD) – Máy in không đo bằng MB", "isNew": false, "quote": "Bảng 4.1 (Trang 59): \"Cache (bộ đệm): 2-16 MB\" & Hình 3.8 (Trang 41): RAM/Disk tính bằng M Bytes/G Bytes; Máy in không tính theo MB."}, {"id": 102, "ch": "C3", "q": "Cách nào không phải là cách chọn khối bộ nhớ đưa vào cache?", "opts": ["Kiểu phối hợp theo tập hợp.", "Kiểu hoàn toàn phối hợp.", "Kiểu tương ứng gián tiếp.", "Kiểu tương ứng trực tiếp."], "ans": 2, "exp": "Bài giảng Mục 3.3.3.1 (trang 43–44): Có 3 kiểu ánh xạ khối vào cache là Tương ứng trực tiếp, Hoàn toàn phối hợp và Phối hợp theo tập hợp — không có 'tương ứng gián tiếp'.", "page": "Trang 43–44 (Mục 3.3.3.1 – 3 kiểu ánh xạ cache, không có 'tương ứng gián tiếp')", "isNew": false, "quote": "Mục 3.3.3.1 (Trang 43–44): Nêu 3 kiểu xếp khối vào cache: \"Tương ứng trực tiếp\", \"Hoàn toàn phối hợp\", \"Phối hợp theo tập hợp\" (không có kiểu tương ứng gián tiếp)."}, {"id": 103, "ch": "C56", "q": "Hàm 0Ah của ngắt 21 dùng để?", "opts": ["Đợi đọc 1 chuỗi ký tự từ bàn phím, kết thúc bằng Enter..", "Đọc dữ liệu nối cổng COM1", "Xuất ra cổng COM1", "Đợi đọc 1 lệnh từ bàn phím"], "ans": 0, "exp": "Bài giảng Mục 6.3 (trang 105): Hàm 0Ah của INT 21h dùng để đợi đọc 1 chuỗi ký tự từ bàn phím, kết thúc bằng Enter.", "page": "Trang 105 (Mục 6.3 – Hàm 0Ah của INT 21h)", "isNew": false, "quote": "Mục 6.3 – INT 21h (Trang 105): \"Hàm 0Ah: Đợi đọc 1 chuỗi ký tự từ bàn phím, kết thúc bằng Enter\"."}, {"id": 104, "ch": "C4", "q": "Bus giao tiếp nào chỉ dùng cho card màn hình.", "opts": ["PCI Express.", "IDE.", "PCI.", "ISA."], "ans": 0, "exp": "Trong 4 phương án gốc in trên đề (PCI Express, IDE, PCI, ISA) không có AGP nên chọn A. PCI Express (chuẩn đồ họa tốc độ cao thay thế AGP).", "page": "Trang 40 & 62 (Giao tiếp PCI Express; đề gốc không in phương án AGP)", "isNew": false, "quote": "Mục 3.1.2.4 (Trang 40): \"...tận dụng băng thông của cổng PCI Express (PCIe) giúp đạt tốc độ siêu cao.\" (Đề gốc không in phương án AGP nên chọn PCI Express)."}, {"id": 105, "ch": "C3", "q": "Tốc độ truy xuất của loại RAM nào nằm trong khoảng 66..133MHz", "opts": ["RDRAM", "DDRAM", "EDU RAM", "SDRAM."], "ans": 3, "exp": "Bài giảng Mục 3.1.1.1 (trang 34): Tốc độ SDRAM đạt từ 66–133MHz.", "page": "Trang 34 (Mục 3.1.1.1 – Tốc độ SDRAM đạt 66–133MHz)", "isNew": false, "quote": "Mục 3.1.1.1 (Trang 34): \"Tốc độ SDRAM đạt từ 66-133MHz (thời gian thâm nhập bộ nhớ từ 75ns- 150ns).\""}, {"id": 106, "ch": "C2", "q": "Kiểu toán hạng nào được dùng trong hệ thống.", "opts": ["Kiểu mảng.", "Kiểu mẫu tin.", "Kiểu số.", "Kiểu con trỏ"], "ans": 2, "exp": "Trong 4 kiểu toán hạng phần cứng (Địa chỉ, Dạng số, Dạng chuỗi, Logic), Kiểu số là toán hạng cơ bản được dùng trong hệ thống.", "page": "Trang 17 (Mục 2.1.1 – ALU xử lý số toán học và logic; đối chiếu Câu 1)", "isNew": false, "quote": "Mục 2.1.1 (Trang 17): \"Các số toán học và logic sẽ được tính toán và đưa ra kết quả cho các quá trình xử lý kế tiếp.\""}, {"id": 107, "ch": "C3", "q": "Bộ nhớ trong máy tính bao gồm:", "opts": ["RAM, ROM, HDD, CD, USB.", "RAM, ROM, HDD.", "RAM, ROM", "RAM, đĩa cứng."], "ans": 2, "exp": "Bài giảng Mục 1.5 (trang 14) & Mục 3.1.1 (trang 33): Bộ nhớ trong bao gồm RAM và ROM.", "page": "Trang 14 (Mục 1.5) & Trang 33 (Mục 3.1 – Bộ nhớ trong gồm RAM, ROM)", "isNew": false, "quote": "Mục 1.5 (Trang 14): \"Bộ nhớ trong hiện nay thường được xây dựng với hai loại vi mạch nhớ cơ bản như sau: + ROM... + RAM...\""}, {"id": 108, "ch": "C56", "q": "Hợp ngữ cho phép tạo tập tin thi hành dạng", "opts": [".COM, .BAT", ".COM, .EXE", ".EXE, .BAT", ".EXE, .html"], "ans": 1, "exp": "Bài giảng Mục 5.4.1 (trang 89): Hợp ngữ MASM cho phép tạo 2 loại tập tin thi hành là .COM và .EXE.", "page": "Trang 89 (Mục 5.4.1 – Hợp ngữ MASM tạo 2 dạng tập tin .COM và .EXE)", "isNew": false, "quote": "Mục 5.4.1 (Trang 89): \"Hợp ngữ MASM cho phép tạo 2 loại tập tin thi hành. Tập tin dạng COM dùng cho các chương trình nhỏ và tập tin dạng EXE dùng để xây dựng các chương trình lớn.\""}, {"id": 109, "ch": "C2", "q": "Kỹ thuật siêu vô hướng là làm cho máy tính.", "opts": ["Có thể có nhiều giai đoạn thực hiện trong máy tính.", "Chỉ thực hiện 1 công việc trong một thời gian.", "Có thể thực hiện nhiều công việc trong một thời gian.", "Có thể thực hiện đồng thời nhiều lệnh trong một chu kỳ xung nhịp."], "ans": 3, "exp": "Bài giảng Mục 2.6.3 (trang 28): Máy tính siêu vô hướng (Superscalar) thực hiện đồng thời nhiều lệnh trong một chu kỳ xung nhịp.", "page": "Trang 28 (Mục 2.6.3 – Siêu vô hướng thực hiện đồng thời nhiều lệnh trong 1 chu kỳ)", "isNew": false, "quote": "Mục 2.6.3 – Siêu vô hướng (Trang 28): \"Máy tính siêu vô hướng bậc n có thể thực hiện đồng thời n lệnh trong một chu kỳ xung nhịp Tc.\""}, {"id": 110, "ch": "C4", "q": "RAID là kỹ thuật.", "opts": ["Hệ thống tìm kiếm nhanh.", "Hệ thống quản lý bộ nhớ.", "Hệ thống đĩa dự phòng.", "Hệ thống truy xuất nhanh trong CPU."], "ans": 2, "exp": "Bài giảng Mục 4.6 (trang 71): RAID (Redundant Array of Independent Disks) là Hệ thống đĩa dự phòng.", "page": "Trang 71 (Mục 4.6 – RAID: Hệ thống đĩa dự phòng)", "isNew": false, "quote": "Mục 4.6 – Lưu trữ an toàn thông tin (Trang 71): \"Mảng đĩa từ này được gọi là Hệ thống đĩa dự phòng (RAID – Redundant Array of Independent Disks).\""}, {"id": 111, "ch": "C4", "q": "Đĩa cứng với số vòng quay 7200rps thường dùng cho loại máy tính nào?", "opts": ["Máy để bàn.", "Máy chủ.", "Tất cả đúng.", "Máy xách tay."], "ans": 0, "exp": "Ổ cứng tốc độ 7200 vòng/phút là chuẩn phổ biến cho máy để bàn (Desktop).", "page": "Trang 57 & 59 (Bảng 4.1 – Tốc độ quay HDD; 7200rpm chuẩn máy để bàn)", "isNew": false, "quote": "Mục 4.1.1 (Trang 57) & Bảng 4.1 (Trang 59): \"Tốc độ quay đĩa (RPM): 3600-15000\" (chuẩn 7200 vòng dùng cho máy để bàn)."}, {"id": 112, "ch": "C1", "q": "Số 35 trong hệ 10 khi đổi sang hệ 2 sẽ cho kết quả nào đúng?", "opts": ["100011", "011101", "110010", "101011"], "ans": 0, "exp": "35 = 32 + 2 + 1 = 2⁵ + 2¹ + 2⁰ = 100011₂.", "page": "Trang 12 (Mục 1.4.2 – Đổi thập phân sang nhị phân)", "isNew": false, "quote": "Mục 1.4.2 – Đổi các hệ số (Trang 12): Chia liên tiếp cho 2 lấy số dư viết ngược lại (35₁₀ = 100011₂)."}, {"id": 113, "ch": "C3", "q": "Các nguyên tắc truy cập bộ nhớ cache là:", "opts": ["về không gian, về vị trí.", "về không gian, về giá trị.", "về thời gian, về không gian.", "về thời gian, về giá trị."], "ans": 2, "exp": "Bài giảng Mục 3.3.1 (trang 43): Nạp dữ liệu vào cache dựa trên nguyên tắc về thời gian và nguyên tắc về không gian.", "page": "Trang 43 (Mục 3.3.1 – Nguyên tắc về thời gian và nguyên tắc về không gian)", "isNew": false, "quote": "Mục 3.3.1 (Trang 43): \"Việc lựa chọn lệnh và dữ liệu cần đặt vào cache dựa vào các nguyên tắc sau đây. - Nguyên tắc về thời gian... - Nguyên tắc về không gian...\""}, {"id": 114, "ch": "C2", "q": "CPU dòng i3 của Intel thường có số chân là", "opts": ["370, 478", "478, 775", "1156, 1366", "775, 1156"], "ans": 2, "exp": "Dòng CPU Intel Core i thế hệ đầu sử dụng chuẩn Socket LGA 1156 và LGA 1366.", "page": "Ngoài giáo trình PDF 2022 (Ngân hàng đề gốc)", "isNew": false, "quote": "Ngoài PDF 2022 (Ngân hàng đề gốc: CPU dòng Core i3 thế hệ đầu dùng chuẩn chân cắm 1156, 1366)."}, {"id": 115, "ch": "C3", "q": "Sự trừng phạt cache ảnh hưởng đến.", "opts": ["Dung lượng cache bị mất.", "Giao tiếp cache và bộ nhớ ngoài.", "Giao tiếp Ram - cache lỗi.", "Thời gian truy cập."], "ans": 3, "exp": "Bài giảng Mục 3.3.4 (trang 48): Trừng phạt cache làm tăng thời gian thâm nhập trung bình (thời gian truy cập).", "page": "Trang 48 (Mục 3.3.4 – Trừng phạt thất bại ảnh hưởng Thời gian thâm nhập trung bình)", "isNew": false, "quote": "Mục 3.3.4 – Hiệu của cache (Trang 48): \"TGTNTB = TGTN thành công + (tỷ lệ thất bại x trừng phạt thất bại)\" (ảnh hưởng thời gian thâm nhập/truy cập)."}, {"id": 116, "ch": "C3", "q": "Thành công cache là.", "opts": ["Bộ xử lý không tìm gặp phần tử cần đọc.", "Dữ liệu có trong RAM.", "Dữ liệu trong bộ nhớ.", "Bộ xử lý tìm gặp phần tử cần đọc."], "ans": 3, "exp": "Bài giảng Mục 3.3.2 (trang 43): Thành công cache (Cache Hit) là khi bộ xử lý tìm gặp phần tử cần đọc trong cache.", "page": "Trang 43 (Mục 3.3.2 – Thành công cache: bộ xử lý tìm gặp phần tử cần đọc)", "isNew": false, "quote": "Mục 3.3.2 (Trang 43): \"- Thành công cache: Khi bộ xử lý tìm gặp phần tử mà mình cần trong cache.\""}, {"id": 117, "ch": "C2", "q": "Kiến trúc CPU với tập lệnh đơn giản là.", "opts": ["Cache", "Thanh ghi", "RISC", "CISC"], "ans": 2, "exp": "RISC (Reduced Instruction Set Computer) là kiến trúc CPU với tập lệnh đơn giản (rút gọn).", "page": "Trang 24 (Mục 2.4.1 – RISC tập lệnh đơn giản, chiều dài cố định)", "isNew": false, "quote": "Mục 2.4.1 (Trang 24): \"Kỹ thuật điều khiển này đơn giản và hữu hiệu khi các lệnh có chiều dài cố định, có dạng thức đơn giản. Nó được dùng nhiều trong các bộ xử lý RISC.\""}, {"id": 118, "ch": "C3", "q": "Thường bộ nhớ cache L1 nằm đâu trong máy tính.", "opts": ["Tất cả đúng.", "Đĩa cứng.", "Mainboard.", "CPU."], "ans": 3, "exp": "Bài giảng Mục 3.3.5 (trang 49): Cache mức một (Cache L1) là cache trong, nằm bên trong CPU.", "page": "Trang 49 (Mục 3.3.5 – Cache L1 là cache trong, nằm bên trong CPU)", "isNew": false, "quote": "Mục 3.3.5 (Trang 49): \"- Cache mức một (Cache L1): Thường là cache trong (nằm bên trong CPU)...\""}, {"id": 119, "ch": "C2", "q": "Máy tính có lệnh dài là.", "opts": ["Thực hiện 2 hoặc 3 lệnh trong mỗi chu kỳ xung nhịp.", "Thực hiện 1 lệnh trong mỗi chu kỳ xung nhịp.", "Thực hiện nhiều công việc của một lệnh trong mỗi chu kỳ xung nhịp.", "Các giai đoạn khác nhau của nhiều lệnh thực thi cùng lúc."], "ans": 2, "exp": "Kiến trúc từ lệnh rất dài (VLIW) gộp nhiều thao tác vào 1 lệnh dài để thực hiện nhiều công việc của một lệnh trong mỗi chu kỳ xung nhịp.", "page": "Trang 29 (Mục 2.7 – Máy tính VLIW thực hiện nhiều công việc của 1 lệnh/chu kỳ)", "isNew": false, "quote": "Ngoài PDF 2022 phần định nghĩa chi tiết. Mục 2.7 (Trang 29) chỉ liệt kê tên: \"Trong các máy tính siêu ống dẫn, siêu vô hướng, máy tính vectơ, máy tính VLIW...\""}, {"id": 120, "ch": "C56", "q": "Mỗi lệnh dạng ngôn ngữ cấp cao thường gồm bao nhiêu lệnh dạng mã máy.", "opts": ["1 lệnh mã máy → nhiều lệnh cấp cao.", "1 lệnh ngôn ngữ cấp cao → nhiều lệnh mã máy.", "1 lệnh ngôn ngữ cấp cao → 1 lệnh mã máy.", "Tất cả các ý trên."], "ans": 1, "exp": "Một lệnh ngôn ngữ cấp cao (C, Python, Java) khi biên dịch sẽ tạo ra nhiều lệnh dạng mã máy.", "page": "Trang 78–79 (Mục 5.1 – Ngôn ngữ máy và hợp ngữ)", "isNew": false, "quote": "Mục 5.1 (Trang 78–79): Mỗi lệnh mã máy thực hiện một tác vụ cơ bản của CPU, nên 1 lệnh ngôn ngữ cấp cao khi dịch ra tương ứng nhiều lệnh mã máy."}, {"id": 121, "ch": "C56", "q": "Chương trình *.EXE không cần bắt đầu bằng lệnh ORG?", "opts": ["255h", "100h", "16h", "32h"], "ans": 1, "exp": "Bài giảng Mục 5.4.1 (trang 90): Tập tin dạng EXE không dùng lệnh ORG 100h ở đầu chương trình.", "page": "Trang 90 (Mục 5.4.1 – Tập tin dạng EXE không dùng lệnh ORG 100h)", "isNew": false, "quote": "Mục 5.4.1 (Trang 90): \"Tập tin dạng EXE, không dùng lệnh ORG 100h ở đầu chương trình.\""}, {"id": 122, "ch": "C4", "q": "Nhược điểm của đĩa CDROM so với băng từ.", "opts": ["Truy xuất chậm.", "Đọc được 2 mặt.", "Khó bảo quản.", "Lưu trữ nhiều."], "ans": 0, "exp": "Theo barem bộ đề gốc của khoa, chọn A (Truy xuất chậm - so với tốc độ truyền dòng liên tục của băng từ chuyên dụng).", "page": "Ngoài giáo trình PDF 2022 (Ngân hàng đề gốc)", "isNew": false, "quote": "Ngoài PDF 2022 (Ngân hàng đề gốc so sánh nhược điểm của đĩa CDROM so với băng từ)."}, {"id": 123, "ch": "C56", "q": "Kiểu định vị nào không có trong bộ xử lý RISC.", "opts": ["Định vị trực tiếp.", "Định vị thanh ghi.", "Định vị đếm.", "Định vị tức thì."], "ans": 2, "exp": "Bài giảng Mục 5.6 (trang 100): Không tồn tại kiểu định vị nào tên là 'Định vị đếm'.", "page": "Trang 100 (Mục 5.6 – 9 kiểu định vị, không có 'Định vị đếm')", "isNew": false, "quote": "Mục 5.6 – Kiểu định vị (Trang 100): Liệt kê 9 kiểu định vị của CPU-8086 (thanh ghi, tức thì, trực tiếp, gián tiếp thanh ghi, nền, chỉ số, chỉ số nền, chuỗi, vào ra) — không có định vị đếm."}, {"id": 124, "ch": "C56", "q": "Assembler là ngôn ngữ lập trình.", "opts": ["Cấp thấp.", "Mã máy.", "Cấp cao.", "Hợp ngữ."], "ans": 3, "exp": "Bài giảng Mục 5.1 (trang 78–79): Assembler / Assembly là hợp ngữ (sử dụng từ gợi nhớ mã lệnh).", "page": "Trang 78–79 (Mục 5.1 – Assembly / Assembler là Hợp ngữ)", "isNew": false, "quote": "Mục 5.1 (Trang 78): \"Chương trình viết bằng Từ gợi nhớ mã lệnh gọi là Hợp Ngữ (Assembly).\" (Trang 79: Trình hợp dịch Assembler)."}, {"id": 125, "ch": "C3", "q": "Hiện nay có các loại bộ nhớ nào?", "opts": ["RAM, ROM, HDD, CD, USB.", "RAM, ROM.", "Bộ nhớ RAM, ROM, đĩa cứng, CD.", "Bộ nhớ trong - bộ nhớ ngoài."], "ans": 3, "exp": "Bài giảng Mục 1.5 (trang 13) & Mục 3.1 (trang 33): Phân loại tổng quát gồm Bộ nhớ trong và Bộ nhớ ngoài.", "page": "Trang 13–15 (Mục 1.5) & Trang 33 (Mục 3.1 – Bộ nhớ trong và Bộ nhớ ngoài)", "isNew": false, "quote": "Mục 1.5 (Trang 13): \"Thành phần cơ bản của một bộ máy tính gồm: Bộ xử lý trung tâm (CPU), Bộ nhớ (bộ nhớ trong, bộ nhớ ngoài)...\""}, {"id": 126, "ch": "C4", "q": "Chuẩn RAID nào không nằm trong cơ chế an toàn dữ liệu.", "opts": ["RAID 0.", "RAID 1.", "RAID 2.", "RAID 3."], "ans": 0, "exp": "Bài giảng Mục 4.6.1 (trang 72): RAID 0 không có cơ chế an toàn dữ liệu, nếu hỏng 1 đĩa sẽ mất toàn bộ dữ liệu.", "page": "Trang 72 (Mục 4.6.1 – RAID 0 không nằm trong cơ chế an toàn dữ liệu)", "isNew": false, "quote": "Mục 4.6.1 – RAID 0 (Trang 72): \"Thực ra, kỹ thuật này không nằm trong số các kỹ thuật có cơ chế an toàn dữ liệu.\""}, {"id": 127, "ch": "C4", "q": "Cách thâm nhập dữ liệu trên đĩa CD/DVD.", "opts": ["Ngẫu nhiên.", "Thập phân.", "Nhị phân.", "Tuần tự."], "ans": 0, "exp": "Đầu đọc laser định vị trực tiếp đến từng vùng dữ liệu trên đĩa CD/DVD nên cách thâm nhập là ngẫu nhiên.", "page": "Trang 64–65 (Mục 4.2 – Đĩa quang CD/DVD đọc ngẫu nhiên bằng tia laser)", "isNew": false, "quote": "Mục 4.2 (Trang 64) & Mục 4.4 (Trang 67): Đĩa quang đọc dữ liệu bằng tia laser định vị trực tiếp đến từng cung/rãnh (truy cập ngẫu nhiên, khác băng từ tuần tự)."}, {"id": 128, "ch": "C3", "q": "Thứ tự nào là đúng của các loại bộ nhớ được sắp xếp giảm dần về tốc độ truy xuất.", "opts": ["Thanh ghi, bộ nhớ trong, Cache, bộ nhớ ngoài.", "Cache, bộ nhớ trong, bộ nhớ ngoài, thanh ghi", "Bộ nhớ trong, Cache, bộ nhớ ngoài, thanh ghi", "Thanh ghi, Cache, bộ nhớ trong, bộ nhớ ngoài."], "ans": 3, "exp": "Bài giảng Hình 3.10 (trang 42): Tốc độ truy xuất giảm dần từ đỉnh xuống đáy tháp: Thanh ghi → Cache → Bộ nhớ trong → Bộ nhớ ngoài.", "page": "Trang 42 (Hình 3.10 – Giảm dần tốc độ: Thanh ghi → Cache → Bộ nhớ trong → Bộ nhớ ngoài)", "isNew": false, "quote": "Hình 3.10 – Phân cấp bộ nhớ (Trang 42): Thứ tự giảm dần tốc độ từ đỉnh xuống đáy: \"Thanh ghi → Cache → Bộ nhớ trong → Bộ nhớ ngoài\"."}, {"id": 129, "ch": "C4", "q": "Ưu điểm của đĩa CDROM so với băng từ.", "opts": ["Lưu trữ nhiều.", "Dễ bảo quản.", "Đọc được 2 mặt.", "Ghi xóa được."], "ans": 1, "exp": "Đĩa CD-ROM không bị nhiễu từ hay rối dây băng nên dễ bảo quản hơn băng từ.", "page": "Ngoài giáo trình PDF 2022 (Ngân hàng đề gốc)", "isNew": false, "quote": "Ngoài PDF 2022 (Ngân hàng đề gốc so sánh ưu điểm của đĩa CDROM dễ bảo quản hơn băng từ)."}, {"id": 130, "ch": "C4", "q": "Loại ổ đĩa nào đọc/ ghi được đĩa CD.", "opts": ["CD WR", "DVD Combo", "DVD WR", "Tất cả các ý còn lại"], "ans": 3, "exp": "Cả 3 loại ổ đĩa CD WR (CD-RW), DVD Combo và DVD WR (DVD-RW) đều có khả năng đọc và ghi đĩa CD.", "page": "Trang 65 (Mục 4.2 – Các ổ CD-RW, DVD Combo, DVD-RW đều đọc/ghi đĩa CD)", "isNew": false, "quote": "Mục 4.2 (Trang 65): Các ổ CD-RW (CD WR), DVD Combo và DVD-RW (DVD WR) đều hỗ trợ đọc/ghi đĩa CD."}, {"id": 131, "ch": "C1", "q": "Đặc trưng của máy tính điện tử thế hệ 3 là:", "opts": ["IC.", "Mạch tích hợp.", "Transitor.", "Đèn điện tử."], "ans": 0, "exp": "Bài giảng Mục 1.1.3 & Bảng 1.1 (trang 7–8): Thế hệ 3 (1965–1971) đặc trưng bởi Mạch IC (mạch tích hợp). Đáp án A và B cùng một nghĩa (Bảng 1.1 ghi 'Mạch IC').", "page": "Trang 7–8 (Mục 1.1.3 & Bảng 1.1 – Thế hệ 3: Mạch IC / Mạch tích hợp)", "isNew": false, "quote": "Mục 1.1.3 (Trang 7): \"Thế hệ 3 được đánh dấu bằng sự xuất hiện của các mạch kết hợp (mạch tích hợp - IC: Integrated Circuit).\" (Bảng 1.1 Trang 8: Mạch IC)."}, {"id": 132, "ch": "C2", "q": "Loại máy tính nào không là máy tính song song?", "opts": ["SIMM.", "MIMD.", "SIMD.", "SISD."], "ans": 3, "exp": "Bài giảng Mục 2.7 (trang 29): Theo phân loại Flynn (SISD, SIMD, MISD, MIMD), SISD là máy tính tuần tự 1 bộ xử lý nên không phải máy tính song song. (Lưu ý: phương án A. SIMM là tên thanh RAM ở Câu 100, nếu thầy chốt theo đáp án lạ không nằm trong 4 loại thì chọn A).", "page": "Trang 29 (Mục 2.7 & Hình 2.8 – SISD là máy tính 1 bộ xử lý thông thường, không song song)", "isNew": false, "quote": "Mục 2.7 & Hình 2.8 (Trang 29): \"Các máy tính SISD tương ứng với các máy một bộ xử lý mà chúng ta đã nghiên cứu.\" (Máy tính một bộ xử lý thông thường, không phải máy tính song song)."}, {"id": 133, "ch": "C3", "q": "Cache trong máy tính là?", "opts": ["Cách gọi khác của đĩa cứng.", "Thiết bị ngoại vi.", "Một loại bộ nhớ.", "Chuẩn giao tiếp."], "ans": 2, "exp": "Bài giảng Mục 3.3.2 (trang 43): Cache là một loại bộ nhớ đệm tốc độ cao nằm giữa CPU và bộ nhớ trong.", "page": "Trang 43 (Mục 3.3.2 – Cache là một loại bộ nhớ trong tốc độ nhanh)", "isNew": false, "quote": "Mục 3.3.2 (Trang 43): \"Cache là một loại bộ nhớ trong, thường được lắp đặt trong CPU.\""}, {"id": 134, "ch": "C4", "q": "Trong các loại đĩa sau, đĩa nào ghi được trên cả 2 mặt.", "opts": ["CD", "DVD_R", "DVD", "CD_R"], "ans": 2, "exp": "Bài giảng Mục 4.2 (trang 65): Đĩa DVD có thể chứa dữ liệu trên cả hai mặt đĩa (tối đa 17GB), còn DVD-R chỉ ghi được 1 mặt.", "page": "Trang 65–66 (Mục 4.2 & Bảng 4.2 – Đĩa DVD có 1–2 mặt, DVD-R chỉ ghi 1 mặt)", "isNew": false, "quote": "Mục 4.2 (Trang 65): \"Đĩa DVD có thể chứa dữ liệu trên cả hai mặt đĩa, dung lượng tối đa lên đến 17GB.\" & \"Đĩa này (DVD-R) chỉ có thể ghi được trên một mặt đĩa\"."}, {"id": 135, "ch": "C1", "q": "Đặc trưng của máy tính điện tử thế hệ 1 là:", "opts": ["IC.", "Mạch tích hợp.", "Đèn điện tử.", "Transitor."], "ans": 2, "exp": "Bài giảng Mục 1.1.1 (trang 6): Máy tính thế hệ 1 (1946–1957, như ENIAC) đặc trưng bởi đèn điện tử.", "page": "Trang 6 & 8 (Mục 1.1.1 & Bảng 1.1 – Thế hệ 1: Đèn điện tử)", "isNew": false, "quote": "Mục 1.1.1 (Trang 6): \"ENIAC bao gồm: 18.000 đèn điện tử...\" (Bảng 1.1 Trang 8: Thế hệ 1 | 1946-1957 | Đèn điện tử)."}, {"id": 136, "ch": "C56", "q": "Hàm 02h của ngắt 21 dùng để?", "opts": ["Hiển thị 1 ký tự tại vị trí con trỏ.", "Đọc dữ liệu nối cổng COM1", "Xuất ra cổng COM1", "Đợi đọc 1 lệnh từ bàn phím"], "ans": 0, "exp": "Bài giảng Mục 6.3 (trang 104): Hàm 02h của INT 21h hiển thị 1 ký tự tại vị trí con trỏ trên màn hình.", "page": "Trang 104 (Mục 6.3 – Hàm 02h của INT 21h)", "isNew": false, "quote": "Mục 6.3 – INT 21h (Trang 104): \"Hàm 02h: Hiển thị 1 ký tự tại vị trí con trỏ trên màn hình\"."}, {"id": 137, "ch": "C3", "q": "Hiệu quả của cache được tính bởi các đơn vị.", "opts": ["Thời gian thâm nhập, tỷ lệ thất bại, thời gian trừng phạt thất bại.", "Thời gian thâm nhập thành công, tỷ lệ thất bại, thời gian thất bại.", "Thời gian thâm nhập thành công, tỷ lệ thất bại, thời gian trừng phạt thất bại.", "Thời gian thâm nhập, thời gian trừng phạt thất bại."], "ans": 2, "exp": "Bài giảng Mục 3.3.4 (trang 48): TGTNTB = Thời gian thâm nhập thành công + (tỷ lệ thất bại × thời gian trừng phạt thất bại).", "page": "Trang 48 (Mục 3.3.4 – Công thức TGTNTB đánh giá hiệu quả cache)", "isNew": false, "quote": "Mục 3.3.4 – Hiệu của cache (Trang 48): \"TGTNTB = TGTN thành công + (tỷ lệ thất bại x trừng phạt thất bại)\"."}, {"id": 138, "ch": "C56", "q": "Hàm 3Dh của ngắt 21 dùng để?", "opts": ["Đọc nội dung tập tin vào bộ nhớ.", "Mở tập tin cũ", "Tạo tập tin mới..", "Đóng tập tin."], "ans": 1, "exp": "Bài giảng Mục 6.3 (trang 106): Hàm 3Dh của INT 21h dùng để mở tập tin cũ đã có trên đĩa.", "page": "Trang 106 (Mục 6.3 – Hàm 3Dh của INT 21h)", "isNew": false, "quote": "Mục 6.3 – INT 21h (Trang 106): \"Hàm 3Dh: Mở tập tin trên đĩa\"."}, {"id": 139, "ch": "C1", "isNew": true, "page": "Trang 7–8 (Mục 1.1.4 & Bảng 1.1 – Thế hệ 4: 1972 – nay)", "q": "Đặc trưng của máy tính điện tử thế hệ 4 (1972 – nay) là công nghệ nào?", "opts": ["Đèn điện tử chân không.", "Transistor lưỡng cực.", "Mạch tích hợp mật độ cao LSI và rất cao VLSI.", "Bộ nhớ bằng xuyến từ và băng từ."], "ans": 2, "exp": "Trích nguyên văn Mục 1.1.4 (trang 7) & Bảng 1.1 (trang 8): Thế hệ 4 (1972 – nay) được đánh dấu bằng các IC có mật độ tích hợp cao (LSI) và mật độ tích hợp rất cao (VLSI).", "quote": "Mục 1.1.4 (Trang 7): \"Thế hệ 4 được đánh dấu bằng các IC có mật độ tích hợp cao (LSI: Large Scale Integration)... Các IC mật độ tích hợp rất cao (VLSI: Very Large Scale Integration)...\""}, {"id": 140, "ch": "C1", "isNew": true, "page": "Trang 13 (Mục 1.4.3 – Biểu diễn các ký tự)", "q": "Trong bảng mã Unicode thông dụng hiện nay, mỗi ký tự được mã hóa bởi bao nhiêu Byte?", "opts": ["1 Byte", "2 Byte", "4 Byte", "7 bit"], "ans": 1, "exp": "Trích nguyên văn Mục 1.4.3 (trang 13): 'Hiện nay, một trong các bảng mã thông dụng được dùng là Unicode, trong bảng mã này, mỗi ký tự được mã hoá bởi 2 Byte.' (Còn mã ASCII dùng 1 Byte).", "quote": "Mục 1.4.3 (Trang 13): \"Hiện nay, một trong các bảng mã thông dụng được dùng là Unicode, trong bảng mã này, mỗi ký tự được mã hoá bởi 2 Byte.\""}, {"id": 141, "ch": "C2", "isNew": true, "page": "Trang 17–18 (Mục 2.1 – Cấu trúc tổng quát CPU 8086)", "q": "Cấu trúc tổng quát của CPU 8086 gồm hai bộ phận chính nào?", "opts": ["Bộ nhớ trong và Bộ nhớ ngoài.", "Bộ thực hiện lệnh (EU) và Bộ giao tiếp bus (BIU).", "Thanh ghi đoạn và Thanh ghi cờ.", "Bộ nhớ Cache và Hàng chờ lệnh."], "ans": 1, "exp": "Trích nguyên văn Mục 2.1 (trang 17) & Hình 2.1 (trang 18): Cấu trúc của CPU-8086 gồm 2 bộ phận chính là Bộ thực hiện lệnh (Execution Unit – EU) và Bộ phận giao tiếp bus (BUS Interface Unit – BIU).", "quote": "Mục 2.1 (Trang 17): \"Cấu trúc của CPU-8086 gồm 2 bộ phận chính là: Bộ thực hiện lệnh và bộ phận giao tiếp bus.\" (Hình 2.1 Trang 18: EU và BIU)."}, {"id": 142, "ch": "C2", "isNew": true, "page": "Trang 19–20 (Mục 2.2.2 – Thanh ghi đa dụng)", "q": "Trong CPU 8086, thanh ghi đa dụng nào dùng làm thanh ghi đếm (đếm số lần trong vòng lặp hoặc xử lý chuỗi ký tự)?", "opts": ["AX (Accumulator)", "BX (Base register)", "CX (Count register)", "DX (Data register)"], "ans": 2, "exp": "Trích nguyên văn Mục 2.2.2 (trang 20): 'CX: Là thanh ghi đếm, thường dùng để đếm số lần trong một lệnh vòng lặp hoặc lệnh xử lý chuỗi ký tự.'", "quote": "Mục 2.2.2 (Trang 20): \"CX: Là thanh ghi đếm, thường dùng để đếm số lần trong một lệnh vòng lặp hoặc lệnh xử lý chuỗi ký tự.\""}, {"id": 143, "ch": "C2", "isNew": true, "page": "Trang 21 (Mục 2.2.4 & Bảng 2.1 – Nhóm cờ trạng thái)", "q": "Trong nhóm cờ trạng thái của CPU 8086, cờ nào có giá trị bằng 1 khi kết quả của một phép tính bằng 0?", "opts": ["CF (Carry)", "SF (Sign)", "OF (Overflow)", "ZF (Zero)"], "ans": 3, "exp": "Trích nguyên văn Bảng 2.1 (trang 21): 'ZF (Zero): bằng 1 khi kết quả của một phép tính bằng 0.'", "quote": "Bảng 2.1 – Nhóm cờ trạng thái (Trang 21): \"ZF (Zero) | Zero | bằng 1 khi kết quả của một phép tính bằng 0\"."}, {"id": 144, "ch": "C3", "isNew": true, "page": "Trang 34 (Mục 3.1.1.1 – Bộ nhớ RAM: SRAM và DRAM)", "q": "Mỗi bit nhớ trong bộ nhớ RAM động (DRAM) được cấu tạo từ thành phần nào?", "opts": ["6 transistor MOS.", "Một transistor và một tụ điện.", "Cầu chì làm đứt bằng điện.", "Hai lớp đĩa kim loại phủ từ tính."], "ans": 1, "exp": "Trích nguyên văn Mục 3.1.1.1 (trang 34) & Hình 3.2: 'RAM động dùng kỹ thuật MOS. Mỗi bit nhớ gồm có một transistor và một tụ điện.' (Còn RAM tĩnh SRAM dùng khoảng 6 transistor MOS).", "quote": "Mục 3.1.1.1 (Trang 34): \"RAM động dùng kỹ thuật MOS. Mỗi bit nhớ gồm có một transistor và một tụ điện.\""}, {"id": 145, "ch": "C3", "isNew": true, "page": "Trang 36 (Mục 3.1.1.1 – Thông tin các loại DDR4, DDR5)", "q": "Loại RAM nào sau đây có cấu tạo 288 chân?", "opts": ["SDR SDRAM", "DDR2 SDRAM", "DDR3 SDRAM", "DDR4 SDRAM và DDR5 SDRAM"], "ans": 3, "exp": "Trích nguyên văn Mục 3.1.1.1 (trang 36): 'DDR4 SDRAM có 288 chân (điện áp 1,2V)' và 'DDR5 SDRAM có 288 chân (điện áp 1,1V)'. (Còn DDR2/DDR3 là 240 chân, DDR1 là 184 chân, SDRAM là 168 chân).", "quote": "Mục 3.1.1.1 (Trang 36): \"DDR4 SDRAM có 288 chân.\" và \"DDR5 SDRAM có 288 chân.\""}, {"id": 146, "ch": "C3", "isNew": true, "page": "Trang 46–47 (Mục 3.3.3.3 – Chiến thuật thay thế khối trong cache)", "q": "Trong các chiến thuật thay thế khối khi thất bại cache, chiến thuật LRU (Least Recently Used) chọn khối nào để thay thế?", "opts": ["Khối được đưa vào cache đầu tiên (FIFO).", "Khối được chọn ngẫu nhiên.", "Khối không được dùng từ lâu nhất (khối xưa nhất).", "Khối có tần số sử dụng ít nhất (LFU)."], "ans": 2, "exp": "Trích nguyên văn Mục 3.3.3.3 (trang 47): 'Chọn khối xưa nhất (LRU: Least Recently Used): Khối được chọn để thay thế là khối không được dùng từ lâu nhất.'", "quote": "Mục 3.3.3.3 (Trang 47): \"- Chọn khối xưa nhất (LRU: Least Recently Used): Khối được chọn để thay thế là khối không được dùng từ lâu nhất.\""}, {"id": 147, "ch": "C4", "isNew": true, "page": "Trang 41 (Mục 3.1.2.4 – Thành phần cốt lõi cấu tạo nên SSD)", "q": "Hai thành phần cốt lõi quan trọng nhất cấu tạo nên một ổ cứng thể rắn SSD cơ bản là gì?", "opts": ["Phiến đĩa quay (platter) và Đầu từ đọc/ghi.", "Chip Flash NAND và Bộ điều khiển (Controller).", "Tia laser năng lượng thấp và Gương phản xạ.", "Cuộn băng từ và Rãnh kiểm tra lỗi."], "ans": 1, "exp": "Trích nguyên văn Mục 3.1.2.4 (trang 41): 'Một ổ SSD cơ bản được tạo nên từ 2 thành phần quan trọng nhất: Chip Flash NAND và Bộ điều khiển (Controller).'", "quote": "Mục 3.1.2.4 (Trang 41): \"Một ổ SSD cơ bản được tạo nên từ 2 thành phần quan trọng nhất: Chip Flash NAND... Bộ điều khiển (Controller)...\""}, {"id": 148, "ch": "C4", "isNew": true, "page": "Trang 72–73 (Mục 4.6.2 – RAID 1)", "q": "Chuẩn RAID nào sử dụng kỹ thuật đĩa gương (dùng 2 đĩa luôn có 1 bản sao) với hiệu suất sử dụng đĩa là 50%?", "opts": ["RAID 0", "RAID 1", "RAID 5", "RAID 6"], "ans": 1, "exp": "Trích nguyên văn Mục 4.6.2 (trang 72–73): RAID 1 dùng đĩa gương (Mirror), tức là dùng 2 đĩa ghi song song bản sao dữ liệu, hiệu suất sử dụng đĩa là 50%.", "quote": "Mục 4.6.2 – RAID 1 (Trang 72–73): \"Phương pháp thông thường tránh mất thông tin khi ổ đĩa bị hư là dùng đĩa gương, tức là dùng 2 đĩa... hiệu suất sử dụng đĩa không cao (50%).\""}, {"id": 149, "ch": "C56", "isNew": true, "page": "Trang 82 (Mục 5.3) & Trang 91 (Mục 5.4.2 – Các bước tạo chương trình hợp ngữ)", "q": "Trong quy trình tạo chương trình hợp ngữ bằng MASM, trình hợp dịch MASM dịch tập tin nguồn (*.ASM) sang tập tin đối tượng có phần mở rộng là gì?", "opts": ["*.TXT", "*.EXE", "*.OBJ", "*.COM"], "ans": 2, "exp": "Trích nguyên văn Mục 5.3 (trang 82) & Mục 5.4.2 (trang 91): Bước 1 tạo file nguồn (*.ASM) → Bước 2 MASM hợp dịch thành file đối tượng (*.OBJ) → Bước 3 LINK liên kết thành file thi hành (*.EXE).", "quote": "Mục 5.4.2 (Trang 91): \"BƯỚC 2: Hợp dịch file ASM thành file đối tượng (HELLO.OBJ) C:\\> MASM <filename;>\""}, {"id": 150, "ch": "C56", "isNew": true, "page": "Trang 105 (Mục 6.3 – INT 21h: Các chức năng của DOS)", "q": "Trong ngắt MS-DOS INT 21h, hàm nào được dùng để xuất một chuỗi ký tự lên màn hình?", "opts": ["Hàm 01h", "Hàm 02h", "Hàm 09h", "Hàm 3Fh"], "ans": 2, "exp": "Trích nguyên văn Mục 6.3 (trang 105): 'Hàm 09h: Xuất 1 chuỗi ký tự lên màn hình. Vào: DS:DX ← địa chỉ logic của chuỗi ký tự cần xuất.' (Còn 01h nhập 1 ký tự, 02h xuất 1 ký tự, 3Fh đọc tập tin).", "quote": "Mục 6.3 – INT 21h (Trang 105): \"Hàm 09h: Xuất 1 chuỗi ký tự lên màn hình. Vào: DS:DX ← địa chỉ logic của chuỗi ký tự cần xuất\"."}];
 
     const CHAPTERS = [
-      { code: "ALL", title: "Tất cả 138 câu (Theo đúng thứ tự đề)", desc: "Ôn lần lượt từ Câu 1 đến Câu 138" },
-      { code: "C1", title: "Chương 1: Đại cương & Đổi cơ số", desc: "Thế hệ máy tính, Quy luật Moore, Hệ 2-8-10-16" },
-      { code: "C2", title: "Chương 2: CPU & Kỹ thuật xử lý", desc: "Pentium, Socket, Transistor, RISC/CISC, Pipeline" },
-      { code: "C3", title: "Chương 3: Bộ nhớ, RAM, Cache & Bộ nhớ ảo", desc: "SDRAM, DDRAM, Cache Hit/Miss, Phân cấp bộ nhớ" },
-      { code: "C4", title: "Chương 4: Đĩa cứng, Đĩa quang, Bus & RAID", desc: "IDE/SATA, CD/DVD, PCIe/ISA, RAID 0–6" },
-      { code: "C56", title: "Chương 5 & 6: Hợp ngữ, .COM/.EXE & Ngắt 21h", desc: "Thanh ghi, ORG 100h, Các hàm INT 21h" }
+      { code: "ALL", title: "Tất cả 150 câu (Theo thứ tự 1 → 150)", desc: "138 câu đề gốc + 12 câu mở rộng trích giáo trình" },
+      { code: "NEW12", title: "✨ 12 Câu Mở Rộng Mới (Câu 139–150)", desc: "Trích nguyên văn 100% từ Bài giảng PDF 2022" },
+      { code: "C1", title: "Chương 1: Đại cương & Đổi cơ số", desc: "4 Thế hệ máy tính, Quy luật Moore, Unicode, Hệ 2-8-10-16" },
+      { code: "C2", title: "Chương 2: CPU & Kỹ thuật xử lý", desc: "CPU 8086 (EU/BIU, CX, ZF), Pentium, RISC/CISC, Pipeline" },
+      { code: "C3", title: "Chương 3: Bộ nhớ, RAM, Cache & Bộ nhớ ảo", desc: "DRAM/SRAM, DDR1–DDR5, Cache LRU, Phân cấp bộ nhớ" },
+      { code: "C4", title: "Chương 4: Đĩa cứng, SSD, Đĩa quang, Bus & RAID", desc: "HDD IDE/SATA, SSD NAND/Controller, CD/DVD, RAID 0–6" },
+      { code: "C56", title: "Chương 5 & 6: Hợp ngữ, .COM/.EXE & Ngắt 21h", desc: "MASM (*.OBJ), ORG 100h, Các hàm INT 21h (02h–4Ch)" }
     ];
 
-    const STORAGE_KEY = 'ktmt_blu_pwa_progress_v2';
+    const STORAGE_KEY = 'ktmt_150_blu_progress_v1';
 
     let state = {
       xp: 0,
@@ -1250,7 +1290,7 @@
       setTimeout(() => el.classList.remove("show"), 2600);
     }
 
-    // Polyphonic Web Audio Engine with 3 Sound Packs + Warm Echo + Lo-Fi BGM
+    // Polyphonic Web Audio Engine
     let audioCtx = null;
     let bgmInterval = null;
 
@@ -1300,15 +1340,12 @@
       const pack = state.settings.soundPack || "kalimba";
       const boost = Math.pow(1.03, Math.min(streakCount || 0, 8));
       if (pack === "kalimba") {
-        // Warm Crystal Chimes & Kalimba Major 9th arpeggio
         const notes = [523.25, 659.25, 783.99, 987.77, 1174.66];
         notes.forEach((n, i) => playVoice(n * boost, 0.45, i * 0.055, "sine", 0.13, true));
       } else if (pack === "piano") {
-        // Grand Piano & Harp chord flourish
         const notes = [261.63, 392.00, 523.25, 659.25, 783.99];
         notes.forEach((n, i) => playVoice(n * boost, 0.55, i * 0.05, "triangle", 0.14, true));
       } else {
-        // Game Show / Kahoot upbeat synth fanfare
         const notes = [587.33, 739.99, 880.00, 1174.66];
         notes.forEach((n, i) => playVoice(n * boost, 0.26, i * 0.06, "triangle", 0.16, false));
       }
@@ -1378,13 +1415,12 @@
       setBgmState(document.getElementById("set-bgm").checked);
     }
 
-    // Confetti Canvas
     function launchConfetti() {
       const canvas = document.getElementById("confetti-canvas");
       const ctx = canvas.getContext("2d");
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      const colors = ["#2dd4bf", "#38bdf8", "#fbbf24", "#f43f5e", "#a78bfa", "#34d399"];
+      const colors = ["#34d399", "#2dd4bf", "#fbbf24", "#f43f5e", "#60a5fa", "#a7f3d0"];
       const pieces = Array.from({ length: 75 }, () => ({
         x: Math.random() * canvas.width,
         y: -20 - Math.random() * 120,
@@ -1420,7 +1456,12 @@
       requestAnimationFrame(draw);
     }
 
-    // Navigation & Dashboard
+    function getPoolByCode(code) {
+      if (code === "ALL") return [...QUESTIONS];
+      if (code === "NEW12") return QUESTIONS.filter((q) => q.isNew);
+      return QUESTIONS.filter((q) => q.ch === code);
+    }
+
     function showScreen(screenId) {
       clearTimers();
       document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
@@ -1447,7 +1488,7 @@
 
       const listEl = document.getElementById("chapter-list");
       listEl.innerHTML = CHAPTERS.map((ch) => {
-        const subset = ch.code === "ALL" ? QUESTIONS : QUESTIONS.filter((q) => q.ch === ch.code);
+        const subset = getPoolByCode(ch.code);
         const done = subset.filter((q) => state.mastered.includes(q.id)).length;
         return `
           <button class="chapter-btn" onclick="startQuiz('${ch.code}', 'ORDERED')">
@@ -1455,7 +1496,7 @@
               <strong>${escapeHtml(ch.title)}</strong>
               <span>${escapeHtml(ch.desc)}</span>
             </div>
-            <span class="badge-count teal" style="position:static;">${done}/${subset.length} câu</span>
+            <span class="badge-count green" style="position:static;">${done}/${subset.length} câu</span>
           </button>
         `;
       }).join("");
@@ -1488,7 +1529,7 @@
     }
 
     function startQuiz(chapterCode, mode) {
-      let pool = chapterCode === "ALL" ? [...QUESTIONS] : QUESTIONS.filter((q) => q.ch === chapterCode);
+      let pool = getPoolByCode(chapterCode);
       if (mode === "EXAM40") {
         pool = shuffleArray(pool).slice(0, 40);
       } else if (mode === "SHUFFLE_ALL") {
@@ -1523,9 +1564,10 @@
       answeredCurrent = false;
       const item = quizQueue[quizIdx];
       document.getElementById("quiz-progress-text").textContent = `Câu ${quizIdx + 1}/${quizQueue.length}`;
-      const progPct = Math.round(((quizIdx) / quizQueue.length) * 100);
+      const progPct = Math.round((quizIdx / quizQueue.length) * 100);
       document.getElementById("quiz-progress-fill").style.width = progPct + "%";
       document.getElementById("q-category-tag").textContent = `Câu #${item.id} • ${getChapterLabel(item.ch)}`;
+      document.getElementById("q-new-tag").style.display = item.isNew ? "inline-block" : "none";
       document.getElementById("q-text").textContent = item.q;
 
       const fb = document.getElementById("feedback-box");
@@ -1584,7 +1626,7 @@
         else btn.classList.add("dimmed");
       });
 
-      showFeedback(false, "⏰ Hết thời gian 60s!", item.exp, 3200);
+      showFeedback(false, "⏰ Hết thời gian!", item.page, item.quote, item.exp, 3600);
     }
 
     function selectOption(posIdx, origIdx) {
@@ -1617,25 +1659,29 @@
         saveState();
         playCorrectSound(state.streak);
         if (state.streak > 0 && state.streak % 10 === 0) launchConfetti();
-        showFeedback(true, `✅ Chính xác! (+${gained} XP • Chuỗi 🔥${state.streak})`, item.exp, 1800);
+        showFeedback(true, `✅ Chính xác! (+${gained} XP • Chuỗi 🔥${state.streak})`, item.page, item.quote, item.exp, 2200);
       } else {
         state.streak = 0;
         if (!state.wrong.includes(item.id)) state.wrong.push(item.id);
         saveState();
         playWrongSound();
-        showFeedback(false, "❌ Chưa chính xác! (Đã lưu vào Kho Câu Sai)", item.exp, 3200);
+        showFeedback(false, "❌ Chưa chính xác! (Đã lưu vào Kho Câu Sai)", item.page, item.quote, item.exp, 3800);
       }
     }
 
-    function showFeedback(isOk, titleText, expText, autoDelayMs) {
+    function showFeedback(isOk, titleText, pageText, quoteText, expText, autoDelayMs) {
       const fb = document.getElementById("feedback-box");
       const titleEl = document.getElementById("fb-title");
+      const pageEl = document.getElementById("fb-page");
+      const quoteEl = document.getElementById("fb-quote");
       const expEl = document.getElementById("fb-exp");
       const bar = document.getElementById("auto-next-bar");
       const pauseBtn = document.getElementById("btn-pause-auto");
 
       titleEl.textContent = titleText;
       titleEl.className = "fb-title " + (isOk ? "ok" : "err");
+      pageEl.textContent = "📄 Số trang giáo trình: " + pageText;
+      quoteEl.textContent = "❝ " + quoteText + " ❞";
       expEl.textContent = expText;
       fb.classList.add("show");
 
@@ -1663,7 +1709,7 @@
       bar.style.transition = "none";
       bar.style.width = "0%";
       document.getElementById("btn-pause-auto").style.display = "none";
-      showToast("Đã giữ lại để bạn đọc kỹ giải thích.");
+      showToast("Đã giữ lại để bạn đối chiếu số trang & câu trích.");
     }
 
     function redoCurrentQuestion() {
@@ -1730,7 +1776,7 @@
     }
 
     function filterFlashcards(chCode) {
-      fcDeck = chCode === "ALL" ? [...QUESTIONS] : QUESTIONS.filter((q) => q.ch === chCode);
+      fcDeck = getPoolByCode(chCode);
       fcIndex = 0;
       renderFlashcard();
     }
@@ -1747,11 +1793,12 @@
       card.classList.remove("flipped");
       const item = fcDeck[fcIndex];
       document.getElementById("fc-counter").textContent = `Thẻ ${fcIndex + 1}/${fcDeck.length}`;
-      document.getElementById("fc-tag").textContent = `Câu #${item.id} • ${getChapterLabel(item.ch)}`;
+      document.getElementById("fc-tag").textContent = `Câu #${item.id}${item.isNew ? " ✨" : ""} • ${getChapterLabel(item.ch)}`;
       document.getElementById("fc-front-text").textContent = item.q;
       const letters = ["A", "B", "C", "D"];
       document.getElementById("fc-back-ans").textContent = `${letters[item.ans]}. ${item.opts[item.ans]}`;
-      document.getElementById("fc-back-exp").textContent = item.exp;
+      document.getElementById("fc-back-page").textContent = "📄 " + item.page;
+      document.getElementById("fc-back-quote").textContent = "❝ " + item.quote + " ❞";
     }
 
     function flipCard() {
@@ -1795,6 +1842,8 @@
           String(item.id) === kw ||
           item.q.toLowerCase().includes(kw) ||
           item.opts[item.ans].toLowerCase().includes(kw) ||
+          item.page.toLowerCase().includes(kw) ||
+          item.quote.toLowerCase().includes(kw) ||
           item.exp.toLowerCase().includes(kw)
         );
       });
@@ -1805,9 +1854,12 @@
       }
       container.innerHTML = matched.map((item) => `
         <div class="search-item">
-          <div class="sq">Câu ${item.id}. ${escapeHtml(item.q)}</div>
+          <div class="sq">Câu ${item.id}${item.isNew ? " ✨" : ""}. ${escapeHtml(item.q)}</div>
           <div class="sa">→ ${letters[item.ans]}. ${escapeHtml(item.opts[item.ans])}</div>
-          <div class="se">${escapeHtml(item.exp)}</div>
+          <div class="ref-card" style="margin-bottom:0;">
+            <div class="ref-page">📄 ${escapeHtml(item.page)}</div>
+            <div class="ref-quote">❝ ${escapeHtml(item.quote)} ❞</div>
+          </div>
         </div>
       `).join("");
     }
